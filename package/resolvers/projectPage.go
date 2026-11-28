@@ -89,6 +89,8 @@ func (r *mutationResolver) UpdateProjectPage(ctx context.Context, input models.U
 			code = "INVALID_PROJECT_FILE"
 		} else if updateProjectPageErr == projectPage.ErrHomeworkLocked {
 			code = "HOMEWORK_LOCKED"
+		} else if updateProjectPageErr == projectPage.ErrKidCannotPublish {
+			code = "KID_CANNOT_PUBLISH"
 		}
 		return nil, &gqlerror.Error{
 			Path:    graphql.GetPath(ctx),

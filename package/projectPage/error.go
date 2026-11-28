@@ -27,4 +27,6 @@ var (
 	ErrHomeworkLocked = errors.New("HOMEWORK_LOCKED")
 	// ErrWorkNotWithTeacher — the work went back to the student while a teacher was editing it.
 	ErrWorkNotWithTeacher = errors.New("WORK_NOT_WITH_TEACHER")
+	// ErrKidCannotPublish — a kid account's projects do not go to the public gallery.
+	ErrKidCannotPublish = errors.New("KID_CANNOT_PUBLISH")
 )

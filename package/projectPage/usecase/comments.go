@@ -2,13 +2,11 @@ package usecase
 
 import (
 	"fmt"
-	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
 
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/auth"
-	"github.com/skinnykaen/robbo_student_personal_account.git/package/lmsdb"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/models"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/profanity"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/projectPage"
@@ -346,43 +344,9 @@ func (p *ProjectPageUseCaseImpl) buildCommentTree(
 	return roots, nil
 }
 
+// lookupCommentAuthor gives the public name to every reader: comments are open to guests.
+// FullName stays in the response, empty, for clients that still read it.
 func lookupCommentAuthor(userID string) models.CommentAuthorHTTP {
 	userID = strings.TrimSpace(userID)
-	out := models.CommentAuthorHTTP{ID: userID, Nickname: "User " + userID, FullName: ""}
-	if userID == "" {
-		return out
-	}
-	id, err := strconv.ParseInt(userID, 10, 64)
-	if err != nil || id <= 0 {
-		return out
-	}
-	reader, err := lmsdb.NewReaderFromConfig()
-	if err != nil {
-		return out
-	}
-	defer reader.Close()
-	profile, err := reader.LookupAuthUserProfileByID(id)
-	if err != nil || profile == nil {
-		return out
-	}
-	out.Nickname = strings.TrimSpace(profile.Username)
-	name := strings.TrimSpace(profile.ProfileName)
-	if name == "" {
-		parts := []string{strings.TrimSpace(profile.FirstName), strings.TrimSpace(profile.LastName)}
-		var nonEmpty []string
-		for _, p := range parts {
-			if p != "" {
-				nonEmpty = append(nonEmpty, p)
-			}
-		}
-		name = strings.Join(nonEmpty, " ")
-	}
-	out.FullName = name
-	if out.Nickname == "" {
-		out.Nickname = name
-	}
-	if out.Nickname == "" {
-		out.Nickname = "User " + userID
-	}
-	return out
+	return models.CommentAuthorHTTP{ID: userID, Nickname: lookupPublicAuthorInfo(userID).Name}
 }

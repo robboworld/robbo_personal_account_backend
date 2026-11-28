@@ -988,6 +988,11 @@ func ErrorHandling(err error, c *gin.Context) {
 			"error": err.Error(),
 			"code":  "WORK_NOT_WITH_TEACHER",
 		})
+	case errors.Is(err, projectPage.ErrKidCannotPublish):
+		c.AbortWithStatusJSON(http.StatusForbidden, gin.H{
+			"error": err.Error(),
+			"code":  "KID_CANNOT_PUBLISH",
+		})
 	case errors.Is(err, projectPage.ErrProfanityDetected):
 		c.AbortWithStatusJSON(http.StatusBadRequest, gin.H{"error": "profanity_detected"})
 	case errors.Is(err, projectPage.ErrCommentNotFound):

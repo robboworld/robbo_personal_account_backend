@@ -197,7 +197,7 @@ func (p *ProjectPageUseCaseImpl) enrichAndCheckRead(projectPageId, viewerId stri
 		return nil, nil, acc, err
 	}
 	core.AuthorUserId = row.OwnerUserID
-	author := lookupAuthorInfo(row.OwnerUserID)
+	author := lookupAuthorInfoFor(viewerId, role, row)
 	core.AuthorName = author.Name
 	core.AuthorAvatarId = author.AvatarID
 	core.IsOwner = acc.IsOwner
@@ -251,6 +251,7 @@ func checkSaveAccess(viewerId string, row *models.ScratchProjectDB) (teacherEdit
 	return true, checkTeacherEdit(viewerId, row)
 }
 
+// enrichPublicList always gives the public author name: the list goes to guests.
 func (p *ProjectPageUseCaseImpl) enrichPublicList(pages []*models.ProjectPageCore) {
 	for _, core := range pages {
 		if core == nil {
@@ -261,7 +262,7 @@ func (p *ProjectPageUseCaseImpl) enrichPublicList(pages []*models.ProjectPageCor
 			continue
 		}
 		core.AuthorUserId = row.OwnerUserID
-		author := lookupAuthorInfo(row.OwnerUserID)
+		author := lookupPublicAuthorInfo(row.OwnerUserID)
 		core.AuthorName = author.Name
 		core.AuthorAvatarId = author.AvatarID
 		core.IsOwner = false
@@ -318,6 +319,9 @@ func (p *ProjectPageUseCaseImpl) UpdateProjectPage(projectPage *models.ProjectPa
 	projectPage.ProjectId = existing.ProjectId
 
 	if acc.CanWrite && !existing.IsShared && projectPage.IsShared {
+		if err := checkOwnerMayPublish(row.OwnerUserID); err != nil {
+			return nil, err
+		}
 		if err := p.enforcePublishSizeLimit(authorId, existing.ProjectPageId); err != nil {
 			return nil, err
 		}

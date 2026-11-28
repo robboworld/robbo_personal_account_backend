@@ -241,6 +241,46 @@ func (r *Reader) SearchAuthUsersPrefix(q string, limit int, includeInactive bool
 	return out, rows.Err()
 }
 
+// SearchPublicAuthorIDs finds active users by a username substring, for the search open to guests:
+// never by email or full name. Kid accounts and usernames that are an email address are left out,
+// because neither is shown to guests.
+func (r *Reader) SearchPublicAuthorIDs(q string, limit int) ([]int64, error) {
+	q = strings.TrimSpace(q)
+	if q == "" {
+		return nil, nil
+	}
+	if limit < 1 || limit > 50 {
+		limit = 50
+	}
+	pattern := "%" + escapeLike(q) + "%"
+	prefix := escapeLike(q) + "%"
+	rows, err := r.db.Query(`
+		SELECT u.id
+		FROM auth_user u
+		WHERE u.is_active = 1
+		  AND LOWER(u.username) LIKE LOWER(?) ESCAPE '\\'
+		  AND u.username NOT LIKE '%@%'
+		  AND LOWER(u.email) NOT LIKE ?
+		ORDER BY
+			CASE WHEN LOWER(u.username) LIKE LOWER(?) ESCAPE '\\' THEN 0 ELSE 1 END,
+			u.username ASC
+		LIMIT ?`, pattern, "%@"+auth.KidEmailDomain, prefix, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
 // GetAuthUserForIndex loads one auth_user row for ES upsert (includes inactive).
 func (r *Reader) GetAuthUserForIndex(userID int64) (*AuthUserSearchHit, error) {
 	if userID <= 0 {
