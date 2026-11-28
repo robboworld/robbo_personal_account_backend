@@ -272,3 +272,11 @@ func TestDownloadHeaders(t *testing.T) {
 		t.Fatalf("someone else's file: %d", w.Code)
 	}
 }
+
+func TestEmptyFileGetsItsOwnCode(t *testing.T) {
+	uc := &fakeUC{enabled: true, maxBytes: 1 << 20, afterBody: func(context.Context) error { return userfiles.ErrFileEmpty }}
+	w := upload(t, router(uc), 0)
+	if w.Code != http.StatusBadRequest || !strings.Contains(w.Body.String(), `"code":"FILE_EMPTY"`) {
+		t.Fatalf("status=%d body=%s, want 400 FILE_EMPTY", w.Code, w.Body)
+	}
+}

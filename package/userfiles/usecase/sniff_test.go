@@ -100,7 +100,6 @@ func TestClassifyRejects(t *testing.T) {
 		{"game.docx", sb3},
 		{"photo.jpg", []byte("%PDF-1.7\n")},
 		{"binary.txt", []byte("text\x00more")},
-		{"empty.txt", []byte{}},
 		{"noext", []byte("hello")},
 		{"cut.stl", append(make([]byte, 80), 5, 0, 0, 0, 1, 2, 3)},
 		{"page.stl", []byte("<html><script>alert(1)</script></html>")},

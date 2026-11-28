@@ -16,8 +16,10 @@ var (
 	ErrDisabled           = errors.New("user files are disabled")
 	ErrFileNotFound       = errors.New("FILE_NOT_FOUND")
 	ErrFileTypeNotAllowed = errors.New("FILE_TYPE_NOT_ALLOWED")
-	ErrFileSizeExceeded   = errors.New("FILE_SIZE_EXCEEDED")
-	ErrFileCountExceeded  = errors.New("FILE_COUNT_EXCEEDED")
+	// ErrFileEmpty — the file has no bytes: its type is allowed, there is just nothing to store.
+	ErrFileEmpty         = errors.New("FILE_EMPTY")
+	ErrFileSizeExceeded  = errors.New("FILE_SIZE_EXCEEDED")
+	ErrFileCountExceeded = errors.New("FILE_COUNT_EXCEEDED")
 	// ErrFileContentNotAllowed — the type is allowed but the contents are not: macros,
 	// scripts, executables or archives inside, an image too large to decode, an encrypted PDF,
 	// an APK that is not an App Inventor build.

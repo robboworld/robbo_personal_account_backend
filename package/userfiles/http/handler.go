@@ -253,6 +253,8 @@ func errorHandling(err error, c *gin.Context) {
 		coded(http.StatusNotFound, "FILE_NOT_FOUND")
 	case errors.Is(err, userfiles.ErrFileTypeNotAllowed):
 		coded(http.StatusUnsupportedMediaType, "FILE_TYPE_NOT_ALLOWED")
+	case errors.Is(err, userfiles.ErrFileEmpty):
+		coded(http.StatusBadRequest, "FILE_EMPTY")
 	case errors.Is(err, userfiles.ErrFileContentNotAllowed):
 		coded(http.StatusUnsupportedMediaType, "FILE_CONTENT_NOT_ALLOWED")
 	case errors.Is(err, userfiles.ErrTooManyUploads):

@@ -111,8 +111,11 @@ func kindForName(name string) string {
 // its MIME type. head is the start of the file (up to 512 bytes), ra/size the whole of it.
 func Classify(name string, head []byte, ra io.ReaderAt, size int64) (kind, mime string, err error) {
 	claimed := kindForName(name)
-	if claimed == "" || size == 0 {
+	if claimed == "" {
 		return "", "", userfiles.ErrFileTypeNotAllowed
+	}
+	if size == 0 {
+		return "", "", userfiles.ErrFileEmpty
 	}
 	// STL has no signature: a binary one may start with anything, even "solid".
 	if claimed == kindSTL {

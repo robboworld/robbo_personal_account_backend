@@ -334,3 +334,15 @@ func TestJPEGKeepsOrientationWithoutEXIF(t *testing.T) {
 		t.Fatal("EXIF survived")
 	}
 }
+
+func TestEmptyFileIsEmptyNotForbidden(t *testing.T) {
+	for _, name := range []string{"notes.txt", "photo.png", "game.sb3"} {
+		if _, _, err := Classify(name, nil, bytes.NewReader(nil), 0); !errors.Is(err, userfiles.ErrFileEmpty) {
+			t.Errorf("%s: err=%v, want ErrFileEmpty", name, err)
+		}
+	}
+	// A type that is not allowed is refused for its type, empty or not.
+	if _, _, err := Classify("run.exe", nil, bytes.NewReader(nil), 0); !errors.Is(err, userfiles.ErrFileTypeNotAllowed) {
+		t.Errorf("run.exe: err=%v, want ErrFileTypeNotAllowed", err)
+	}
+}
