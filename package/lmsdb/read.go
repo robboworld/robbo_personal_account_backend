@@ -20,15 +20,21 @@ type Reader struct {
 	shared bool // process-wide pool from sharedDB: Close is a no-op
 }
 
-func NewReaderFromConfig() (*Reader, error) {
-	dsn := viper.GetString("lmsMysql.dsn")
-	if dsn == "" {
-		dsn = viper.GetString("LMS_MYSQL_DSN")
+func readDSN() string {
+	if dsn := viper.GetString("lmsMysql.dsn"); dsn != "" {
+		return dsn
 	}
+	return viper.GetString("LMS_MYSQL_DSN")
+}
+
+// NewReaderFromConfig opens the shared pool without a caller deadline: the first ping is
+// bounded only by the DSN timeouts (5s each by default, see ensureParseTimeDSN).
+func NewReaderFromConfig() (*Reader, error) {
+	dsn := readDSN()
 	if dsn == "" {
 		return nil, errors.New("lmsMysql.dsn or LMS_MYSQL_DSN is not configured")
 	}
-	db, err := sharedDB(dsn, "lms mysql")
+	db, err := sharedDB(context.Background(), dsn, "lms mysql")
 	if err != nil {
 		return nil, err
 	}

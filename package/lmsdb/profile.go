@@ -1,6 +1,7 @@
 package lmsdb
 
 import (
+	"context"
 	"database/sql"
 	"encoding/json"
 	"errors"
@@ -168,7 +169,7 @@ func NewWriterFromConfig() (*Writer, error) {
 	if dsn == "" {
 		return nil, errors.New("lmsMysql.writeDsn or LMS_MYSQL_WRITE_DSN is not configured")
 	}
-	db, err := sharedDB(dsn, "lms mysql write")
+	db, err := sharedDB(context.Background(), dsn, "lms mysql write")
 	if err != nil {
 		return nil, err
 	}

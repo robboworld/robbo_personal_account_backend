@@ -155,3 +155,32 @@ func TestNewWithoutAddress(t *testing.T) {
 		t.Fatal("New without an address should turn scanning off")
 	}
 }
+
+// /readyz passes its per-check deadline in ctx: Ping must stop there even when the client
+// Timeout is much longer and clamd accepted the connection but never answers.
+func TestPingHonorsContextDeadline(t *testing.T) {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ln.Close()
+	release := make(chan struct{})
+	defer close(release)
+	go func() {
+		conn, err := ln.Accept()
+		if err == nil {
+			defer conn.Close()
+			<-release // never answers
+		}
+	}()
+	c := &Clamd{Address: ln.Addr().String(), Timeout: 30 * time.Second}
+	ctx, cancel := context.WithTimeout(context.Background(), 200*time.Millisecond)
+	defer cancel()
+	start := time.Now()
+	if err := c.Ping(ctx); !errors.Is(err, ErrUnavailable) {
+		t.Fatalf("Ping error = %v, want ErrUnavailable", err)
+	}
+	if took := time.Since(start); took > time.Second {
+		t.Fatalf("Ping took %v, want the 200ms ctx deadline", took)
+	}
+}

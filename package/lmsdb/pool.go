@@ -19,10 +19,16 @@ var (
 // sharedDB returns one connection pool per DSN for the whole process. Readers and writers
 // used to open and ping a new pool on every call, including the per-request activity check.
 // A failed connection is not cached, so the next call retries.
-func sharedDB(dsn, label string) (*sql.DB, error) {
+//
+// The first ping runs outside poolsMu and under ctx: while MySQL hangs, a caller (the
+// /readyz probe, a login) gives up at its own deadline instead of queueing behind the
+// mutex for another caller's ping. Two callers racing on an empty cache both ping; the
+// loser closes its pool and takes the winner's.
+func sharedDB(ctx context.Context, dsn, label string) (*sql.DB, error) {
 	poolsMu.Lock()
-	defer poolsMu.Unlock()
-	if db := pools[dsn]; db != nil {
+	db := pools[dsn]
+	poolsMu.Unlock()
+	if db != nil {
 		return db, nil
 	}
 	cfg, err := mysqlConfig(dsn, tlsCAPath())
@@ -33,13 +39,19 @@ func sharedDB(dsn, label string) (*sql.DB, error) {
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", label, err)
 	}
-	db := sql.OpenDB(connector)
+	db = sql.OpenDB(connector)
 	db.SetMaxOpenConns(20)
 	db.SetMaxIdleConns(5)
 	db.SetConnMaxLifetime(5 * time.Minute)
-	if err := db.Ping(); err != nil {
+	if err := db.PingContext(ctx); err != nil {
 		_ = db.Close()
 		return nil, fmt.Errorf("%s ping: %w", label, err)
+	}
+	poolsMu.Lock()
+	defer poolsMu.Unlock()
+	if cached := pools[dsn]; cached != nil {
+		_ = db.Close()
+		return cached, nil
 	}
 	pools[dsn] = db
 	return db, nil
@@ -59,9 +71,9 @@ func CloseAll(context.Context) error {
 
 // Ping checks the configured LMS MySQL (readiness probe).
 func Ping(ctx context.Context) error {
-	r, err := NewReaderFromConfig()
+	db, err := sharedDB(ctx, readDSN(), "lms mysql")
 	if err != nil {
 		return err
 	}
-	return r.db.PingContext(ctx)
+	return db.PingContext(ctx)
 }
