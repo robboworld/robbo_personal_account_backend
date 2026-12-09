@@ -35,6 +35,21 @@ type BanUseCaseImpl struct {
 	bans     moderation.Gateway
 	sessions licensing.Gateway
 	search   *usersearch.Service
+	// openWriter opens the LMS MySQL writer; nil means lmsdb.NewWriterFromConfig (tests override it).
+	openWriter func() (lmsActiveWriter, error)
+}
+
+// lmsActiveWriter is the slice of *lmsdb.Writer the ban flow needs.
+type lmsActiveWriter interface {
+	SetUserActive(userID int64, active bool) error
+	Close() error
+}
+
+func (u *BanUseCaseImpl) newWriter() (lmsActiveWriter, error) {
+	if u.openWriter != nil {
+		return u.openWriter()
+	}
+	return lmsdb.NewWriterFromConfig()
 }
 
 // BanUseCaseModule is the FX output.
@@ -113,7 +128,7 @@ func (u *BanUseCaseImpl) BanUser(callerID, targetID, reason string, expiresAt *t
 		return nil, err
 	}
 
-	writer, err := lmsdb.NewWriterFromConfig()
+	writer, err := u.newWriter()
 	if err != nil {
 		return nil, err
 	}
@@ -161,23 +176,21 @@ func (u *BanUseCaseImpl) UnbanUser(callerID, targetID, reason string) (*models.U
 		return nil, err
 	}
 
+	// No open ban → nothing to undo. Do NOT touch LMS is_active here: Open edX also
+	// keeps is_active=0 for accounts with an unconfirmed email, and flipping it
+	// would let an admin "unban" bypass email confirmation.
 	active, err := u.bans.GetOpenBan(targetID)
-	if errors.Is(err, gorm.ErrRecordNotFound) || active == nil {
-		// Still ensure LMS is active (repair path for manual is_active=0).
-		writer, wErr := lmsdb.NewWriterFromConfig()
-		if wErr != nil {
-			return nil, ErrNotBanned
-		}
-		defer writer.Close()
-		_ = writer.SetUserActive(targetNum, true)
-		u.syncSearchActive(targetID)
+	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, ErrNotBanned
 	}
 	if err != nil {
 		return nil, err
 	}
+	if active == nil {
+		return nil, ErrNotBanned
+	}
 
-	writer, err := lmsdb.NewWriterFromConfig()
+	writer, err := u.newWriter()
 	if err != nil {
 		return nil, err
 	}
