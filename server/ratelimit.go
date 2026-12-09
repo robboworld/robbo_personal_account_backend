@@ -68,7 +68,7 @@ func (l *ipRateLimiter) sweep(cutoff time.Time) {
 
 func isAuthAbusePath(path string) bool {
 	switch path {
-	case "/auth/sign-in", "/auth/sign-up",
+	case "/auth/sign-in",
 		"/auth/oidc/verify-credentials", "/auth/oidc/password-login":
 		return true
 	default:

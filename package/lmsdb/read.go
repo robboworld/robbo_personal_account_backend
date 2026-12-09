@@ -60,6 +60,9 @@ type AuthUserLogin struct {
 }
 
 // LookupAuthUserForLogin loads auth_user by email or username for password verification.
+// It reads auth_user.password, so only the LMS password fallback (AUTH_LMS_PASSWORD_FALLBACK,
+// dev stand) may call it: on the servers lk_readonly must not read that column
+// (robbo-openedx-stack docs/lk-mysql-access.md). Use LookupAuthUserStatusByID for anything else.
 func (r *Reader) LookupAuthUserForLogin(login string) (*AuthUserLogin, error) {
 	const q = `SELECT id, username, email, password, is_staff, is_superuser, is_active
 		FROM auth_user WHERE LOWER(email) = LOWER(?) OR LOWER(username) = LOWER(?) LIMIT 1`
@@ -78,24 +81,6 @@ func (r *Reader) LookupAuthUserForLogin(login string) (*AuthUserLogin, error) {
 	return &u, nil
 }
 
-// Authenticate verifies email-or-username/password against openedx.auth_user (Django pbkdf2_sha256).
-func (r *Reader) Authenticate(login, password string) (*AuthUserLogin, error) {
-	u, err := r.LookupAuthUserForLogin(login)
-	if err != nil {
-		return nil, err
-	}
-	if u == nil {
-		return nil, auth.ErrUserNotFound
-	}
-	if !u.IsActive {
-		return nil, auth.ErrUserInactive
-	}
-	if !VerifyDjangoPassword(password, u.Password) {
-		return nil, auth.ErrInvalidCredentials
-	}
-	return u, nil
-}
-
 // LookupAuthUserByID returns auth_user username/email for an LMS user id.
 func (r *Reader) LookupAuthUserByID(id int64) (*AuthUserRow, error) {
 	const q = `SELECT id, username, email FROM auth_user WHERE id = ? LIMIT 1`
@@ -107,6 +92,30 @@ func (r *Reader) LookupAuthUserByID(id int64) (*AuthUserRow, error) {
 		}
 		return nil, err
 	}
+	return &u, nil
+}
+
+// AuthUserStatus is an auth_user row with its activity flag, without the password hash.
+type AuthUserStatus struct {
+	ID       int64
+	Username string
+	Email    string
+	IsActive bool
+}
+
+// LookupAuthUserStatusByID returns username, email and is_active of an LMS user id (nil when
+// there is no such user). It does not read auth_user.password.
+func (r *Reader) LookupAuthUserStatusByID(id int64) (*AuthUserStatus, error) {
+	const q = `SELECT id, username, email, is_active FROM auth_user WHERE id = ? LIMIT 1`
+	var u AuthUserStatus
+	var isActive int
+	if err := r.db.QueryRow(q, id).Scan(&u.ID, &u.Username, &u.Email, &isActive); err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, err
+	}
+	u.IsActive = isActive != 0
 	return &u, nil
 }
 

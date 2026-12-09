@@ -281,6 +281,8 @@ func verifyLMSCredentials(login, password string) (*lmsdb.AuthUserLogin, string,
 
 	u, err := reader.LookupAuthUserForLogin(login)
 	if err != nil {
+		// Without SELECT on auth_user.password this is "command denied … for column 'password'".
+		log.Printf("oidc password login: lms lookup: %v", err)
 		return nil, "lms_unavailable", http.StatusServiceUnavailable
 	}
 	if u == nil {

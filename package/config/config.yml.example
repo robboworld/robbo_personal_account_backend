@@ -7,7 +7,9 @@ graphqlServer:
 auth:
   # legacy_jwt | oidc_bff | lms_db
   mode: "oidc_bff"
-  # When true with oidc_bff: email+password fallback via LMS MySQL (openedx.auth_user)
+  # When true with oidc_bff: email+password fallback via LMS MySQL (openedx.auth_user).
+  # Dev stand only: the LK then reads auth_user.password, and on the servers lk_readonly must not
+  # read that column (robbo-openedx-stack docs/lk-mysql-access.md).
   lmsPasswordFallback: false
   # Override via env: AUTH_ACCESS_SIGNING_KEY, AUTH_REFRESH_SIGNING_KEY, AUTH_MODE
   access_signing_key: ""
@@ -40,6 +42,10 @@ lmsMysql:
   dsn: "lk_readonly:lk_readonly_change_me@tcp(localhost:3307)/openedx"
   # Or env LMS_MYSQL_WRITE_DSN — INSERT/UPDATE on auth_user + auth_userprofile only
   writeDsn: "lk_write:lk_write_change_me@tcp(localhost:3307)/openedx"
+  # Or env LMS_MYSQL_TLS_CA — PEM of the MySQL server CA (on Tutor: ca.pem from the MySQL data
+  # directory). Set: both DSNs connect over TLS pinned to this CA (the host name is not checked,
+  # the DSN has an IP); a DSN with its own tls= keeps it. Empty: no TLS, as before.
+  tlsCa: ""
 
 elasticsearch:
   # Or env ELASTICSEARCH_URL. Empty / disabled → MySQL-only username search.
@@ -57,6 +63,14 @@ lmsNotifications:
   enabled: false
   # baseUrl: "http://lms:8000"   # empty = EDX_API_BASE_URL
   clientId: "lk-service"
+
+# LMS users of kid accounts (class sign-in): created through the LMS service API
+# (robbo_lk_accounts/service_api.py) with the lk-service app above (lmsNotifications.baseUrl /
+# clientId / clientSecret), not by INSERT into auth_user over lk_write. Env: LMS_ACCOUNTS_API_ENABLED.
+# The LMS needs ROBBO_LK_ACCOUNTS_SERVICE_USERS (Tutor plugin robbo-lk-integration). The LK has no
+# sign-up of its own: people register in the LMS.
+lmsAccounts:
+  enabled: false
 
 portalOutbox:
   enabled: false

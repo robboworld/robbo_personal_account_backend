@@ -35,7 +35,6 @@ func NewAuthHandler(
 func (h *Handler) InitAuthRoutes(router *gin.Engine) {
 	authGroup := router.Group("/auth")
 	{
-		authGroup.POST("/sign-up", h.SignUp)
 		authGroup.POST("/sign-in", h.SignIn)
 		authGroup.GET("/refresh", h.Refresh)
 		authGroup.POST("/sign-out", h.SignOut)
@@ -82,48 +81,6 @@ func (h *Handler) SignIn(c *gin.Context) {
 	if err != nil {
 		log.Println(err)
 		ErrorHandling(err, c)
-		return
-	}
-
-	setRefreshToken(refreshToken, c)
-
-	c.JSON(http.StatusOK, signInResponse{
-		AccessToken: accessToken,
-	})
-}
-
-type signUpBody struct {
-	models.UserHTTP
-	PhoneNumber          string `json:"phone_number"`
-	HonorCode            bool   `json:"honor_code"`
-	MarketingEmailsOptIn bool   `json:"marketing_emails_opt_in"`
-}
-
-func (h *Handler) SignUp(c *gin.Context) {
-
-	body := &signUpBody{}
-
-	if err := c.BindJSON(body); err != nil {
-		c.AbortWithStatus(http.StatusBadRequest)
-		return
-	}
-
-	userCore := body.UserHTTP.ToCore()
-	userCore.PhoneNumber = strings.TrimSpace(body.PhoneNumber)
-	userCore.HonorCode = body.HonorCode
-	userCore.MarketingOptIn = body.MarketingEmailsOptIn
-
-	accessToken, refreshToken, err := h.delegate.SignUpCore(&userCore, clientInfoFromRequest(c))
-	if err != nil {
-		ErrorHandling(err, c)
-		return
-	}
-
-	if auth.IsOidcBffMode() && !auth.LmsPasswordFallbackEnabled() {
-		c.JSON(http.StatusOK, gin.H{
-			"ok":   true,
-			"next": "oidc",
-		})
 		return
 	}
 

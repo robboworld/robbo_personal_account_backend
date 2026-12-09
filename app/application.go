@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"github.com/skinnykaen/robbo_student_personal_account.git/app/modules"
+	"github.com/skinnykaen/robbo_student_personal_account.git/package/auth"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/config"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/db_client"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/lmsdb"
@@ -27,6 +28,10 @@ func InvokeWith(options ...fx.Option) *fx.App {
 	}
 	if err := oidc.InitSharedStoreFromConfig(); err != nil {
 		log.Printf("[oidc] PKCE store fallback to memory: %v", err)
+	}
+	if auth.LmsPasswordFallbackEnabled() {
+		log.Printf("[auth] LMS password fallback is on: the LK reads openedx.auth_user.password and checks passwords itself. " +
+			"Dev stand only: on the servers lk_readonly must not read that column; without the grant password logins fail with \"command denied\".")
 	}
 	var di = []fx.Option{
 		// Stop hooks run in reverse: the HTTP server drains first, LMS pools close last.

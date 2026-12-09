@@ -10,7 +10,7 @@ import (
 
 func csrfExemptPath(path string) bool {
 	switch path {
-	case "/auth/sign-in", "/auth/sign-up",
+	case "/auth/sign-in",
 		"/auth/oidc/verify-credentials", "/auth/oidc/password-login",
 		"/auth/refresh":
 		return true

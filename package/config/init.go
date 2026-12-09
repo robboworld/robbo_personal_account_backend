@@ -38,6 +38,9 @@ func Init() error {
 	if os.Getenv("LMS_MYSQL_WRITE_DSN") != "" {
 		viper.Set("lmsMysql.writeDsn", os.Getenv("LMS_MYSQL_WRITE_DSN"))
 	}
+	if os.Getenv("LMS_MYSQL_TLS_CA") != "" {
+		viper.Set("lmsMysql.tlsCa", os.Getenv("LMS_MYSQL_TLS_CA"))
+	}
 	if os.Getenv("AUTH_MODE") != "" {
 		viper.Set("auth.mode", os.Getenv("AUTH_MODE"))
 	}
@@ -113,6 +116,13 @@ func Init() error {
 	}
 	if os.Getenv("LMS_NOTIFICATIONS_CLIENT_SECRET") != "" {
 		viper.Set("lmsNotifications.clientSecret", os.Getenv("LMS_NOTIFICATIONS_CLIENT_SECRET"))
+	}
+	// LMS users of kid accounts through the LMS service API (package/lmsaccounts), as the same
+	// lk-service app; off = INSERT into auth_user over lk_write. Sign-up is only in the LMS.
+	if os.Getenv("LMS_ACCOUNTS_API_ENABLED") == "true" {
+		viper.Set("lmsAccounts.enabled", true)
+	} else if os.Getenv("LMS_ACCOUNTS_API_ENABLED") == "false" {
+		viper.Set("lmsAccounts.enabled", false)
 	}
 	if os.Getenv("ELASTICSEARCH_URL") != "" {
 		viper.Set("elasticsearch.url", os.Getenv("ELASTICSEARCH_URL"))

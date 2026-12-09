@@ -16,6 +16,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/skinnykaen/robbo_student_personal_account.git/package/lmsaccounts"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/lmsdb"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/models"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/teacherclass"
@@ -81,7 +82,15 @@ var kidNow = func() time.Time { return time.Now().UTC() }
 
 // createKidLMSUser makes the LMS user of a kid account. The password cannot be used ("!"
 // prefix, as Django's unusable password): the child signs in only through the class page.
+// Through the LMS service API when lmsAccounts.enabled, else INSERT over lk_write.
 var createKidLMSUser = func(username, email, name string) (int64, error) {
+	if lmsaccounts.Enabled() {
+		client, err := lmsaccounts.FromConfig()
+		if err != nil {
+			return 0, err
+		}
+		return client.CreateKid(lmsaccounts.NewKid{Username: username, Email: email, Name: name})
+	}
 	writer, err := lmsdb.NewWriterFromConfig()
 	if err != nil {
 		return 0, err
@@ -111,15 +120,11 @@ var lookupKidLMSUser = func(userID string) (*kidLMSUser, error) {
 		return nil, err
 	}
 	defer reader.Close()
-	row, err := reader.LookupAuthUserByID(id)
+	row, err := reader.LookupAuthUserStatusByID(id)
 	if err != nil || row == nil {
 		return nil, err
 	}
-	login, err := reader.LookupAuthUserForLogin(row.Username)
-	if err != nil || login == nil || login.ID != id {
-		return nil, err
-	}
-	return &kidLMSUser{Username: login.Username, Email: login.Email, Active: login.IsActive}, nil
+	return &kidLMSUser{Username: row.Username, Email: row.Email, Active: row.IsActive}, nil
 }
 
 func randomToken(n int) (string, error) {

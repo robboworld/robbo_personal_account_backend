@@ -70,11 +70,6 @@ func (a *AuthUseCaseImpl) SignIn(email, password string, role uint, client auth.
 	return "", "", auth.ErrLegacyAuthDisabled
 }
 
-// SignUp registers the account in LMS; the legacy Postgres sign-up was removed.
-func (a *AuthUseCaseImpl) SignUp(userCore *models.UserCore, client auth.ClientInfo) (accessToken, refreshToken string, err error) {
-	return a.signUpLMS(userCore, client)
-}
-
 func (a *AuthUseCaseImpl) ParseToken(token string, key []byte) (claims *models.UserClaims, err error) {
 	data, err := jwt.ParseWithClaims(token, &models.UserClaims{},
 		func(token *jwt.Token) (interface{}, error) {

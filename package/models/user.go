@@ -52,8 +52,6 @@ type UserCore struct {
 	Lastname         string
 	Company          string
 	PhoneNumber      string
-	HonorCode        bool
-	MarketingOptIn   bool
 	Bio              string
 	LevelOfEducation string
 	Country          string

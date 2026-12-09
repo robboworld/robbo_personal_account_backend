@@ -36,15 +36,6 @@ func (s *AuthDelegateImpl) SignIn(email, password string, role uint, client auth
 	return s.UseCase.SignIn(email, password, role, client)
 }
 
-func (s *AuthDelegateImpl) SignUp(userHttp *models.UserHTTP, client auth.ClientInfo) (accessToken, refreshToken string, err error) {
-	userCore := userHttp.ToCore()
-	return s.UseCase.SignUp(&userCore, client)
-}
-
-func (s *AuthDelegateImpl) SignUpCore(userCore *models.UserCore, client auth.ClientInfo) (accessToken, refreshToken string, err error) {
-	return s.UseCase.SignUp(userCore, client)
-}
-
 func (s *AuthDelegateImpl) RefreshToken(refreshToken string) (newAccessToken string, newRefreshToken string, err error) {
 	return s.UseCase.RefreshToken(refreshToken)
 }

@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"sync"
 	"time"
+
+	"github.com/go-sql-driver/mysql"
 )
 
 var (
@@ -23,10 +25,15 @@ func sharedDB(dsn, label string) (*sql.DB, error) {
 	if db := pools[dsn]; db != nil {
 		return db, nil
 	}
-	db, err := sql.Open("mysql", ensureParseTimeDSN(dsn))
+	cfg, err := mysqlConfig(dsn, tlsCAPath())
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%s: %w", label, err)
 	}
+	connector, err := mysql.NewConnector(cfg)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", label, err)
+	}
+	db := sql.OpenDB(connector)
 	db.SetMaxOpenConns(20)
 	db.SetMaxIdleConns(5)
 	db.SetConnMaxLifetime(5 * time.Minute)
