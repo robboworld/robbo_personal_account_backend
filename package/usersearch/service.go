@@ -29,6 +29,30 @@ type Hit struct {
 	FullName string `json:"fullName"`
 	IsActive bool   `json:"isActive"`
 	Role     int    `json:"role"`
+	// Status is set by the HTTP layer: StatusActive, StatusInactive or StatusBanned.
+	Status string `json:"status"`
+}
+
+// Account statuses for the admin users list. LMS is_active=0 alone does not mean a ban:
+// Open edX keeps it 0 until the email is confirmed. A ban is a record in lk_user_bans.
+const (
+	StatusActive   = "active"
+	StatusInactive = "inactive"
+	StatusBanned   = "banned"
+)
+
+// ApplyStatuses fills Status on each hit: banned (a ban in force) wins over the LMS flag.
+func ApplyStatuses(items []Hit, banned map[string]bool) {
+	for i := range items {
+		switch {
+		case banned[items[i].ID]:
+			items[i].Status = StatusBanned
+		case items[i].IsActive:
+			items[i].Status = StatusActive
+		default:
+			items[i].Status = StatusInactive
+		}
+	}
 }
 
 // Service searches LMS users via Elasticsearch with MySQL fallback.

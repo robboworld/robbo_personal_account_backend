@@ -229,3 +229,8 @@ func (u *BanUseCaseImpl) ProcessExpiredBans() (int, error) {
 	}
 	return count, nil
 }
+
+// ActiveBannedUserIDs marks which of lmsUserIDs have a ban in force right now.
+func (u *BanUseCaseImpl) ActiveBannedUserIDs(lmsUserIDs []string) (map[string]bool, error) {
+	return u.bans.ActiveBannedUserIDs(lmsUserIDs)
+}

@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/auth"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/models"
+	"github.com/skinnykaen/robbo_student_personal_account.git/package/moderation"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/usersearch"
 )
 
@@ -15,11 +16,13 @@ import (
 type Handler struct {
 	authDelegate auth.Delegate
 	service      *usersearch.Service
+	bans         moderation.Delegate
 }
 
-// NewHandler creates a user search HTTP handler.
-func NewHandler(authDelegate auth.Delegate, service *usersearch.Service) Handler {
-	return Handler{authDelegate: authDelegate, service: service}
+// NewHandler creates a user search HTTP handler. bans tells a banned user from one whose
+// LMS account is simply not active; nil marks every inactive user as inactive.
+func NewHandler(authDelegate auth.Delegate, service *usersearch.Service, bans moderation.Delegate) Handler {
+	return Handler{authDelegate: authDelegate, service: service, bans: bans}
 }
 
 // InitRoutes mounts /api/users/search routes.
@@ -73,6 +76,19 @@ func (h *Handler) Search(c *gin.Context) {
 	if items == nil {
 		items = []usersearch.Hit{}
 	}
+	banned := map[string]bool{}
+	if h.bans != nil && len(items) > 0 {
+		ids := make([]string, 0, len(items))
+		for _, it := range items {
+			ids = append(ids, it.ID)
+		}
+		banned, err = h.bans.ActiveBannedUserIDs(ids)
+		if err != nil {
+			c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+	}
+	usersearch.ApplyStatuses(items, banned)
 	c.JSON(http.StatusOK, gin.H{"items": items})
 }
 

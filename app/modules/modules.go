@@ -475,7 +475,7 @@ func SetupHandler(
 		),
 		PaymentsHandler:      payhttp.NewPaymentsHandler(delegate.AuthDelegate, delegate.PaymentsDelegate),
 		NotificationsHandler: notificationhttp.NewNotificationHandler(delegate.AuthDelegate, usecase.NotificationsUseCase),
-		UserSearchHandler:    usersearchhttp.NewHandler(delegate.AuthDelegate, userSearch),
+		UserSearchHandler:    usersearchhttp.NewHandler(delegate.AuthDelegate, userSearch, delegate.ModerationDelegate),
 		ModerationHandler:    modhttp.NewHandler(delegate.AuthDelegate, delegate.ModerationDelegate),
 		TeacherClassHandler:  tchtpp.NewTeacherClassHandler(delegate.AuthDelegate, usecase.TeacherClassUseCase),
 		KidLoginHandler:      tchtpp.NewKidLoginHandler(delegate.AuthDelegate, usecase.TeacherClassUseCase, gateway.LicensingGateway),

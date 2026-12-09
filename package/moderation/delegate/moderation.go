@@ -41,3 +41,7 @@ func (d *ModerationDelegateImpl) GetActiveBan(lmsUserID string) (*models.UserBan
 func (d *ModerationDelegateImpl) ListBanHistory(lmsUserID string, limit int) ([]*models.UserBanCore, error) {
 	return d.UseCase.ListBanHistory(lmsUserID, limit)
 }
+
+func (d *ModerationDelegateImpl) ActiveBannedUserIDs(lmsUserIDs []string) (map[string]bool, error) {
+	return d.UseCase.ActiveBannedUserIDs(lmsUserIDs)
+}

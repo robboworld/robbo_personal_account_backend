@@ -158,3 +158,27 @@ func (g *BansGatewayImpl) ListExpiredActiveBans(now time.Time, limit int) ([]*mo
 	}
 	return out, nil
 }
+
+// ActiveBannedUserIDs returns which of lmsUserIDs have a ban in force right now
+// (same rule as GetActiveBan), in one query.
+func (g *BansGatewayImpl) ActiveBannedUserIDs(lmsUserIDs []string) (map[string]bool, error) {
+	out := make(map[string]bool)
+	if len(lmsUserIDs) == 0 {
+		return out, nil
+	}
+	var ids []string
+	err := g.db.Model(&models.UserBanDB{}).
+		Where(
+			"lms_user_id IN ? AND unbanned_at IS NULL AND (expires_at IS NULL OR expires_at > ?)",
+			lmsUserIDs, time.Now().UTC(),
+		).
+		Distinct("lms_user_id").
+		Pluck("lms_user_id", &ids).Error
+	if err != nil {
+		return nil, err
+	}
+	for _, id := range ids {
+		out[id] = true
+	}
+	return out, nil
+}
