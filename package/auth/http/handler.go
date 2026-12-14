@@ -282,6 +282,8 @@ func ErrorHandling(err error, c *gin.Context) {
 		c.AbortWithStatusJSON(http.StatusGone, gin.H{"error": err.Error()})
 	case errors.Is(err, auth.ErrUserNotFound), errors.Is(err, auth.ErrInvalidCredentials):
 		c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "invalid_credentials"})
+	case errors.Is(err, auth.ErrTooManyLoginAttempts):
+		c.AbortWithStatusJSON(http.StatusTooManyRequests, gin.H{"error": err.Error()})
 	case errors.Is(err, auth.ErrUserInactive):
 		body := gin.H{"error": err.Error(), "code": "USER_INACTIVE"}
 		if inactive, ok := auth.AsAccountInactive(err); ok && inactive.HasBan {

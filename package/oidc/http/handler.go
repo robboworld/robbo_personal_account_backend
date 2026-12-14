@@ -273,6 +273,9 @@ func verifyLMSCredentials(login, password string) (*lmsdb.AuthUserLogin, string,
 	if login == "" || password == "" {
 		return nil, "missing_credentials", http.StatusBadRequest
 	}
+	if auth.LoginLocked(login) {
+		return nil, auth.ErrTooManyLoginAttempts.Error(), http.StatusTooManyRequests
+	}
 	reader, err := lmsdb.NewReaderFromConfig()
 	if err != nil {
 		return nil, "lms_unavailable", http.StatusServiceUnavailable
@@ -287,11 +290,14 @@ func verifyLMSCredentials(login, password string) (*lmsdb.AuthUserLogin, string,
 	}
 	if u == nil {
 		lmsdb.VerifyDjangoPassword(password, dummyPasswordHash)
+		auth.LoginFailed(login)
 		return nil, "invalid_credentials", http.StatusUnauthorized
 	}
 	if !lmsdb.VerifyDjangoPassword(password, u.Password) {
+		auth.LoginFailed(login)
 		return nil, "invalid_credentials", http.StatusUnauthorized
 	}
+	auth.LoginSucceeded(login)
 	if !u.IsActive {
 		return nil, "user_inactive", http.StatusForbidden
 	}
