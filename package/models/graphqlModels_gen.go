@@ -2,14 +2,6 @@
 
 package models
 
-type CourseRelationResult interface {
-	IsCourseRelationResult()
-}
-
-type CourseRelationsResult interface {
-	IsCourseRelationsResult()
-}
-
 type CourseResult interface {
 	IsCourseResult()
 }
@@ -30,16 +22,8 @@ type GetUserResult interface {
 	IsGetUserResult()
 }
 
-type PairsStudentParentsResult interface {
-	IsPairsStudentParentsResult()
-}
-
 type ParentResult interface {
 	IsParentResult()
-}
-
-type ParentsResult interface {
-	IsParentsResult()
 }
 
 type ProjectPageResult interface {
@@ -48,22 +32,6 @@ type ProjectPageResult interface {
 
 type ProjectPagesResult interface {
 	IsProjectPagesResult()
-}
-
-type RobboGroupResult interface {
-	IsRobboGroupResult()
-}
-
-type RobboGroupsResult interface {
-	IsRobboGroupsResult()
-}
-
-type RobboUnitResult interface {
-	IsRobboUnitResult()
-}
-
-type RobboUnitsResult interface {
-	IsRobboUnitsResult()
 }
 
 type SignInResult interface {
@@ -86,16 +54,8 @@ type TeacherResult interface {
 	IsTeacherResult()
 }
 
-type TeachersResult interface {
-	IsTeachersResult()
-}
-
 type UnitAdminResult interface {
 	IsUnitAdminResult()
-}
-
-type UnitAdminsResult interface {
-	IsUnitAdminsResult()
 }
 
 type AbsoluteMediaHTTP struct {
@@ -145,14 +105,6 @@ type CourseRelationHTTP struct {
 	ObjectID     string `json:"objectId"`
 }
 
-func (CourseRelationHTTP) IsCourseRelationResult() {}
-
-type CourseRelationHTTPList struct {
-	CourseRelations []*CourseRelationHTTP `json:"courseRelations"`
-}
-
-func (CourseRelationHTTPList) IsCourseRelationsResult() {}
-
 type CoursesListHTTP struct {
 	Results    []*CourseHTTP `json:"results"`
 	Pagination *Pagination   `json:"pagination"`
@@ -161,36 +113,8 @@ type CoursesListHTTP struct {
 
 func (CoursesListHTTP) IsCoursesResult() {}
 
-type DeletedCourseRelation struct {
-	CourseRelationID string `json:"courseRelationId"`
-}
-
-type DeletedParent struct {
-	ParentID string `json:"parentId"`
-}
-
 type DeletedProjectPage struct {
 	ProjectPageID string `json:"projectPageId"`
-}
-
-type DeletedRobboGroup struct {
-	RobboGroupID string `json:"robboGroupId"`
-}
-
-type DeletedRobboUnit struct {
-	RobboUnitID string `json:"robboUnitId"`
-}
-
-type DeletedStudent struct {
-	StudentID string `json:"studentId"`
-}
-
-type DeletedTeacher struct {
-	TeacherID string `json:"teacherId"`
-}
-
-type DeletedUnitAdmin struct {
-	UnitAdminID string `json:"unitAdminId"`
 }
 
 type EnrollmentHTTP struct {
@@ -216,33 +140,17 @@ type Error struct {
 
 func (Error) IsSignInResult() {}
 
-func (Error) IsCourseRelationResult() {}
-
-func (Error) IsCourseRelationsResult() {}
-
 func (Error) IsCourseResult() {}
 
 func (Error) IsCoursesResult() {}
 
 func (Error) IsEnrollmentsResult() {}
 
-func (Error) IsParentsResult() {}
-
 func (Error) IsParentResult() {}
-
-func (Error) IsPairsStudentParentsResult() {}
 
 func (Error) IsProjectPageResult() {}
 
 func (Error) IsProjectPagesResult() {}
-
-func (Error) IsRobboGroupResult() {}
-
-func (Error) IsRobboGroupsResult() {}
-
-func (Error) IsRobboUnitResult() {}
-
-func (Error) IsRobboUnitsResult() {}
 
 func (Error) IsStudentResult() {}
 
@@ -250,11 +158,7 @@ func (Error) IsStudentsResult() {}
 
 func (Error) IsTeacherResult() {}
 
-func (Error) IsTeachersResult() {}
-
 func (Error) IsUnitAdminResult() {}
-
-func (Error) IsUnitAdminsResult() {}
 
 func (Error) IsSuperAdminResult() {}
 
@@ -283,90 +187,6 @@ type MediaHTTP struct {
 type Mutation struct {
 }
 
-type NewAccessCourseRelationRobboGroup struct {
-	CourseID     string `json:"courseId"`
-	RobboGroupID string `json:"robboGroupId"`
-}
-
-type NewAccessCourseRelationRobboUnit struct {
-	CourseID    string `json:"courseId"`
-	RobboUnitID string `json:"robboUnitId"`
-}
-
-type NewAccessCourseRelationStudent struct {
-	CourseID  string `json:"courseId"`
-	StudentID string `json:"studentId"`
-}
-
-type NewAccessCourseRelationTeacher struct {
-	CourseID  string `json:"courseId"`
-	TeacherID string `json:"teacherId"`
-}
-
-type NewAccessCourseRelationUnitAdmin struct {
-	CourseID    string `json:"courseId"`
-	UnitAdminID string `json:"unitAdminId"`
-}
-
-type NewParent struct {
-	Email        string  `json:"email"`
-	Password     string  `json:"password"`
-	Nickname     string  `json:"nickname"`
-	Firstname    string  `json:"firstname"`
-	Lastname     string  `json:"lastname"`
-	Middlename   string  `json:"middlename"`
-	ParentID     *string `json:"parentId"`
-	RobboUnitID  *string `json:"robboUnitId"`
-	RobboGroupID *string `json:"robboGroupId"`
-}
-
-type NewRobboGroup struct {
-	Name        string `json:"name"`
-	RobboUnitID string `json:"robboUnitId"`
-}
-
-type NewRobboUnit struct {
-	Name string `json:"name"`
-	City string `json:"city"`
-}
-
-type NewStudent struct {
-	Email        string  `json:"email"`
-	Password     string  `json:"password"`
-	Nickname     string  `json:"nickname"`
-	FullName     string  `json:"fullName"`
-	Firstname    string  `json:"firstname"`
-	Lastname     string  `json:"lastname"`
-	Middlename   string  `json:"middlename"`
-	ParentID     *string `json:"parentId"`
-	RobboUnitID  *string `json:"robboUnitId"`
-	RobboGroupID *string `json:"robboGroupId"`
-}
-
-type NewTeacher struct {
-	Email        string  `json:"email"`
-	Password     string  `json:"password"`
-	Nickname     string  `json:"nickname"`
-	Firstname    string  `json:"firstname"`
-	Lastname     string  `json:"lastname"`
-	Middlename   string  `json:"middlename"`
-	ParentID     *string `json:"parentId"`
-	RobboUnitID  *string `json:"robboUnitId"`
-	RobboGroupID *string `json:"robboGroupId"`
-}
-
-type NewUnitAdmin struct {
-	Email        string  `json:"email"`
-	Password     string  `json:"password"`
-	Nickname     string  `json:"nickname"`
-	Firstname    string  `json:"firstname"`
-	Lastname     string  `json:"lastname"`
-	Middlename   string  `json:"middlename"`
-	ParentID     *string `json:"parentId"`
-	RobboUnitID  *string `json:"robboUnitId"`
-	RobboGroupID *string `json:"robboGroupId"`
-}
-
 type Pagination struct {
 	Next     string `json:"next"`
 	Previous string `json:"previous"`
@@ -382,13 +202,6 @@ type ParentHTTP struct {
 func (ParentHTTP) IsParentResult() {}
 
 func (ParentHTTP) IsGetUserResult() {}
-
-type ParentHTTPList struct {
-	Parents   []*ParentHTTP `json:"parents"`
-	CountRows int           `json:"countRows"`
-}
-
-func (ParentHTTPList) IsParentsResult() {}
 
 type ProjectPageHTTPList struct {
 	ProjectPages []*ProjectPageHTTP `json:"projectPages"`
@@ -408,30 +221,12 @@ type RobboGroupHTTP struct {
 	Students     []*StudentHTTP `json:"students"`
 }
 
-func (RobboGroupHTTP) IsRobboGroupResult() {}
-
-type RobboGroupHTTPList struct {
-	RobboGroups []*RobboGroupHTTP `json:"robboGroups"`
-	CountRows   int               `json:"countRows"`
-}
-
-func (RobboGroupHTTPList) IsRobboGroupsResult() {}
-
 type RobboUnitHTTP struct {
 	ID           string `json:"id"`
 	LastModified string `json:"lastModified"`
 	Name         string `json:"name"`
 	City         string `json:"city"`
 }
-
-func (RobboUnitHTTP) IsRobboUnitResult() {}
-
-type RobboUnitHTTPList struct {
-	RobboUnits []*RobboUnitHTTP `json:"robboUnits"`
-	CountRows  int              `json:"countRows"`
-}
-
-func (RobboUnitHTTPList) IsRobboUnitsResult() {}
 
 type SignInInput struct {
 	Email    string `json:"email"`
@@ -467,12 +262,6 @@ type StudentParentsHTTP struct {
 	Parents []*ParentHTTP `json:"parents"`
 }
 
-type StudentParentsHTTPList struct {
-	PairsStudentParents []*StudentParentsHTTP `json:"pairsStudentParents"`
-}
-
-func (StudentParentsHTTPList) IsPairsStudentParentsResult() {}
-
 type SuperAdminHTTP struct {
 	UserHTTP *UserHTTP `json:"userHttp"`
 }
@@ -489,13 +278,6 @@ func (TeacherHTTP) IsTeacherResult() {}
 
 func (TeacherHTTP) IsGetUserResult() {}
 
-type TeacherHTTPList struct {
-	Teachers  []*TeacherHTTP `json:"teachers"`
-	CountRows int            `json:"countRows"`
-}
-
-func (TeacherHTTPList) IsTeachersResult() {}
-
 type UnitAdminHTTP struct {
 	UserHTTP *UserHTTP `json:"userHttp"`
 }
@@ -503,13 +285,6 @@ type UnitAdminHTTP struct {
 func (UnitAdminHTTP) IsUnitAdminResult() {}
 
 func (UnitAdminHTTP) IsGetUserResult() {}
-
-type UnitAdminHTTPList struct {
-	UnitAdmins []*UnitAdminHTTP `json:"unitAdmins"`
-	CountRows  int              `json:"countRows"`
-}
-
-func (UnitAdminHTTPList) IsUnitAdminsResult() {}
 
 type UpdateProfileInput struct {
 	ID               string  `json:"id"`
@@ -535,16 +310,4 @@ type UpdateProjectPage struct {
 	Title         string   `json:"title"`
 	IsShared      bool     `json:"isShared"`
 	Tags          []string `json:"tags"`
-}
-
-type UpdateRobboGroup struct {
-	ID          string `json:"id"`
-	Name        string `json:"name"`
-	RobboUnitID string `json:"robboUnitId"`
-}
-
-type UpdateRobboUnit struct {
-	ID   string `json:"id"`
-	Name string `json:"name"`
-	City string `json:"city"`
 }

@@ -81,46 +81,14 @@ type ComplexityRoot struct {
 		Parameter    func(childComplexity int) int
 	}
 
-	CourseRelationHttpList struct {
-		CourseRelations func(childComplexity int) int
-	}
-
 	CoursesListHttp struct {
 		CountRows  func(childComplexity int) int
 		Pagination func(childComplexity int) int
 		Results    func(childComplexity int) int
 	}
 
-	DeletedCourseRelation struct {
-		CourseRelationID func(childComplexity int) int
-	}
-
-	DeletedParent struct {
-		ParentID func(childComplexity int) int
-	}
-
 	DeletedProjectPage struct {
 		ProjectPageID func(childComplexity int) int
-	}
-
-	DeletedRobboGroup struct {
-		RobboGroupID func(childComplexity int) int
-	}
-
-	DeletedRobboUnit struct {
-		RobboUnitID func(childComplexity int) int
-	}
-
-	DeletedStudent struct {
-		StudentID func(childComplexity int) int
-	}
-
-	DeletedTeacher struct {
-		TeacherID func(childComplexity int) int
-	}
-
-	DeletedUnitAdmin struct {
-		UnitAdminID func(childComplexity int) int
 	}
 
 	EnrollmentHttp struct {
@@ -159,47 +127,19 @@ type ComplexityRoot struct {
 	}
 
 	Mutation struct {
-		AddChildToParent                     func(childComplexity int, parentID string, childID string) int
-		CreateAccessCourseRelationRobboGroup func(childComplexity int, input models.NewAccessCourseRelationRobboGroup) int
-		CreateAccessCourseRelationRobboUnit  func(childComplexity int, input models.NewAccessCourseRelationRobboUnit) int
-		CreateAccessCourseRelationStudent    func(childComplexity int, input models.NewAccessCourseRelationStudent) int
-		CreateAccessCourseRelationTeacher    func(childComplexity int, input models.NewAccessCourseRelationTeacher) int
-		CreateAccessCourseRelationUnitAdmin  func(childComplexity int, input models.NewAccessCourseRelationUnitAdmin) int
-		CreateParent                         func(childComplexity int, input models.NewParent) int
-		CreateProjectPage                    func(childComplexity int) int
-		CreateRobboGroup                     func(childComplexity int, input models.NewRobboGroup) int
-		CreateRobboUnit                      func(childComplexity int, input models.NewRobboUnit) int
-		CreateStudent                        func(childComplexity int, input models.NewStudent) int
-		CreateStudentTeacherRelation         func(childComplexity int, studentID string, teacherID string) int
-		CreateTeacher                        func(childComplexity int, input models.NewTeacher) int
-		CreateUnitAdmin                      func(childComplexity int, input models.NewUnitAdmin) int
-		DeleteAccessCourseRelationByID       func(childComplexity int, courseRelationID string) int
-		DeleteParent                         func(childComplexity int, parentID string) int
-		DeleteProjectPage                    func(childComplexity int, projectID string) int
-		DeleteRobboGroup                     func(childComplexity int, robboGroupID string) int
-		DeleteRobboUnit                      func(childComplexity int, robboUnitID string) int
-		DeleteStudent                        func(childComplexity int, studentID string) int
-		DeleteStudentTeacherRelation         func(childComplexity int, studentID string, teacherID string) int
-		DeleteTeacher                        func(childComplexity int, teacherID string) int
-		DeleteTeacherForRobboGroup           func(childComplexity int, teacherID string, robboGroupID string) int
-		DeleteUnitAdmin                      func(childComplexity int, unitAdminID string) int
-		DeleteUnitAdminForRobboUnit          func(childComplexity int, unitAdminID string, robboUnitID string) int
-		Refresh                              func(childComplexity int) int
-		SetNewUnitAdminForRobboUnit          func(childComplexity int, unitAdminID string, robboUnitID string) int
-		SetRobboGroupIDForStudent            func(childComplexity int, studentID string, robboGroupID string, robboUnitID string) int
-		SetTeacherForRobboGroup              func(childComplexity int, teacherID string, robboGroupID string) int
-		SetUserAvatar                        func(childComplexity int, avatarID *string) int
-		SingIn                               func(childComplexity int, input models.SignInInput) int
-		SingOut                              func(childComplexity int) int
-		UpdateFreeListener                   func(childComplexity int, input models.UpdateProfileInput) int
-		UpdateParent                         func(childComplexity int, input models.UpdateProfileInput) int
-		UpdateProjectPage                    func(childComplexity int, input models.UpdateProjectPage) int
-		UpdateRobboGroup                     func(childComplexity int, input models.UpdateRobboGroup) int
-		UpdateRobboUnit                      func(childComplexity int, input models.UpdateRobboUnit) int
-		UpdateStudent                        func(childComplexity int, input models.UpdateProfileInput) int
-		UpdateSuperAdmin                     func(childComplexity int, input models.UpdateProfileInput) int
-		UpdateTeacher                        func(childComplexity int, input models.UpdateProfileInput) int
-		UpdateUnitAdmin                      func(childComplexity int, input models.UpdateProfileInput) int
+		CreateProjectPage  func(childComplexity int) int
+		DeleteProjectPage  func(childComplexity int, projectID string) int
+		Refresh            func(childComplexity int) int
+		SetUserAvatar      func(childComplexity int, avatarID *string) int
+		SingIn             func(childComplexity int, input models.SignInInput) int
+		SingOut            func(childComplexity int) int
+		UpdateFreeListener func(childComplexity int, input models.UpdateProfileInput) int
+		UpdateParent       func(childComplexity int, input models.UpdateProfileInput) int
+		UpdateProjectPage  func(childComplexity int, input models.UpdateProjectPage) int
+		UpdateStudent      func(childComplexity int, input models.UpdateProfileInput) int
+		UpdateSuperAdmin   func(childComplexity int, input models.UpdateProfileInput) int
+		UpdateTeacher      func(childComplexity int, input models.UpdateProfileInput) int
+		UpdateUnitAdmin    func(childComplexity int, input models.UpdateProfileInput) int
 	}
 
 	Pagination struct {
@@ -212,11 +152,6 @@ type ComplexityRoot struct {
 	ParentHttp struct {
 		Children func(childComplexity int) int
 		UserHTTP func(childComplexity int) int
-	}
-
-	ParentHttpList struct {
-		CountRows func(childComplexity int) int
-		Parents   func(childComplexity int) int
 	}
 
 	ProjectPageHttp struct {
@@ -241,54 +176,20 @@ type ComplexityRoot struct {
 	}
 
 	Query struct {
-		GetAllParents                       func(childComplexity int, page string, pageSize string) int
-		GetAllProjectPagesByAccessToken     func(childComplexity int, page string, pageSize string) int
-		GetAllProjectPagesByUserID          func(childComplexity int, userID string, page string, pageSize string) int
-		GetAllPublicCourses                 func(childComplexity int, pageNumber string) int
-		GetAllRobboGroups                   func(childComplexity int, page string, pageSize string) int
-		GetAllRobboGroupsForUnitAdmin       func(childComplexity int, page string, pageSize string) int
-		GetAllRobboUnits                    func(childComplexity int, page string, pageSize string) int
-		GetAllTeachers                      func(childComplexity int, page string, pageSize string) int
-		GetAllUnitAdmins                    func(childComplexity int, page string, pageSize string) int
-		GetCourseContent                    func(childComplexity int, courseID string) int
-		GetCoursesByRobboGroupID            func(childComplexity int, robboGroupID string, page *string, pageSize *string) int
-		GetCoursesByRobboUnitID             func(childComplexity int, robboUnitID string, page *string, pageSize *string) int
-		GetCoursesByUser                    func(childComplexity int, page *string, pageSize *string) int
-		GetEnrollments                      func(childComplexity int, username string) int
-		GetIndividualStudentsByTeacherID    func(childComplexity int, teacherID string) int
-		GetPairsStudentParentsByAccessToken func(childComplexity int) int
-		GetParentByID                       func(childComplexity int, parentID string) int
-		GetProjectPageByID                  func(childComplexity int, projectPageID string) int
-		GetRobboGroupByID                   func(childComplexity int, id string) int
-		GetRobboGroupsAdmittedToTheCourse   func(childComplexity int, courseID string, page *string, pageSize *string) int
-		GetRobboGroupsByAccessToken         func(childComplexity int, page string, pageSize string) int
-		GetRobboGroupsByRobboUnitID         func(childComplexity int, robboUnitID string) int
-		GetRobboGroupsByTeacherID           func(childComplexity int, teacherID string, page string, pageSize string) int
-		GetRobboGroupsByUnitAdminID         func(childComplexity int, unitAdminID string, page string, pageSize string) int
-		GetRobboUnitByID                    func(childComplexity int, id string) int
-		GetRobboUnitsAdmittedToTheCourse    func(childComplexity int, courseID string, page *string, pageSize *string) int
-		GetRobboUnitsByAccessToken          func(childComplexity int, page string, pageSize string) int
-		GetRobboUnitsByUnitAdminID          func(childComplexity int, unitAdminID string) int
-		GetStudentByID                      func(childComplexity int, studentID string) int
-		GetStudentsAdmittedToTheCourse      func(childComplexity int, courseID string, page *string, pageSize *string) int
-		GetStudentsByParentID               func(childComplexity int, parentID string) int
-		GetStudentsByRobboGroup             func(childComplexity int, robboGroupID string) int
-		GetStudentsByRobboUnitID            func(childComplexity int, robboUnitID string) int
-		GetStudentsByTeacherID              func(childComplexity int, teacherID string) int
-		GetSuperAdminByID                   func(childComplexity int, superAdminID string) int
-		GetTeacherByID                      func(childComplexity int, teacherID string) int
-		GetTeachersAdmittedToTheCourse      func(childComplexity int, courseID string, page *string, pageSize *string) int
-		GetTeachersByRobboGroupID           func(childComplexity int, robboGroupID string) int
-		GetTeachersByStudentID              func(childComplexity int, studentID string) int
-		GetUnitAdminByID                    func(childComplexity int, unitAdminID string) int
-		GetUnitAdminsAdmittedToTheCourse    func(childComplexity int, courseID string, page *string, pageSize *string) int
-		GetUnitAdminsByRobboUnitID          func(childComplexity int, robboUnitID string) int
-		GetUser                             func(childComplexity int, peekUserID *string, peekUserRole *int) int
-		SearchGroupsByName                  func(childComplexity int, name string, page string, pageSize string) int
-		SearchRobboUnitsByName              func(childComplexity int, name string, page string, pageSize string) int
-		SearchStudentsByEmail               func(childComplexity int, email string, page string, pageSize string) int
-		SearchTeachersByEmail               func(childComplexity int, email string, page string, pageSize string) int
-		SearchUnitAdminsByEmail             func(childComplexity int, email string, page string, pageSize string) int
+		GetAllProjectPagesByAccessToken func(childComplexity int, page string, pageSize string) int
+		GetAllProjectPagesByUserID      func(childComplexity int, userID string, page string, pageSize string) int
+		GetAllPublicCourses             func(childComplexity int, pageNumber string) int
+		GetCourseContent                func(childComplexity int, courseID string) int
+		GetCoursesByUser                func(childComplexity int, page *string, pageSize *string) int
+		GetEnrollments                  func(childComplexity int, username string) int
+		GetParentByID                   func(childComplexity int, parentID string) int
+		GetProjectPageByID              func(childComplexity int, projectPageID string) int
+		GetStudentByID                  func(childComplexity int, studentID string) int
+		GetSuperAdminByID               func(childComplexity int, superAdminID string) int
+		GetTeacherByID                  func(childComplexity int, teacherID string) int
+		GetUnitAdminByID                func(childComplexity int, unitAdminID string) int
+		GetUser                         func(childComplexity int, peekUserID *string, peekUserRole *int) int
+		SearchStudentsByEmail           func(childComplexity int, email string, page string, pageSize string) int
 	}
 
 	RobboGroupHttp struct {
@@ -299,21 +200,11 @@ type ComplexityRoot struct {
 		Students     func(childComplexity int) int
 	}
 
-	RobboGroupHttpList struct {
-		CountRows   func(childComplexity int) int
-		RobboGroups func(childComplexity int) int
-	}
-
 	RobboUnitHttp struct {
 		City         func(childComplexity int) int
 		ID           func(childComplexity int) int
 		LastModified func(childComplexity int) int
 		Name         func(childComplexity int) int
-	}
-
-	RobboUnitHttpList struct {
-		CountRows  func(childComplexity int) int
-		RobboUnits func(childComplexity int) int
 	}
 
 	SingInResponse struct {
@@ -336,10 +227,6 @@ type ComplexityRoot struct {
 		Student func(childComplexity int) int
 	}
 
-	StudentParentsHttpList struct {
-		PairsStudentParents func(childComplexity int) int
-	}
-
 	SuperAdminHttp struct {
 		UserHTTP func(childComplexity int) int
 	}
@@ -348,18 +235,8 @@ type ComplexityRoot struct {
 		UserHTTP func(childComplexity int) int
 	}
 
-	TeacherHttpList struct {
-		CountRows func(childComplexity int) int
-		Teachers  func(childComplexity int) int
-	}
-
 	UnitAdminHttp struct {
 		UserHTTP func(childComplexity int) int
-	}
-
-	UnitAdminHttpList struct {
-		CountRows  func(childComplexity int) int
-		UnitAdmins func(childComplexity int) int
 	}
 
 	UserHttp struct {
@@ -393,91 +270,29 @@ type MutationResolver interface {
 	SingIn(ctx context.Context, input models.SignInInput) (models.SignInResult, error)
 	SingOut(ctx context.Context) (*models.Error, error)
 	Refresh(ctx context.Context) (models.SignInResult, error)
-	CreateAccessCourseRelationRobboGroup(ctx context.Context, input models.NewAccessCourseRelationRobboGroup) (models.CourseRelationResult, error)
-	CreateAccessCourseRelationRobboUnit(ctx context.Context, input models.NewAccessCourseRelationRobboUnit) (models.CourseRelationResult, error)
-	CreateAccessCourseRelationStudent(ctx context.Context, input models.NewAccessCourseRelationStudent) (models.CourseRelationResult, error)
-	CreateAccessCourseRelationTeacher(ctx context.Context, input models.NewAccessCourseRelationTeacher) (models.CourseRelationResult, error)
-	CreateAccessCourseRelationUnitAdmin(ctx context.Context, input models.NewAccessCourseRelationUnitAdmin) (models.CourseRelationResult, error)
-	DeleteAccessCourseRelationByID(ctx context.Context, courseRelationID string) (*models.DeletedCourseRelation, error)
-	CreateParent(ctx context.Context, input models.NewParent) (models.ParentResult, error)
 	UpdateParent(ctx context.Context, input models.UpdateProfileInput) (models.ParentResult, error)
-	AddChildToParent(ctx context.Context, parentID string, childID string) (models.StudentsResult, error)
-	DeleteParent(ctx context.Context, parentID string) (*models.DeletedParent, error)
 	CreateProjectPage(ctx context.Context) (models.ProjectPageResult, error)
 	UpdateProjectPage(ctx context.Context, input models.UpdateProjectPage) (models.ProjectPageResult, error)
 	DeleteProjectPage(ctx context.Context, projectID string) (*models.DeletedProjectPage, error)
-	CreateRobboGroup(ctx context.Context, input models.NewRobboGroup) (models.RobboGroupResult, error)
-	UpdateRobboGroup(ctx context.Context, input models.UpdateRobboGroup) (models.RobboGroupResult, error)
-	DeleteRobboGroup(ctx context.Context, robboGroupID string) (*models.DeletedRobboGroup, error)
-	CreateRobboUnit(ctx context.Context, input models.NewRobboUnit) (models.RobboUnitResult, error)
-	UpdateRobboUnit(ctx context.Context, input models.UpdateRobboUnit) (models.RobboUnitResult, error)
-	DeleteRobboUnit(ctx context.Context, robboUnitID string) (*models.DeletedRobboUnit, error)
-	CreateStudent(ctx context.Context, input models.NewStudent) (models.StudentResult, error)
 	UpdateStudent(ctx context.Context, input models.UpdateProfileInput) (models.StudentResult, error)
-	DeleteStudent(ctx context.Context, studentID string) (*models.DeletedStudent, error)
-	SetRobboGroupIDForStudent(ctx context.Context, studentID string, robboGroupID string, robboUnitID string) (*models.Error, error)
-	CreateStudentTeacherRelation(ctx context.Context, studentID string, teacherID string) (models.StudentResult, error)
-	DeleteStudentTeacherRelation(ctx context.Context, studentID string, teacherID string) (models.StudentResult, error)
-	CreateTeacher(ctx context.Context, input models.NewTeacher) (models.TeacherResult, error)
 	UpdateTeacher(ctx context.Context, input models.UpdateProfileInput) (models.TeacherResult, error)
-	DeleteTeacher(ctx context.Context, teacherID string) (*models.DeletedTeacher, error)
-	SetTeacherForRobboGroup(ctx context.Context, teacherID string, robboGroupID string) (models.TeachersResult, error)
-	DeleteTeacherForRobboGroup(ctx context.Context, teacherID string, robboGroupID string) (models.TeachersResult, error)
-	CreateUnitAdmin(ctx context.Context, input models.NewUnitAdmin) (models.UnitAdminResult, error)
 	UpdateUnitAdmin(ctx context.Context, input models.UpdateProfileInput) (models.UnitAdminResult, error)
-	DeleteUnitAdmin(ctx context.Context, unitAdminID string) (*models.DeletedUnitAdmin, error)
-	SetNewUnitAdminForRobboUnit(ctx context.Context, unitAdminID string, robboUnitID string) (*models.Error, error)
-	DeleteUnitAdminForRobboUnit(ctx context.Context, unitAdminID string, robboUnitID string) (*models.Error, error)
 }
 type QueryResolver interface {
 	GetSuperAdminByID(ctx context.Context, superAdminID string) (models.SuperAdminResult, error)
 	GetUser(ctx context.Context, peekUserID *string, peekUserRole *int) (models.GetUserResult, error)
-	GetStudentsAdmittedToTheCourse(ctx context.Context, courseID string, page *string, pageSize *string) (models.StudentsResult, error)
-	GetUnitAdminsAdmittedToTheCourse(ctx context.Context, courseID string, page *string, pageSize *string) (models.UnitAdminsResult, error)
-	GetTeachersAdmittedToTheCourse(ctx context.Context, courseID string, page *string, pageSize *string) (models.TeachersResult, error)
-	GetRobboGroupsAdmittedToTheCourse(ctx context.Context, courseID string, page *string, pageSize *string) (models.RobboGroupsResult, error)
-	GetRobboUnitsAdmittedToTheCourse(ctx context.Context, courseID string, page *string, pageSize *string) (models.RobboUnitsResult, error)
 	GetCourseContent(ctx context.Context, courseID string) (models.CourseResult, error)
 	GetCoursesByUser(ctx context.Context, page *string, pageSize *string) (models.CoursesResult, error)
-	GetCoursesByRobboUnitID(ctx context.Context, robboUnitID string, page *string, pageSize *string) (models.CoursesResult, error)
-	GetCoursesByRobboGroupID(ctx context.Context, robboGroupID string, page *string, pageSize *string) (models.CoursesResult, error)
 	GetAllPublicCourses(ctx context.Context, pageNumber string) (models.CoursesResult, error)
 	GetEnrollments(ctx context.Context, username string) (models.EnrollmentsResult, error)
-	GetAllParents(ctx context.Context, page string, pageSize string) (models.ParentsResult, error)
 	GetParentByID(ctx context.Context, parentID string) (models.ParentResult, error)
-	GetPairsStudentParentsByAccessToken(ctx context.Context) (models.PairsStudentParentsResult, error)
 	GetProjectPageByID(ctx context.Context, projectPageID string) (models.ProjectPageResult, error)
 	GetAllProjectPagesByUserID(ctx context.Context, userID string, page string, pageSize string) (models.ProjectPagesResult, error)
 	GetAllProjectPagesByAccessToken(ctx context.Context, page string, pageSize string) (models.ProjectPagesResult, error)
-	GetRobboGroupByID(ctx context.Context, id string) (models.RobboGroupResult, error)
-	GetRobboGroupsByTeacherID(ctx context.Context, teacherID string, page string, pageSize string) (models.RobboGroupsResult, error)
-	GetRobboGroupsByRobboUnitID(ctx context.Context, robboUnitID string) (models.RobboGroupsResult, error)
-	GetRobboGroupsByUnitAdminID(ctx context.Context, unitAdminID string, page string, pageSize string) (models.RobboGroupsResult, error)
-	GetAllRobboGroupsForUnitAdmin(ctx context.Context, page string, pageSize string) (models.RobboGroupsResult, error)
-	GetAllRobboGroups(ctx context.Context, page string, pageSize string) (models.RobboGroupsResult, error)
-	GetRobboGroupsByAccessToken(ctx context.Context, page string, pageSize string) (models.RobboGroupsResult, error)
-	SearchGroupsByName(ctx context.Context, name string, page string, pageSize string) (models.RobboGroupsResult, error)
-	GetRobboUnitByID(ctx context.Context, id string) (models.RobboUnitResult, error)
-	GetAllRobboUnits(ctx context.Context, page string, pageSize string) (models.RobboUnitsResult, error)
-	GetRobboUnitsByUnitAdminID(ctx context.Context, unitAdminID string) (models.RobboUnitsResult, error)
-	GetRobboUnitsByAccessToken(ctx context.Context, page string, pageSize string) (models.RobboUnitsResult, error)
-	SearchRobboUnitsByName(ctx context.Context, name string, page string, pageSize string) (models.RobboUnitsResult, error)
-	GetStudentsByParentID(ctx context.Context, parentID string) (models.StudentsResult, error)
 	GetStudentByID(ctx context.Context, studentID string) (models.StudentResult, error)
-	GetStudentsByRobboGroup(ctx context.Context, robboGroupID string) (models.StudentsResult, error)
-	GetStudentsByRobboUnitID(ctx context.Context, robboUnitID string) (models.StudentsResult, error)
-	GetStudentsByTeacherID(ctx context.Context, teacherID string) (models.StudentsResult, error)
-	GetIndividualStudentsByTeacherID(ctx context.Context, teacherID string) (models.StudentsResult, error)
 	SearchStudentsByEmail(ctx context.Context, email string, page string, pageSize string) (models.StudentsResult, error)
-	GetAllTeachers(ctx context.Context, page string, pageSize string) (models.TeachersResult, error)
 	GetTeacherByID(ctx context.Context, teacherID string) (models.TeacherResult, error)
-	GetTeachersByStudentID(ctx context.Context, studentID string) (models.TeachersResult, error)
-	GetTeachersByRobboGroupID(ctx context.Context, robboGroupID string) (models.TeachersResult, error)
-	SearchTeachersByEmail(ctx context.Context, email string, page string, pageSize string) (models.TeachersResult, error)
-	GetAllUnitAdmins(ctx context.Context, page string, pageSize string) (models.UnitAdminsResult, error)
-	GetUnitAdminsByRobboUnitID(ctx context.Context, robboUnitID string) (models.UnitAdminsResult, error)
 	GetUnitAdminByID(ctx context.Context, unitAdminID string) (models.UnitAdminResult, error)
-	SearchUnitAdminsByEmail(ctx context.Context, email string, page string, pageSize string) (models.UnitAdminsResult, error)
 }
 
 // endregion ************************** generated!.gotpl **************************
@@ -700,13 +515,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.CourseRelationHttp.Parameter(childComplexity), true
 
-	case "CourseRelationHttpList.courseRelations":
-		if e.ComplexityRoot.CourseRelationHttpList.CourseRelations == nil {
-			break
-		}
-
-		return e.ComplexityRoot.CourseRelationHttpList.CourseRelations(childComplexity), true
-
 	case "CoursesListHttp.countRows":
 		if e.ComplexityRoot.CoursesListHttp.CountRows == nil {
 			break
@@ -726,61 +534,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.CoursesListHttp.Results(childComplexity), true
 
-	case "DeletedCourseRelation.courseRelationId":
-		if e.ComplexityRoot.DeletedCourseRelation.CourseRelationID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedCourseRelation.CourseRelationID(childComplexity), true
-
-	case "DeletedParent.parentId":
-		if e.ComplexityRoot.DeletedParent.ParentID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedParent.ParentID(childComplexity), true
-
 	case "DeletedProjectPage.projectPageId":
 		if e.ComplexityRoot.DeletedProjectPage.ProjectPageID == nil {
 			break
 		}
 
 		return e.ComplexityRoot.DeletedProjectPage.ProjectPageID(childComplexity), true
-
-	case "DeletedRobboGroup.robboGroupId":
-		if e.ComplexityRoot.DeletedRobboGroup.RobboGroupID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedRobboGroup.RobboGroupID(childComplexity), true
-
-	case "DeletedRobboUnit.robboUnitId":
-		if e.ComplexityRoot.DeletedRobboUnit.RobboUnitID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedRobboUnit.RobboUnitID(childComplexity), true
-
-	case "DeletedStudent.studentId":
-		if e.ComplexityRoot.DeletedStudent.StudentID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedStudent.StudentID(childComplexity), true
-
-	case "DeletedTeacher.teacherId":
-		if e.ComplexityRoot.DeletedTeacher.TeacherID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedTeacher.TeacherID(childComplexity), true
-
-	case "DeletedUnitAdmin.unitAdminId":
-		if e.ComplexityRoot.DeletedUnitAdmin.UnitAdminID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.DeletedUnitAdmin.UnitAdminID(childComplexity), true
 
 	case "EnrollmentHttp.course_id":
 		if e.ComplexityRoot.EnrollmentHttp.CourseID == nil {
@@ -890,177 +649,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.MediaHttp.URI(childComplexity), true
 
-	case "Mutation.AddChildToParent":
-		if e.ComplexityRoot.Mutation.AddChildToParent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_AddChildToParent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.AddChildToParent(childComplexity, args["parentId"].(string), args["childId"].(string)), true
-	case "Mutation.CreateAccessCourseRelationRobboGroup":
-		if e.ComplexityRoot.Mutation.CreateAccessCourseRelationRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateAccessCourseRelationRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateAccessCourseRelationRobboGroup(childComplexity, args["input"].(models.NewAccessCourseRelationRobboGroup)), true
-	case "Mutation.CreateAccessCourseRelationRobboUnit":
-		if e.ComplexityRoot.Mutation.CreateAccessCourseRelationRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateAccessCourseRelationRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateAccessCourseRelationRobboUnit(childComplexity, args["input"].(models.NewAccessCourseRelationRobboUnit)), true
-	case "Mutation.CreateAccessCourseRelationStudent":
-		if e.ComplexityRoot.Mutation.CreateAccessCourseRelationStudent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateAccessCourseRelationStudent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateAccessCourseRelationStudent(childComplexity, args["input"].(models.NewAccessCourseRelationStudent)), true
-	case "Mutation.CreateAccessCourseRelationTeacher":
-		if e.ComplexityRoot.Mutation.CreateAccessCourseRelationTeacher == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateAccessCourseRelationTeacher_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateAccessCourseRelationTeacher(childComplexity, args["input"].(models.NewAccessCourseRelationTeacher)), true
-	case "Mutation.CreateAccessCourseRelationUnitAdmin":
-		if e.ComplexityRoot.Mutation.CreateAccessCourseRelationUnitAdmin == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateAccessCourseRelationUnitAdmin_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateAccessCourseRelationUnitAdmin(childComplexity, args["input"].(models.NewAccessCourseRelationUnitAdmin)), true
-	case "Mutation.CreateParent":
-		if e.ComplexityRoot.Mutation.CreateParent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateParent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateParent(childComplexity, args["input"].(models.NewParent)), true
 	case "Mutation.CreateProjectPage":
 		if e.ComplexityRoot.Mutation.CreateProjectPage == nil {
 			break
 		}
 
 		return e.ComplexityRoot.Mutation.CreateProjectPage(childComplexity), true
-	case "Mutation.CreateRobboGroup":
-		if e.ComplexityRoot.Mutation.CreateRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateRobboGroup(childComplexity, args["input"].(models.NewRobboGroup)), true
-	case "Mutation.CreateRobboUnit":
-		if e.ComplexityRoot.Mutation.CreateRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateRobboUnit(childComplexity, args["input"].(models.NewRobboUnit)), true
-	case "Mutation.CreateStudent":
-		if e.ComplexityRoot.Mutation.CreateStudent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateStudent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateStudent(childComplexity, args["input"].(models.NewStudent)), true
-	case "Mutation.CreateStudentTeacherRelation":
-		if e.ComplexityRoot.Mutation.CreateStudentTeacherRelation == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateStudentTeacherRelation_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateStudentTeacherRelation(childComplexity, args["studentId"].(string), args["teacherId"].(string)), true
-	case "Mutation.CreateTeacher":
-		if e.ComplexityRoot.Mutation.CreateTeacher == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateTeacher_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateTeacher(childComplexity, args["input"].(models.NewTeacher)), true
-	case "Mutation.CreateUnitAdmin":
-		if e.ComplexityRoot.Mutation.CreateUnitAdmin == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_CreateUnitAdmin_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.CreateUnitAdmin(childComplexity, args["input"].(models.NewUnitAdmin)), true
-	case "Mutation.DeleteAccessCourseRelationById":
-		if e.ComplexityRoot.Mutation.DeleteAccessCourseRelationByID == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteAccessCourseRelationById_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteAccessCourseRelationByID(childComplexity, args["courseRelationId"].(string)), true
-	case "Mutation.DeleteParent":
-		if e.ComplexityRoot.Mutation.DeleteParent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteParent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteParent(childComplexity, args["parentId"].(string)), true
 	case "Mutation.DeleteProjectPage":
 		if e.ComplexityRoot.Mutation.DeleteProjectPage == nil {
 			break
@@ -1072,133 +666,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.DeleteProjectPage(childComplexity, args["projectID"].(string)), true
-	case "Mutation.DeleteRobboGroup":
-		if e.ComplexityRoot.Mutation.DeleteRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteRobboGroup(childComplexity, args["robboGroupId"].(string)), true
-	case "Mutation.DeleteRobboUnit":
-		if e.ComplexityRoot.Mutation.DeleteRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteRobboUnit(childComplexity, args["robboUnitId"].(string)), true
-	case "Mutation.DeleteStudent":
-		if e.ComplexityRoot.Mutation.DeleteStudent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteStudent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteStudent(childComplexity, args["studentId"].(string)), true
-	case "Mutation.DeleteStudentTeacherRelation":
-		if e.ComplexityRoot.Mutation.DeleteStudentTeacherRelation == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteStudentTeacherRelation_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteStudentTeacherRelation(childComplexity, args["studentId"].(string), args["teacherId"].(string)), true
-	case "Mutation.DeleteTeacher":
-		if e.ComplexityRoot.Mutation.DeleteTeacher == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteTeacher_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteTeacher(childComplexity, args["teacherId"].(string)), true
-	case "Mutation.DeleteTeacherForRobboGroup":
-		if e.ComplexityRoot.Mutation.DeleteTeacherForRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteTeacherForRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteTeacherForRobboGroup(childComplexity, args["teacherId"].(string), args["robboGroupId"].(string)), true
-	case "Mutation.DeleteUnitAdmin":
-		if e.ComplexityRoot.Mutation.DeleteUnitAdmin == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteUnitAdmin_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteUnitAdmin(childComplexity, args["unitAdminId"].(string)), true
-	case "Mutation.DeleteUnitAdminForRobboUnit":
-		if e.ComplexityRoot.Mutation.DeleteUnitAdminForRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_DeleteUnitAdminForRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.DeleteUnitAdminForRobboUnit(childComplexity, args["unitAdminId"].(string), args["robboUnitId"].(string)), true
 	case "Mutation.Refresh":
 		if e.ComplexityRoot.Mutation.Refresh == nil {
 			break
 		}
 
 		return e.ComplexityRoot.Mutation.Refresh(childComplexity), true
-	case "Mutation.SetNewUnitAdminForRobboUnit":
-		if e.ComplexityRoot.Mutation.SetNewUnitAdminForRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_SetNewUnitAdminForRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.SetNewUnitAdminForRobboUnit(childComplexity, args["unitAdminId"].(string), args["robboUnitId"].(string)), true
-	case "Mutation.SetRobboGroupIdForStudent":
-		if e.ComplexityRoot.Mutation.SetRobboGroupIDForStudent == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_SetRobboGroupIdForStudent_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.SetRobboGroupIDForStudent(childComplexity, args["studentId"].(string), args["robboGroupId"].(string), args["robboUnitId"].(string)), true
-	case "Mutation.SetTeacherForRobboGroup":
-		if e.ComplexityRoot.Mutation.SetTeacherForRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_SetTeacherForRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.SetTeacherForRobboGroup(childComplexity, args["teacherId"].(string), args["robboGroupId"].(string)), true
 	case "Mutation.SetUserAvatar":
 		if e.ComplexityRoot.Mutation.SetUserAvatar == nil {
 			break
@@ -1260,28 +733,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Mutation.UpdateProjectPage(childComplexity, args["input"].(models.UpdateProjectPage)), true
-	case "Mutation.UpdateRobboGroup":
-		if e.ComplexityRoot.Mutation.UpdateRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_UpdateRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.UpdateRobboGroup(childComplexity, args["input"].(models.UpdateRobboGroup)), true
-	case "Mutation.UpdateRobboUnit":
-		if e.ComplexityRoot.Mutation.UpdateRobboUnit == nil {
-			break
-		}
-
-		args, err := ec.field_Mutation_UpdateRobboUnit_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Mutation.UpdateRobboUnit(childComplexity, args["input"].(models.UpdateRobboUnit)), true
 	case "Mutation.UpdateStudent":
 		if e.ComplexityRoot.Mutation.UpdateStudent == nil {
 			break
@@ -1364,19 +815,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.ParentHttp.UserHTTP(childComplexity), true
-
-	case "ParentHttpList.countRows":
-		if e.ComplexityRoot.ParentHttpList.CountRows == nil {
-			break
-		}
-
-		return e.ComplexityRoot.ParentHttpList.CountRows(childComplexity), true
-	case "ParentHttpList.parents":
-		if e.ComplexityRoot.ParentHttpList.Parents == nil {
-			break
-		}
-
-		return e.ComplexityRoot.ParentHttpList.Parents(childComplexity), true
 
 	case "ProjectPageHttp.authorName":
 		if e.ComplexityRoot.ProjectPageHttp.AuthorName == nil {
@@ -1470,17 +908,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.ProjectPageHttpList.ProjectPages(childComplexity), true
 
-	case "Query.GetAllParents":
-		if e.ComplexityRoot.Query.GetAllParents == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllParents_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllParents(childComplexity, args["page"].(string), args["pageSize"].(string)), true
 	case "Query.GetAllProjectPagesByAccessToken":
 		if e.ComplexityRoot.Query.GetAllProjectPagesByAccessToken == nil {
 			break
@@ -1514,61 +941,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetAllPublicCourses(childComplexity, args["pageNumber"].(string)), true
-	case "Query.GetAllRobboGroups":
-		if e.ComplexityRoot.Query.GetAllRobboGroups == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllRobboGroups_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllRobboGroups(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetAllRobboGroupsForUnitAdmin":
-		if e.ComplexityRoot.Query.GetAllRobboGroupsForUnitAdmin == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllRobboGroupsForUnitAdmin_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllRobboGroupsForUnitAdmin(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetAllRobboUnits":
-		if e.ComplexityRoot.Query.GetAllRobboUnits == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllRobboUnits_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllRobboUnits(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetAllTeachers":
-		if e.ComplexityRoot.Query.GetAllTeachers == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllTeachers_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllTeachers(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetAllUnitAdmins":
-		if e.ComplexityRoot.Query.GetAllUnitAdmins == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetAllUnitAdmins_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetAllUnitAdmins(childComplexity, args["page"].(string), args["pageSize"].(string)), true
 	case "Query.GetCourseContent":
 		if e.ComplexityRoot.Query.GetCourseContent == nil {
 			break
@@ -1580,28 +952,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetCourseContent(childComplexity, args["courseId"].(string)), true
-	case "Query.GetCoursesByRobboGroupId":
-		if e.ComplexityRoot.Query.GetCoursesByRobboGroupID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetCoursesByRobboGroupId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetCoursesByRobboGroupID(childComplexity, args["robboGroupId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetCoursesByRobboUnitId":
-		if e.ComplexityRoot.Query.GetCoursesByRobboUnitID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetCoursesByRobboUnitId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetCoursesByRobboUnitID(childComplexity, args["robboUnitId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
 	case "Query.GetCoursesByUser":
 		if e.ComplexityRoot.Query.GetCoursesByUser == nil {
 			break
@@ -1624,23 +974,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetEnrollments(childComplexity, args["username"].(string)), true
-	case "Query.GetIndividualStudentsByTeacherId":
-		if e.ComplexityRoot.Query.GetIndividualStudentsByTeacherID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetIndividualStudentsByTeacherId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetIndividualStudentsByTeacherID(childComplexity, args["teacherId"].(string)), true
-	case "Query.GetPairsStudentParentsByAccessToken":
-		if e.ComplexityRoot.Query.GetPairsStudentParentsByAccessToken == nil {
-			break
-		}
-
-		return e.ComplexityRoot.Query.GetPairsStudentParentsByAccessToken(childComplexity), true
 	case "Query.GetParentById":
 		if e.ComplexityRoot.Query.GetParentByID == nil {
 			break
@@ -1663,116 +996,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetProjectPageByID(childComplexity, args["projectPageID"].(string)), true
-	case "Query.GetRobboGroupById":
-		if e.ComplexityRoot.Query.GetRobboGroupByID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupById_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupByID(childComplexity, args["id"].(string)), true
-	case "Query.GetRobboGroupsAdmittedToTheCourse":
-		if e.ComplexityRoot.Query.GetRobboGroupsAdmittedToTheCourse == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupsAdmittedToTheCourse_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupsAdmittedToTheCourse(childComplexity, args["courseId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetRobboGroupsByAccessToken":
-		if e.ComplexityRoot.Query.GetRobboGroupsByAccessToken == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupsByAccessToken_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupsByAccessToken(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetRobboGroupsByRobboUnitId":
-		if e.ComplexityRoot.Query.GetRobboGroupsByRobboUnitID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupsByRobboUnitId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupsByRobboUnitID(childComplexity, args["robboUnitId"].(string)), true
-	case "Query.GetRobboGroupsByTeacherId":
-		if e.ComplexityRoot.Query.GetRobboGroupsByTeacherID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupsByTeacherId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupsByTeacherID(childComplexity, args["teacherId"].(string), args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetRobboGroupsByUnitAdminId":
-		if e.ComplexityRoot.Query.GetRobboGroupsByUnitAdminID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboGroupsByUnitAdminId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboGroupsByUnitAdminID(childComplexity, args["unitAdminId"].(string), args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetRobboUnitById":
-		if e.ComplexityRoot.Query.GetRobboUnitByID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboUnitById_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboUnitByID(childComplexity, args["id"].(string)), true
-	case "Query.GetRobboUnitsAdmittedToTheCourse":
-		if e.ComplexityRoot.Query.GetRobboUnitsAdmittedToTheCourse == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboUnitsAdmittedToTheCourse_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboUnitsAdmittedToTheCourse(childComplexity, args["courseId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetRobboUnitsByAccessToken":
-		if e.ComplexityRoot.Query.GetRobboUnitsByAccessToken == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboUnitsByAccessToken_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboUnitsByAccessToken(childComplexity, args["page"].(string), args["pageSize"].(string)), true
-	case "Query.GetRobboUnitsByUnitAdminId":
-		if e.ComplexityRoot.Query.GetRobboUnitsByUnitAdminID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetRobboUnitsByUnitAdminId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetRobboUnitsByUnitAdminID(childComplexity, args["unitAdminId"].(string)), true
 	case "Query.GetStudentById":
 		if e.ComplexityRoot.Query.GetStudentByID == nil {
 			break
@@ -1784,61 +1007,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetStudentByID(childComplexity, args["studentId"].(string)), true
-	case "Query.GetStudentsAdmittedToTheCourse":
-		if e.ComplexityRoot.Query.GetStudentsAdmittedToTheCourse == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetStudentsAdmittedToTheCourse_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetStudentsAdmittedToTheCourse(childComplexity, args["courseId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetStudentsByParentId":
-		if e.ComplexityRoot.Query.GetStudentsByParentID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetStudentsByParentId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetStudentsByParentID(childComplexity, args["parentId"].(string)), true
-	case "Query.GetStudentsByRobboGroup":
-		if e.ComplexityRoot.Query.GetStudentsByRobboGroup == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetStudentsByRobboGroup_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetStudentsByRobboGroup(childComplexity, args["robboGroupId"].(string)), true
-	case "Query.GetStudentsByRobboUnitId":
-		if e.ComplexityRoot.Query.GetStudentsByRobboUnitID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetStudentsByRobboUnitId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetStudentsByRobboUnitID(childComplexity, args["robboUnitId"].(string)), true
-	case "Query.GetStudentsByTeacherId":
-		if e.ComplexityRoot.Query.GetStudentsByTeacherID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetStudentsByTeacherId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetStudentsByTeacherID(childComplexity, args["teacherId"].(string)), true
 	case "Query.GetSuperAdminById":
 		if e.ComplexityRoot.Query.GetSuperAdminByID == nil {
 			break
@@ -1861,39 +1029,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetTeacherByID(childComplexity, args["teacherId"].(string)), true
-	case "Query.GetTeachersAdmittedToTheCourse":
-		if e.ComplexityRoot.Query.GetTeachersAdmittedToTheCourse == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetTeachersAdmittedToTheCourse_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetTeachersAdmittedToTheCourse(childComplexity, args["courseId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetTeachersByRobboGroupId":
-		if e.ComplexityRoot.Query.GetTeachersByRobboGroupID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetTeachersByRobboGroupId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetTeachersByRobboGroupID(childComplexity, args["robboGroupId"].(string)), true
-	case "Query.GetTeachersByStudentId":
-		if e.ComplexityRoot.Query.GetTeachersByStudentID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetTeachersByStudentId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetTeachersByStudentID(childComplexity, args["studentId"].(string)), true
 	case "Query.GetUnitAdminById":
 		if e.ComplexityRoot.Query.GetUnitAdminByID == nil {
 			break
@@ -1905,28 +1040,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetUnitAdminByID(childComplexity, args["unitAdminId"].(string)), true
-	case "Query.GetUnitAdminsAdmittedToTheCourse":
-		if e.ComplexityRoot.Query.GetUnitAdminsAdmittedToTheCourse == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetUnitAdminsAdmittedToTheCourse_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetUnitAdminsAdmittedToTheCourse(childComplexity, args["courseId"].(string), args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetUnitAdminsByRobboUnitId":
-		if e.ComplexityRoot.Query.GetUnitAdminsByRobboUnitID == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetUnitAdminsByRobboUnitId_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetUnitAdminsByRobboUnitID(childComplexity, args["robboUnitId"].(string)), true
 	case "Query.GetUser":
 		if e.ComplexityRoot.Query.GetUser == nil {
 			break
@@ -1939,28 +1052,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.Query.GetUser(childComplexity, args["peekUserId"].(*string), args["peekUserRole"].(*int)), true
 
-	case "Query.SearchGroupsByName":
-		if e.ComplexityRoot.Query.SearchGroupsByName == nil {
-			break
-		}
-
-		args, err := ec.field_Query_SearchGroupsByName_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.SearchGroupsByName(childComplexity, args["name"].(string), args["page"].(string), args["pageSize"].(string)), true
-	case "Query.SearchRobboUnitsByName":
-		if e.ComplexityRoot.Query.SearchRobboUnitsByName == nil {
-			break
-		}
-
-		args, err := ec.field_Query_SearchRobboUnitsByName_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.SearchRobboUnitsByName(childComplexity, args["name"].(string), args["page"].(string), args["pageSize"].(string)), true
 	case "Query.SearchStudentsByEmail":
 		if e.ComplexityRoot.Query.SearchStudentsByEmail == nil {
 			break
@@ -1972,28 +1063,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.SearchStudentsByEmail(childComplexity, args["email"].(string), args["page"].(string), args["pageSize"].(string)), true
-	case "Query.SearchTeachersByEmail":
-		if e.ComplexityRoot.Query.SearchTeachersByEmail == nil {
-			break
-		}
-
-		args, err := ec.field_Query_SearchTeachersByEmail_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.SearchTeachersByEmail(childComplexity, args["email"].(string), args["page"].(string), args["pageSize"].(string)), true
-	case "Query.SearchUnitAdminsByEmail":
-		if e.ComplexityRoot.Query.SearchUnitAdminsByEmail == nil {
-			break
-		}
-
-		args, err := ec.field_Query_SearchUnitAdminsByEmail_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.SearchUnitAdminsByEmail(childComplexity, args["email"].(string), args["page"].(string), args["pageSize"].(string)), true
 
 	case "RobboGroupHttp.id":
 		if e.ComplexityRoot.RobboGroupHttp.ID == nil {
@@ -2026,19 +1095,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.RobboGroupHttp.Students(childComplexity), true
 
-	case "RobboGroupHttpList.countRows":
-		if e.ComplexityRoot.RobboGroupHttpList.CountRows == nil {
-			break
-		}
-
-		return e.ComplexityRoot.RobboGroupHttpList.CountRows(childComplexity), true
-	case "RobboGroupHttpList.robboGroups":
-		if e.ComplexityRoot.RobboGroupHttpList.RobboGroups == nil {
-			break
-		}
-
-		return e.ComplexityRoot.RobboGroupHttpList.RobboGroups(childComplexity), true
-
 	case "RobboUnitHttp.city":
 		if e.ComplexityRoot.RobboUnitHttp.City == nil {
 			break
@@ -2063,19 +1119,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.RobboUnitHttp.Name(childComplexity), true
-
-	case "RobboUnitHttpList.countRows":
-		if e.ComplexityRoot.RobboUnitHttpList.CountRows == nil {
-			break
-		}
-
-		return e.ComplexityRoot.RobboUnitHttpList.CountRows(childComplexity), true
-	case "RobboUnitHttpList.robboUnits":
-		if e.ComplexityRoot.RobboUnitHttpList.RobboUnits == nil {
-			break
-		}
-
-		return e.ComplexityRoot.RobboUnitHttpList.RobboUnits(childComplexity), true
 
 	case "SingInResponse.accessToken":
 		if e.ComplexityRoot.SingInResponse.AccessToken == nil {
@@ -2129,13 +1172,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.StudentParentsHttp.Student(childComplexity), true
 
-	case "StudentParentsHttpList.pairsStudentParents":
-		if e.ComplexityRoot.StudentParentsHttpList.PairsStudentParents == nil {
-			break
-		}
-
-		return e.ComplexityRoot.StudentParentsHttpList.PairsStudentParents(childComplexity), true
-
 	case "SuperAdminHttp.userHttp":
 		if e.ComplexityRoot.SuperAdminHttp.UserHTTP == nil {
 			break
@@ -2150,38 +1186,12 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 
 		return e.ComplexityRoot.TeacherHttp.UserHTTP(childComplexity), true
 
-	case "TeacherHttpList.countRows":
-		if e.ComplexityRoot.TeacherHttpList.CountRows == nil {
-			break
-		}
-
-		return e.ComplexityRoot.TeacherHttpList.CountRows(childComplexity), true
-	case "TeacherHttpList.teachers":
-		if e.ComplexityRoot.TeacherHttpList.Teachers == nil {
-			break
-		}
-
-		return e.ComplexityRoot.TeacherHttpList.Teachers(childComplexity), true
-
 	case "UnitAdminHttp.userHttp":
 		if e.ComplexityRoot.UnitAdminHttp.UserHTTP == nil {
 			break
 		}
 
 		return e.ComplexityRoot.UnitAdminHttp.UserHTTP(childComplexity), true
-
-	case "UnitAdminHttpList.countRows":
-		if e.ComplexityRoot.UnitAdminHttpList.CountRows == nil {
-			break
-		}
-
-		return e.ComplexityRoot.UnitAdminHttpList.CountRows(childComplexity), true
-	case "UnitAdminHttpList.unitAdmins":
-		if e.ComplexityRoot.UnitAdminHttpList.UnitAdmins == nil {
-			break
-		}
-
-		return e.ComplexityRoot.UnitAdminHttpList.UnitAdmins(childComplexity), true
 
 	case "UserHttp.avatarId":
 		if e.ComplexityRoot.UserHttp.AvatarID == nil {
@@ -2288,22 +1298,9 @@ func (e *executableSchema) Exec(ctx context.Context) graphql.ResponseHandler {
 	opCtx := graphql.GetOperationContext(ctx)
 	ec := newExecutionContext(opCtx, e, make(chan graphql.DeferredResult))
 	inputUnmarshalMap := graphql.BuildUnmarshalerMap(
-		ec.unmarshalInputNewAccessCourseRelationRobboGroup,
-		ec.unmarshalInputNewAccessCourseRelationRobboUnit,
-		ec.unmarshalInputNewAccessCourseRelationStudent,
-		ec.unmarshalInputNewAccessCourseRelationTeacher,
-		ec.unmarshalInputNewAccessCourseRelationUnitAdmin,
-		ec.unmarshalInputNewParent,
-		ec.unmarshalInputNewRobboGroup,
-		ec.unmarshalInputNewRobboUnit,
-		ec.unmarshalInputNewStudent,
-		ec.unmarshalInputNewTeacher,
-		ec.unmarshalInputNewUnitAdmin,
 		ec.unmarshalInputSignInInput,
 		ec.unmarshalInputUpdateProfileInput,
 		ec.unmarshalInputUpdateProjectPage,
-		ec.unmarshalInputUpdateRobboGroup,
-		ec.unmarshalInputUpdateRobboUnit,
 	)
 	first := true
 
@@ -2471,35 +1468,6 @@ type CoursesListHttp {
     countRows: Int!
 }
 
-input NewAccessCourseRelationRobboGroup {
-    courseId: String!
-    robboGroupId: String!
-}
-
-input NewAccessCourseRelationRobboUnit {
-    courseId: String!
-    robboUnitId: String!
-}
-
-input NewAccessCourseRelationStudent {
-    courseId: String!
-    studentId: String!
-}
-
-input NewAccessCourseRelationTeacher {
-    courseId: String!
-    teacherId: String!
-}
-
-input NewAccessCourseRelationUnitAdmin {
-    courseId: String!
-    unitAdminId: String!
-}
-
-type DeletedCourseRelation {
-    courseRelationId: String!
-}
-
 type CourseRelationHttp {
     id: String!
     lastModified: String!
@@ -2508,68 +1476,31 @@ type CourseRelationHttp {
     objectId: String!
 }
 
-type CourseRelationHttpList {
-    courseRelations: [CourseRelationHttp!]!
-}
-
-union CourseRelationResult = CourseRelationHttp | Error
-union CourseRelationsResult = CourseRelationHttpList | Error
 union CourseResult = CourseHttp | Error
 union CoursesResult = CoursesListHttp | Error
 union EnrollmentsResult = EnrollmentsListHttp | Error
 
-extend type Mutation {
-    CreateAccessCourseRelationRobboGroup(input: NewAccessCourseRelationRobboGroup!): CourseRelationResult!
-    CreateAccessCourseRelationRobboUnit(input: NewAccessCourseRelationRobboUnit!): CourseRelationResult!
-    CreateAccessCourseRelationStudent(input: NewAccessCourseRelationStudent!): CourseRelationResult!
-    CreateAccessCourseRelationTeacher(input: NewAccessCourseRelationTeacher!): CourseRelationResult!
-    CreateAccessCourseRelationUnitAdmin(input: NewAccessCourseRelationUnitAdmin!): CourseRelationResult!
-    DeleteAccessCourseRelationById(courseRelationId: String!): DeletedCourseRelation!
-}
 
 extend type Query {
-    GetStudentsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): StudentsResult!
-    GetUnitAdminsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): UnitAdminsResult!
-    GetTeachersAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): TeachersResult!
-    GetRobboGroupsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): RobboGroupsResult!
-    GetRobboUnitsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): RobboUnitsResult!
 
     GetCourseContent(courseId: String!): CourseResult!
     GetCoursesByUser(page: String, pageSize: String): CoursesResult!
-    GetCoursesByRobboUnitId(robboUnitId: String!, page: String, pageSize: String): CoursesResult!
-    GetCoursesByRobboGroupId(robboGroupId: String!, page: String, pageSize: String): CoursesResult!
 
     GetAllPublicCourses(pageNumber: String!): CoursesResult!
     GetEnrollments(username: String!): EnrollmentsResult!
-}`, BuiltIn: false},
+}
+`, BuiltIn: false},
 	{Name: "../error.graphqls", Input: `type Error {
     code: Int!
     message: String!
 }`, BuiltIn: false},
-	{Name: "../parent.graphqls", Input: `union ParentsResult = ParentHttpList  | Error
-union ParentResult = ParentHttp  | Error
+	{Name: "../parent.graphqls", Input: `union ParentResult = ParentHttp  | Error
 
-
-input NewParent {
-	email: String!
-	password: String!
-	nickname: String!
-	firstname: String!
-	lastname: String!
-	middlename: String!
-	parentId: String
-	robboUnitId: String
-	robboGroupId: String
-}
 
 type StudentHttp {
 	userHttp: UserHttp!
 	robboGroupId: String!
 	robboUnitId: String!
-}
-
-type DeletedStudent {
-	studentId: String!
 }
 
 type StudentHttpList {
@@ -2582,39 +1513,20 @@ type StudentParentsHttp {
 	parents: [ParentHttp!]!
 }
 
-type StudentParentsHttpList {
-	pairsStudentParents: [StudentParentsHttp!]!
-}
-
 type ParentHttp {
 	userHttp: UserHttp!
 	children: [StudentHttp!]!
 }
 
-type DeletedParent {
-	parentId: String!
-}
-
-type ParentHttpList {
-	parents: [ParentHttp!]!
-	countRows: Int!
-}
-
-union PairsStudentParentsResult = StudentParentsHttpList | Error
-
 extend type Mutation {
-	CreateParent(input: NewParent!): ParentResult!
 	UpdateParent(input: UpdateProfileInput!): ParentResult!
-	AddChildToParent(parentId: String!, childId: String!): StudentsResult!
-	DeleteParent(parentId: String!): DeletedParent!
 
 }
 
 extend type Query {
-	GetAllParents(page: String!, pageSize: String!): ParentsResult!
 	GetParentById(parentId: String!): ParentResult!
-	GetPairsStudentParentsByAccessToken: PairsStudentParentsResult!
-}`, BuiltIn: false},
+}
+`, BuiltIn: false},
 	{Name: "../projectPage.graphqls", Input: `type ProjectPageHttp {
 	projectPageId: String!
 	lastModified: String!
@@ -2671,216 +1583,52 @@ extend type Query {
 	robboUnitId: String!
 	students: [StudentHttp!]
 }
-
-input NewRobboGroup {
-	name: String!
-	robboUnitId: String!
-}
-
-type RobboGroupHttpList {
-	robboGroups: [RobboGroupHttp!]!
-	countRows: Int!
-}
-
-input UpdateRobboGroup {
-	id: String!
-	name: String!
-	robboUnitId: String!
-}
-
-type DeletedRobboGroup {
-	robboGroupId: String!
-}
-
-union RobboGroupResult = RobboGroupHttp | Error
-union RobboGroupsResult = RobboGroupHttpList | Error
-
-extend type Mutation {
-	CreateRobboGroup(input: NewRobboGroup!): RobboGroupResult!
-	UpdateRobboGroup(input: UpdateRobboGroup!): RobboGroupResult!
-	DeleteRobboGroup(robboGroupId: String!): DeletedRobboGroup!
-}
-
-extend type Query {
-	GetRobboGroupById(id: String!): RobboGroupResult!
-	# Ручка для Админов для получения групп на которые назначен Teacher
-	GetRobboGroupsByTeacherId(teacherId: String!, page: String!, pageSize: String!): RobboGroupsResult!
-	# Ручка для Super Admin для получения групп на которые назначен Unit Admin
-	GetRobboGroupsByRobboUnitId(robboUnitId: String!): RobboGroupsResult!
-	# Ручка для Super Admin для получения групп к которым имеет доступ Unit Admin
-	GetRobboGroupsByUnitAdminId(unitAdminId: String!, page: String!, pageSize: String!): RobboGroupsResult!
-	# Ручка для Unit Admin для получения всех групп для Unit Admin
-	GetAllRobboGroupsForUnitAdmin(page: String!, pageSize: String!): RobboGroupsResult!
-	# Ручка Super Admin для получения всех групп
-	GetAllRobboGroups(page: String!, pageSize: String!): RobboGroupsResult!
-	# Ручка для Teacher для получения групп на которые он назначен
-	GetRobboGroupsByAccessToken(page: String!, pageSize: String!): RobboGroupsResult!
-	SearchGroupsByName(name: String!, page: String!, pageSize: String!): RobboGroupsResult!
-}`, BuiltIn: false},
+`, BuiltIn: false},
 	{Name: "../robboUnit.graphqls", Input: `type RobboUnitHttp {
     id: String!
     lastModified: Timestamp!
     name: String!
     city: String!
 }
-
-input NewRobboUnit {
-    name: String!
-    city: String!
-}
-
-input UpdateRobboUnit {
-    id: String!
-    name: String!
-    city: String!
-}
-
-type RobboUnitHttpList {
-    robboUnits: [RobboUnitHttp!]!
-    countRows: Int!
-}
-
-type DeletedRobboUnit {
-    robboUnitId: String!
-}
-
-union RobboUnitResult = RobboUnitHttp | Error
-union RobboUnitsResult = RobboUnitHttpList | Error
-
-extend type Mutation {
-    CreateRobboUnit(input: NewRobboUnit!): RobboUnitResult!
-    UpdateRobboUnit(input: UpdateRobboUnit!): RobboUnitResult!
-    DeleteRobboUnit(robboUnitId: String!): DeletedRobboUnit!
-}
-
-extend type Query {
-    GetRobboUnitById(id: String!): RobboUnitResult!
-    GetAllRobboUnits(page: String!, pageSize: String!): RobboUnitsResult!
-    GetRobboUnitsByUnitAdminId(unitAdminId: String!): RobboUnitsResult!
-    GetRobboUnitsByAccessToken(page: String!, pageSize: String!): RobboUnitsResult!
-    SearchRobboUnitsByName(name: String!, page: String!, pageSize: String!): RobboUnitsResult!
-}`, BuiltIn: false},
+`, BuiltIn: false},
 	{Name: "../student.graphqls", Input: `union StudentResult = StudentHttp | Error
 union StudentsResult = StudentHttpList | Error
 
-input NewStudent {
-	email: String!
-	password: String!
-	nickname: String!
-	fullName: String!
-	firstname: String!
-	lastname: String!
-	middlename: String!
-	parentId: String
-	robboUnitId: String
-	robboGroupId: String
-}
-
-
 extend type Query {
-	GetStudentsByParentId(parentId: String!): StudentsResult!
 	GetStudentById(studentId: String!): StudentResult!
-	GetStudentsByRobboGroup(robboGroupId: String!): StudentsResult!
-	GetStudentsByRobboUnitId(robboUnitId: String!): StudentsResult!
-	GetStudentsByTeacherId(teacherId: String!): StudentsResult!
-	GetIndividualStudentsByTeacherId(teacherId: String!): StudentsResult!
 	SearchStudentsByEmail(email: String!, page: String!, pageSize: String!): StudentsResult!
 }
 
 extend type Mutation {
-	CreateStudent(input: NewStudent!): StudentResult!
 	UpdateStudent(input: UpdateProfileInput!): StudentResult!
-	DeleteStudent(studentId: String!): DeletedStudent!
-	SetRobboGroupIdForStudent(studentId: String!, robboGroupId: String!, robboUnitId: String!): Error
-	CreateStudentTeacherRelation(studentId: String!, teacherId: String!): StudentResult!
-	DeleteStudentTeacherRelation(studentId: String!, teacherId: String!): StudentResult!
-}`, BuiltIn: false},
-	{Name: "../teacher.graphqls", Input: `union TeacherResult = TeacherHttp  | Error
-union TeachersResult =  TeacherHttpList | Error
-
-input NewTeacher {
-	email: String!
-	password: String!
-	nickname: String!
-	firstname: String!
-	lastname: String!
-	middlename: String!
-	parentId: String
-	robboUnitId: String
-	robboGroupId: String
 }
-
+`, BuiltIn: false},
+	{Name: "../teacher.graphqls", Input: `union TeacherResult = TeacherHttp  | Error
 type TeacherHttp {
 	userHttp: UserHttp!
 }
 
-type DeletedTeacher {
-	teacherId: String!
-}
-
-type TeacherHttpList {
-	teachers: [TeacherHttp!]!
-	countRows: Int!
-}
-
-
 extend type Query  {
-	GetAllTeachers(page: String!, pageSize: String!): TeachersResult!
 	GetTeacherById(teacherId: String!): TeacherResult!
-	GetTeachersByStudentId(studentId: String!): TeachersResult!
-	GetTeachersByRobboGroupId(robboGroupId: String!): TeachersResult!
-	SearchTeachersByEmail(email: String!, page: String!, pageSize: String!): TeachersResult!
 }
 
 extend type Mutation {
-	CreateTeacher(input: NewTeacher!): TeacherResult!
 	UpdateTeacher(input: UpdateProfileInput!): TeacherResult!
-	DeleteTeacher(teacherId: String!): DeletedTeacher!
-	SetTeacherForRobboGroup(teacherId: String!, robboGroupId: String!): TeachersResult!
-	DeleteTeacherForRobboGroup(teacherId: String!, robboGroupId: String!): TeachersResult!
-}`, BuiltIn: false},
+}
+`, BuiltIn: false},
 	{Name: "../unitadmin.graphqls", Input: `union UnitAdminResult = UnitAdminHttp | Error
-union UnitAdminsResult = UnitAdminHttpList | Error
-
-input NewUnitAdmin {
-	email: String!
-	password: String!
-	nickname: String!
-	firstname: String!
-	lastname: String!
-	middlename: String!
-	parentId: String
-	robboUnitId: String
-	robboGroupId: String
-}
-
-type UnitAdminHttpList {
-	unitAdmins: [UnitAdminHttp!]!
-	countRows: Int!
-}
-
 type UnitAdminHttp {
 	userHttp: UserHttp!
 }
 
-type DeletedUnitAdmin {
-	unitAdminId: String!
-}
-
 extend type Query {
-	GetAllUnitAdmins(page: String!, pageSize: String!): UnitAdminsResult!
-	GetUnitAdminsByRobboUnitId(robboUnitId: String!): UnitAdminsResult!
 	GetUnitAdminById(unitAdminId: String!): UnitAdminResult!
-	SearchUnitAdminsByEmail(email: String!, page: String!, pageSize: String!): UnitAdminsResult!
 }
 
 extend type Mutation {
-	CreateUnitAdmin(input: NewUnitAdmin!): UnitAdminResult!
 	UpdateUnitAdmin(input: UpdateProfileInput!): UnitAdminResult!
-	DeleteUnitAdmin(unitAdminId: String!): DeletedUnitAdmin!
-	SetNewUnitAdminForRobboUnit(unitAdminId: String!, robboUnitId: String!): Error!
-	DeleteUnitAdminForRobboUnit(unitAdminId: String!, robboUnitId: String!): Error!
-}`, BuiltIn: false},
+}
+`, BuiltIn: false},
 	{Name: "../user.graphqls", Input: `type UserHttp {
     id: String!
     email: String!
@@ -3024,84 +1772,12 @@ func (ec *executionContext) childFields_CourseHttp(ctx context.Context, field gr
 	return nil, fmt.Errorf("no field named %q was found under type CourseHttp", field.Name)
 }
 
-func (ec *executionContext) childFields_CourseRelationHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "id":
-		return ec.fieldContext_CourseRelationHttp_id(ctx, field)
-	case "lastModified":
-		return ec.fieldContext_CourseRelationHttp_lastModified(ctx, field)
-	case "parameter":
-		return ec.fieldContext_CourseRelationHttp_parameter(ctx, field)
-	case "courseId":
-		return ec.fieldContext_CourseRelationHttp_courseId(ctx, field)
-	case "objectId":
-		return ec.fieldContext_CourseRelationHttp_objectId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type CourseRelationHttp", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedCourseRelation(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "courseRelationId":
-		return ec.fieldContext_DeletedCourseRelation_courseRelationId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedCourseRelation", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedParent(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "parentId":
-		return ec.fieldContext_DeletedParent_parentId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedParent", field.Name)
-}
-
 func (ec *executionContext) childFields_DeletedProjectPage(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "projectPageId":
 		return ec.fieldContext_DeletedProjectPage_projectPageId(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type DeletedProjectPage", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedRobboGroup(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "robboGroupId":
-		return ec.fieldContext_DeletedRobboGroup_robboGroupId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedRobboGroup", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedRobboUnit(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "robboUnitId":
-		return ec.fieldContext_DeletedRobboUnit_robboUnitId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedRobboUnit", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedStudent(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "studentId":
-		return ec.fieldContext_DeletedStudent_studentId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedStudent", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedTeacher(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "teacherId":
-		return ec.fieldContext_DeletedTeacher_teacherId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedTeacher", field.Name)
-}
-
-func (ec *executionContext) childFields_DeletedUnitAdmin(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "unitAdminId":
-		return ec.fieldContext_DeletedUnitAdmin_unitAdminId(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type DeletedUnitAdmin", field.Name)
 }
 
 func (ec *executionContext) childFields_EnrollmentHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -3210,36 +1886,6 @@ func (ec *executionContext) childFields_ProjectPageHttp(ctx context.Context, fie
 	return nil, fmt.Errorf("no field named %q was found under type ProjectPageHttp", field.Name)
 }
 
-func (ec *executionContext) childFields_RobboGroupHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "id":
-		return ec.fieldContext_RobboGroupHttp_id(ctx, field)
-	case "lastModified":
-		return ec.fieldContext_RobboGroupHttp_lastModified(ctx, field)
-	case "name":
-		return ec.fieldContext_RobboGroupHttp_name(ctx, field)
-	case "robboUnitId":
-		return ec.fieldContext_RobboGroupHttp_robboUnitId(ctx, field)
-	case "students":
-		return ec.fieldContext_RobboGroupHttp_students(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type RobboGroupHttp", field.Name)
-}
-
-func (ec *executionContext) childFields_RobboUnitHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "id":
-		return ec.fieldContext_RobboUnitHttp_id(ctx, field)
-	case "lastModified":
-		return ec.fieldContext_RobboUnitHttp_lastModified(ctx, field)
-	case "name":
-		return ec.fieldContext_RobboUnitHttp_name(ctx, field)
-	case "city":
-		return ec.fieldContext_RobboUnitHttp_city(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type RobboUnitHttp", field.Name)
-}
-
 func (ec *executionContext) childFields_StudentHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
 	switch field.Name {
 	case "userHttp":
@@ -3250,32 +1896,6 @@ func (ec *executionContext) childFields_StudentHttp(ctx context.Context, field g
 		return ec.fieldContext_StudentHttp_robboUnitId(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type StudentHttp", field.Name)
-}
-
-func (ec *executionContext) childFields_StudentParentsHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "student":
-		return ec.fieldContext_StudentParentsHttp_student(ctx, field)
-	case "parents":
-		return ec.fieldContext_StudentParentsHttp_parents(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type StudentParentsHttp", field.Name)
-}
-
-func (ec *executionContext) childFields_TeacherHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "userHttp":
-		return ec.fieldContext_TeacherHttp_userHttp(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type TeacherHttp", field.Name)
-}
-
-func (ec *executionContext) childFields_UnitAdminHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "userHttp":
-		return ec.fieldContext_UnitAdminHttp_userHttp(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type UnitAdminHttp", field.Name)
 }
 
 func (ec *executionContext) childFields_UserHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -3432,232 +2052,6 @@ func (ec *executionContext) childFields___Type(ctx context.Context, field graphq
 
 // region    ***************************** args.gotpl *****************************
 
-func (ec *executionContext) field_Mutation_AddChildToParent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "parentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["parentId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "childId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["childId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateAccessCourseRelationRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewAccessCourseRelationRobboGroup, error) {
-			return ec.unmarshalNNewAccessCourseRelationRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationRobboGroup(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateAccessCourseRelationRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewAccessCourseRelationRobboUnit, error) {
-			return ec.unmarshalNNewAccessCourseRelationRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationRobboUnit(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateAccessCourseRelationStudent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewAccessCourseRelationStudent, error) {
-			return ec.unmarshalNNewAccessCourseRelationStudent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationStudent(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateAccessCourseRelationTeacher_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewAccessCourseRelationTeacher, error) {
-			return ec.unmarshalNNewAccessCourseRelationTeacher2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationTeacher(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateAccessCourseRelationUnitAdmin_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewAccessCourseRelationUnitAdmin, error) {
-			return ec.unmarshalNNewAccessCourseRelationUnitAdmin2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationUnitAdmin(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateParent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewParent, error) {
-			return ec.unmarshalNNewParent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewParent(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewRobboGroup, error) {
-			return ec.unmarshalNNewRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewRobboGroup(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewRobboUnit, error) {
-			return ec.unmarshalNNewRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewRobboUnit(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateStudentTeacherRelation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "studentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["studentId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateStudent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewStudent, error) {
-			return ec.unmarshalNNewStudent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewStudent(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateTeacher_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewTeacher, error) {
-			return ec.unmarshalNNewTeacher2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewTeacher(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_CreateUnitAdmin_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.NewUnitAdmin, error) {
-			return ec.unmarshalNNewUnitAdmin2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewUnitAdmin(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteAccessCourseRelationById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseRelationId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseRelationId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteParent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "parentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["parentId"] = arg0
-	return args, nil
-}
-
 func (ec *executionContext) field_Mutation_DeleteProjectPage_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -3669,216 +2063,6 @@ func (ec *executionContext) field_Mutation_DeleteProjectPage_args(ctx context.Co
 		return nil, err
 	}
 	args["projectID"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteStudentTeacherRelation_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "studentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["studentId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteStudent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "studentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["studentId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteTeacherForRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteTeacher_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteUnitAdminForRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "unitAdminId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["unitAdminId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_DeleteUnitAdmin_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "unitAdminId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["unitAdminId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_SetNewUnitAdminForRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "unitAdminId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["unitAdminId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_SetRobboGroupIdForStudent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "studentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["studentId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_SetTeacherForRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg1
 	return args, nil
 }
 
@@ -3952,34 +2136,6 @@ func (ec *executionContext) field_Mutation_UpdateProjectPage_args(ctx context.Co
 	return args, nil
 }
 
-func (ec *executionContext) field_Mutation_UpdateRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.UpdateRobboGroup, error) {
-			return ec.unmarshalNUpdateRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateRobboGroup(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Mutation_UpdateRobboUnit_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "input",
-		func(ctx context.Context, v any) (models.UpdateRobboUnit, error) {
-			return ec.unmarshalNUpdateRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateRobboUnit(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["input"] = arg0
-	return args, nil
-}
-
 func (ec *executionContext) field_Mutation_UpdateStudent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -4033,28 +2189,6 @@ func (ec *executionContext) field_Mutation_UpdateUnitAdmin_args(ctx context.Cont
 		return nil, err
 	}
 	args["input"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetAllParents_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
 	return args, nil
 }
 
@@ -4124,116 +2258,6 @@ func (ec *executionContext) field_Query_GetAllPublicCourses_args(ctx context.Con
 	return args, nil
 }
 
-func (ec *executionContext) field_Query_GetAllRobboGroupsForUnitAdmin_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetAllRobboGroups_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetAllRobboUnits_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetAllTeachers_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetAllUnitAdmins_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
 func (ec *executionContext) field_Query_GetCourseContent_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -4245,66 +2269,6 @@ func (ec *executionContext) field_Query_GetCourseContent_args(ctx context.Contex
 		return nil, err
 	}
 	args["courseId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetCoursesByRobboGroupId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetCoursesByRobboUnitId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
 	return args, nil
 }
 
@@ -4344,20 +2308,6 @@ func (ec *executionContext) field_Query_GetEnrollments_args(ctx context.Context,
 	return args, nil
 }
 
-func (ec *executionContext) field_Query_GetIndividualStudentsByTeacherId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
-	return args, nil
-}
-
 func (ec *executionContext) field_Query_GetParentById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -4386,226 +2336,6 @@ func (ec *executionContext) field_Query_GetProjectPageById_args(ctx context.Cont
 	return args, nil
 }
 
-func (ec *executionContext) field_Query_GetRobboGroupById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["id"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboGroupsAdmittedToTheCourse_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboGroupsByAccessToken_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboGroupsByRobboUnitId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboGroupsByTeacherId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboGroupsByUnitAdminId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "unitAdminId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["unitAdminId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboUnitById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "id",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["id"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboUnitsAdmittedToTheCourse_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboUnitsByAccessToken_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetRobboUnitsByUnitAdminId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "unitAdminId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["unitAdminId"] = arg0
-	return args, nil
-}
-
 func (ec *executionContext) field_Query_GetStudentById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -4617,92 +2347,6 @@ func (ec *executionContext) field_Query_GetStudentById_args(ctx context.Context,
 		return nil, err
 	}
 	args["studentId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetStudentsAdmittedToTheCourse_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetStudentsByParentId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "parentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["parentId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetStudentsByRobboGroup_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetStudentsByRobboUnitId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetStudentsByTeacherId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "teacherId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["teacherId"] = arg0
 	return args, nil
 }
 
@@ -4734,64 +2378,6 @@ func (ec *executionContext) field_Query_GetTeacherById_args(ctx context.Context,
 	return args, nil
 }
 
-func (ec *executionContext) field_Query_GetTeachersAdmittedToTheCourse_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetTeachersByRobboGroupId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboGroupId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboGroupId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetTeachersByStudentId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "studentId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["studentId"] = arg0
-	return args, nil
-}
-
 func (ec *executionContext) field_Query_GetUnitAdminById_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
@@ -4803,50 +2389,6 @@ func (ec *executionContext) field_Query_GetUnitAdminById_args(ctx context.Contex
 		return nil, err
 	}
 	args["unitAdminId"] = arg0
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetUnitAdminsAdmittedToTheCourse_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "courseId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["courseId"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (*string, error) {
-			return ec.unmarshalOString2ᚖstring(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetUnitAdminsByRobboUnitId_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "robboUnitId",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["robboUnitId"] = arg0
 	return args, nil
 }
 
@@ -4872,127 +2414,7 @@ func (ec *executionContext) field_Query_GetUser_args(ctx context.Context, rawArg
 	return args, nil
 }
 
-func (ec *executionContext) field_Query_SearchGroupsByName_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "name",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["name"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_SearchRobboUnitsByName_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "name",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["name"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
 func (ec *executionContext) field_Query_SearchStudentsByEmail_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "email",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["email"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_SearchTeachersByEmail_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "email",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["email"] = arg0
-	arg1, err := graphql.ProcessArgField(ctx, rawArgs, "page",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["page"] = arg1
-	arg2, err := graphql.ProcessArgField(ctx, rawArgs, "pageSize",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["pageSize"] = arg2
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_SearchUnitAdminsByEmail_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
 	var err error
 	args := map[string]any{}
 	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "email",
@@ -5900,38 +3322,6 @@ func (ec *executionContext) fieldContext_CourseRelationHttp_objectId(_ context.C
 	return graphql.NewScalarFieldContext("CourseRelationHttp", field, false, false, errors.New("field of type String does not have child fields"))
 }
 
-func (ec *executionContext) _CourseRelationHttpList_courseRelations(ctx context.Context, field graphql.CollectedField, obj *models.CourseRelationHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_CourseRelationHttpList_courseRelations(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CourseRelations, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.CourseRelationHTTP) graphql.Marshaler {
-			return ec.marshalNCourseRelationHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_CourseRelationHttpList_courseRelations(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "CourseRelationHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_CourseRelationHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _CoursesListHttp_results(ctx context.Context, field graphql.CollectedField, obj *models.CoursesListHTTP) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -6019,52 +3409,6 @@ func (ec *executionContext) fieldContext_CoursesListHttp_countRows(_ context.Con
 	return graphql.NewScalarFieldContext("CoursesListHttp", field, false, false, errors.New("field of type Int does not have child fields"))
 }
 
-func (ec *executionContext) _DeletedCourseRelation_courseRelationId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedCourseRelation) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedCourseRelation_courseRelationId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CourseRelationID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedCourseRelation_courseRelationId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedCourseRelation", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedParent_parentId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedParent) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedParent_parentId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.ParentID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedParent_parentId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedParent", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
 func (ec *executionContext) _DeletedProjectPage_projectPageId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedProjectPage) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -6086,121 +3430,6 @@ func (ec *executionContext) _DeletedProjectPage_projectPageId(ctx context.Contex
 }
 func (ec *executionContext) fieldContext_DeletedProjectPage_projectPageId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("DeletedProjectPage", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedRobboGroup_robboGroupId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedRobboGroup) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedRobboGroup_robboGroupId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.RobboGroupID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedRobboGroup_robboGroupId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedRobboGroup", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedRobboUnit_robboUnitId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedRobboUnit) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedRobboUnit_robboUnitId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.RobboUnitID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedRobboUnit_robboUnitId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedRobboUnit", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedStudent_studentId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedStudent) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedStudent_studentId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.StudentID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedStudent_studentId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedStudent", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedTeacher_teacherId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedTeacher) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedTeacher_teacherId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.TeacherID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedTeacher_teacherId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedTeacher", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _DeletedUnitAdmin_unitAdminId(ctx context.Context, field graphql.CollectedField, obj *models.DeletedUnitAdmin) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_DeletedUnitAdmin_unitAdminId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.UnitAdminID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_DeletedUnitAdmin_unitAdminId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("DeletedUnitAdmin", field, false, false, errors.New("field of type String does not have child fields"))
 }
 
 func (ec *executionContext) _EnrollmentHttp_created(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
@@ -6843,314 +4072,6 @@ func (ec *executionContext) fieldContext_Mutation_Refresh(_ context.Context, fie
 	return graphql.NewScalarFieldContext("Mutation", field, true, true, errors.New("field of type SignInResult does not have child fields"))
 }
 
-func (ec *executionContext) _Mutation_CreateAccessCourseRelationRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateAccessCourseRelationRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateAccessCourseRelationRobboGroup(ctx, fc.Args["input"].(models.NewAccessCourseRelationRobboGroup))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-			return ec.marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateAccessCourseRelationRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CourseRelationResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateAccessCourseRelationRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateAccessCourseRelationRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateAccessCourseRelationRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateAccessCourseRelationRobboUnit(ctx, fc.Args["input"].(models.NewAccessCourseRelationRobboUnit))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-			return ec.marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateAccessCourseRelationRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CourseRelationResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateAccessCourseRelationRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateAccessCourseRelationStudent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateAccessCourseRelationStudent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateAccessCourseRelationStudent(ctx, fc.Args["input"].(models.NewAccessCourseRelationStudent))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-			return ec.marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateAccessCourseRelationStudent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CourseRelationResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateAccessCourseRelationStudent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateAccessCourseRelationTeacher(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateAccessCourseRelationTeacher(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateAccessCourseRelationTeacher(ctx, fc.Args["input"].(models.NewAccessCourseRelationTeacher))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-			return ec.marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateAccessCourseRelationTeacher(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CourseRelationResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateAccessCourseRelationTeacher_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateAccessCourseRelationUnitAdmin(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateAccessCourseRelationUnitAdmin(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateAccessCourseRelationUnitAdmin(ctx, fc.Args["input"].(models.NewAccessCourseRelationUnitAdmin))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-			return ec.marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateAccessCourseRelationUnitAdmin(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CourseRelationResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateAccessCourseRelationUnitAdmin_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteAccessCourseRelationById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteAccessCourseRelationById(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteAccessCourseRelationByID(ctx, fc.Args["courseRelationId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedCourseRelation) graphql.Marshaler {
-			return ec.marshalNDeletedCourseRelation2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedCourseRelation(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteAccessCourseRelationById(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedCourseRelation(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteAccessCourseRelationById_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateParent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateParent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateParent(ctx, fc.Args["input"].(models.NewParent))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.ParentResult) graphql.Marshaler {
-			return ec.marshalNParentResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐParentResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateParent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type ParentResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateParent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Mutation_UpdateParent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -7189,94 +4110,6 @@ func (ec *executionContext) fieldContext_Mutation_UpdateParent(ctx context.Conte
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_UpdateParent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_AddChildToParent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_AddChildToParent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().AddChildToParent(ctx, fc.Args["parentId"].(string), fc.Args["childId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_AddChildToParent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_AddChildToParent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteParent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteParent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteParent(ctx, fc.Args["parentId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedParent) graphql.Marshaler {
-			return ec.marshalNDeletedParent2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedParent(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteParent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedParent(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteParent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -7394,314 +4227,6 @@ func (ec *executionContext) fieldContext_Mutation_DeleteProjectPage(ctx context.
 	return fc, nil
 }
 
-func (ec *executionContext) _Mutation_CreateRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateRobboGroup(ctx, fc.Args["input"].(models.NewRobboGroup))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_UpdateRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_UpdateRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateRobboGroup(ctx, fc.Args["input"].(models.UpdateRobboGroup))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_UpdateRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_UpdateRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteRobboGroup(ctx, fc.Args["robboGroupId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedRobboGroup) graphql.Marshaler {
-			return ec.marshalNDeletedRobboGroup2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedRobboGroup(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedRobboGroup(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateRobboUnit(ctx, fc.Args["input"].(models.NewRobboUnit))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_UpdateRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_UpdateRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().UpdateRobboUnit(ctx, fc.Args["input"].(models.UpdateRobboUnit))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_UpdateRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_UpdateRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteRobboUnit(ctx, fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedRobboUnit) graphql.Marshaler {
-			return ec.marshalNDeletedRobboUnit2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedRobboUnit(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedRobboUnit(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateStudent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateStudent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateStudent(ctx, fc.Args["input"].(models.NewStudent))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentResult) graphql.Marshaler {
-			return ec.marshalNStudentResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateStudent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateStudent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Mutation_UpdateStudent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -7740,226 +4265,6 @@ func (ec *executionContext) fieldContext_Mutation_UpdateStudent(ctx context.Cont
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_UpdateStudent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteStudent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteStudent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteStudent(ctx, fc.Args["studentId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedStudent) graphql.Marshaler {
-			return ec.marshalNDeletedStudent2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedStudent(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteStudent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedStudent(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteStudent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_SetRobboGroupIdForStudent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_SetRobboGroupIdForStudent(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().SetRobboGroupIDForStudent(ctx, fc.Args["studentId"].(string), fc.Args["robboGroupId"].(string), fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.Error) graphql.Marshaler {
-			return ec.marshalOError2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐError(ctx, selections, v)
-		},
-		true,
-		false,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_SetRobboGroupIdForStudent(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_Error(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_SetRobboGroupIdForStudent_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateStudentTeacherRelation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateStudentTeacherRelation(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateStudentTeacherRelation(ctx, fc.Args["studentId"].(string), fc.Args["teacherId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentResult) graphql.Marshaler {
-			return ec.marshalNStudentResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateStudentTeacherRelation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateStudentTeacherRelation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteStudentTeacherRelation(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteStudentTeacherRelation(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteStudentTeacherRelation(ctx, fc.Args["studentId"].(string), fc.Args["teacherId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentResult) graphql.Marshaler {
-			return ec.marshalNStudentResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteStudentTeacherRelation(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteStudentTeacherRelation_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateTeacher(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateTeacher(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateTeacher(ctx, fc.Args["input"].(models.NewTeacher))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeacherResult) graphql.Marshaler {
-			return ec.marshalNTeacherResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateTeacher(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeacherResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateTeacher_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -8010,182 +4315,6 @@ func (ec *executionContext) fieldContext_Mutation_UpdateTeacher(ctx context.Cont
 	return fc, nil
 }
 
-func (ec *executionContext) _Mutation_DeleteTeacher(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteTeacher(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteTeacher(ctx, fc.Args["teacherId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedTeacher) graphql.Marshaler {
-			return ec.marshalNDeletedTeacher2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedTeacher(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteTeacher(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedTeacher(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteTeacher_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_SetTeacherForRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_SetTeacherForRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().SetTeacherForRobboGroup(ctx, fc.Args["teacherId"].(string), fc.Args["robboGroupId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_SetTeacherForRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_SetTeacherForRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteTeacherForRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteTeacherForRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteTeacherForRobboGroup(ctx, fc.Args["teacherId"].(string), fc.Args["robboGroupId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteTeacherForRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteTeacherForRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_CreateUnitAdmin(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_CreateUnitAdmin(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().CreateUnitAdmin(ctx, fc.Args["input"].(models.NewUnitAdmin))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.UnitAdminResult) graphql.Marshaler {
-			return ec.marshalNUnitAdminResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_CreateUnitAdmin(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type UnitAdminResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_CreateUnitAdmin_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Mutation_UpdateUnitAdmin(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -8224,138 +4353,6 @@ func (ec *executionContext) fieldContext_Mutation_UpdateUnitAdmin(ctx context.Co
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Mutation_UpdateUnitAdmin_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteUnitAdmin(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteUnitAdmin(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteUnitAdmin(ctx, fc.Args["unitAdminId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.DeletedUnitAdmin) graphql.Marshaler {
-			return ec.marshalNDeletedUnitAdmin2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedUnitAdmin(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteUnitAdmin(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_DeletedUnitAdmin(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteUnitAdmin_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_SetNewUnitAdminForRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_SetNewUnitAdminForRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().SetNewUnitAdminForRobboUnit(ctx, fc.Args["unitAdminId"].(string), fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.Error) graphql.Marshaler {
-			return ec.marshalNError2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐError(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_SetNewUnitAdminForRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_Error(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_SetNewUnitAdminForRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Mutation_DeleteUnitAdminForRobboUnit(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Mutation_DeleteUnitAdminForRobboUnit(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Mutation().DeleteUnitAdminForRobboUnit(ctx, fc.Args["unitAdminId"].(string), fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v *models.Error) graphql.Marshaler {
-			return ec.marshalNError2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐError(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Mutation_DeleteUnitAdminForRobboUnit(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Mutation",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_Error(ctx, field)
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Mutation_DeleteUnitAdminForRobboUnit_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -8516,61 +4513,6 @@ func (ec *executionContext) fieldContext_ParentHttp_children(_ context.Context, 
 		},
 	}
 	return fc, nil
-}
-
-func (ec *executionContext) _ParentHttpList_parents(ctx context.Context, field graphql.CollectedField, obj *models.ParentHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_ParentHttpList_parents(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Parents, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.ParentHTTP) graphql.Marshaler {
-			return ec.marshalNParentHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐParentHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_ParentHttpList_parents(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "ParentHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_ParentHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _ParentHttpList_countRows(ctx context.Context, field graphql.CollectedField, obj *models.ParentHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_ParentHttpList_countRows(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CountRows, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
-			return ec.marshalNInt2int(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_ParentHttpList_countRows(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("ParentHttpList", field, false, false, errors.New("field of type Int does not have child fields"))
 }
 
 func (ec *executionContext) _ProjectPageHttp_projectPageId(ctx context.Context, field graphql.CollectedField, obj *models.ProjectPageHTTP) (ret graphql.Marshaler) {
@@ -9015,226 +4957,6 @@ func (ec *executionContext) fieldContext_Query_GetUser(ctx context.Context, fiel
 	return fc, nil
 }
 
-func (ec *executionContext) _Query_GetStudentsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetStudentsAdmittedToTheCourse(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetStudentsAdmittedToTheCourse(ctx, fc.Args["courseId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetStudentsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetStudentsAdmittedToTheCourse_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetUnitAdminsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetUnitAdminsAdmittedToTheCourse(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetUnitAdminsAdmittedToTheCourse(ctx, fc.Args["courseId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.UnitAdminsResult) graphql.Marshaler {
-			return ec.marshalNUnitAdminsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetUnitAdminsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type UnitAdminsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetUnitAdminsAdmittedToTheCourse_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetTeachersAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetTeachersAdmittedToTheCourse(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetTeachersAdmittedToTheCourse(ctx, fc.Args["courseId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetTeachersAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetTeachersAdmittedToTheCourse_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboGroupsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupsAdmittedToTheCourse(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupsAdmittedToTheCourse(ctx, fc.Args["courseId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupsAdmittedToTheCourse_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboUnitsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboUnitsAdmittedToTheCourse(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboUnitsAdmittedToTheCourse(ctx, fc.Args["courseId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboUnitsAdmittedToTheCourse(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboUnitsAdmittedToTheCourse_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Query_GetCourseContent(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -9317,94 +5039,6 @@ func (ec *executionContext) fieldContext_Query_GetCoursesByUser(ctx context.Cont
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Query_GetCoursesByUser_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetCoursesByRobboUnitId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetCoursesByRobboUnitId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetCoursesByRobboUnitID(ctx, fc.Args["robboUnitId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CoursesResult) graphql.Marshaler {
-			return ec.marshalNCoursesResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCoursesResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetCoursesByRobboUnitId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CoursesResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetCoursesByRobboUnitId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetCoursesByRobboGroupId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetCoursesByRobboGroupId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetCoursesByRobboGroupID(ctx, fc.Args["robboGroupId"].(string), fc.Args["page"].(*string), fc.Args["pageSize"].(*string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.CoursesResult) graphql.Marshaler {
-			return ec.marshalNCoursesResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCoursesResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetCoursesByRobboGroupId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type CoursesResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetCoursesByRobboGroupId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -9499,50 +5133,6 @@ func (ec *executionContext) fieldContext_Query_GetEnrollments(ctx context.Contex
 	return fc, nil
 }
 
-func (ec *executionContext) _Query_GetAllParents(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllParents(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllParents(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.ParentsResult) graphql.Marshaler {
-			return ec.marshalNParentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐParentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllParents(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type ParentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllParents_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Query_GetParentById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -9585,29 +5175,6 @@ func (ec *executionContext) fieldContext_Query_GetParentById(ctx context.Context
 		return fc, err
 	}
 	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetPairsStudentParentsByAccessToken(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetPairsStudentParentsByAccessToken(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return ec.Resolvers.Query().GetPairsStudentParentsByAccessToken(ctx)
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.PairsStudentParentsResult) graphql.Marshaler {
-			return ec.marshalNPairsStudentParentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐPairsStudentParentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetPairsStudentParentsByAccessToken(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("Query", field, true, true, errors.New("field of type PairsStudentParentsResult does not have child fields"))
 }
 
 func (ec *executionContext) _Query_GetProjectPageById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
@@ -9742,622 +5309,6 @@ func (ec *executionContext) fieldContext_Query_GetAllProjectPagesByAccessToken(c
 	return fc, nil
 }
 
-func (ec *executionContext) _Query_GetRobboGroupById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupById(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupByID(ctx, fc.Args["id"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupById(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupById_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboGroupsByTeacherId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupsByTeacherId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupsByTeacherID(ctx, fc.Args["teacherId"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupsByTeacherId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupsByTeacherId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboGroupsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupsByRobboUnitId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupsByRobboUnitID(ctx, fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupsByRobboUnitId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboGroupsByUnitAdminId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupsByUnitAdminId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupsByUnitAdminID(ctx, fc.Args["unitAdminId"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupsByUnitAdminId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupsByUnitAdminId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetAllRobboGroupsForUnitAdmin(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllRobboGroupsForUnitAdmin(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllRobboGroupsForUnitAdmin(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllRobboGroupsForUnitAdmin(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllRobboGroupsForUnitAdmin_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetAllRobboGroups(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllRobboGroups(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllRobboGroups(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllRobboGroups(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllRobboGroups_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboGroupsByAccessToken(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboGroupsByAccessToken(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboGroupsByAccessToken(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboGroupsByAccessToken(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboGroupsByAccessToken_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_SearchGroupsByName(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_SearchGroupsByName(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().SearchGroupsByName(ctx, fc.Args["name"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-			return ec.marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_SearchGroupsByName(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboGroupsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_SearchGroupsByName_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboUnitById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboUnitById(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboUnitByID(ctx, fc.Args["id"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboUnitById(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboUnitById_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetAllRobboUnits(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllRobboUnits(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllRobboUnits(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllRobboUnits(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllRobboUnits_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboUnitsByUnitAdminId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboUnitsByUnitAdminId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboUnitsByUnitAdminID(ctx, fc.Args["unitAdminId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboUnitsByUnitAdminId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboUnitsByUnitAdminId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetRobboUnitsByAccessToken(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetRobboUnitsByAccessToken(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetRobboUnitsByAccessToken(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetRobboUnitsByAccessToken(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetRobboUnitsByAccessToken_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_SearchRobboUnitsByName(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_SearchRobboUnitsByName(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().SearchRobboUnitsByName(ctx, fc.Args["name"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-			return ec.marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_SearchRobboUnitsByName(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type RobboUnitsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_SearchRobboUnitsByName_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetStudentsByParentId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetStudentsByParentId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetStudentsByParentID(ctx, fc.Args["parentId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetStudentsByParentId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetStudentsByParentId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Query_GetStudentById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -10396,182 +5347,6 @@ func (ec *executionContext) fieldContext_Query_GetStudentById(ctx context.Contex
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Query_GetStudentById_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetStudentsByRobboGroup(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetStudentsByRobboGroup(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetStudentsByRobboGroup(ctx, fc.Args["robboGroupId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetStudentsByRobboGroup(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetStudentsByRobboGroup_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetStudentsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetStudentsByRobboUnitId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetStudentsByRobboUnitID(ctx, fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetStudentsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetStudentsByRobboUnitId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetStudentsByTeacherId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetStudentsByTeacherId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetStudentsByTeacherID(ctx, fc.Args["teacherId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetStudentsByTeacherId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetStudentsByTeacherId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetIndividualStudentsByTeacherId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetIndividualStudentsByTeacherId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetIndividualStudentsByTeacherID(ctx, fc.Args["teacherId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.StudentsResult) graphql.Marshaler {
-			return ec.marshalNStudentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetIndividualStudentsByTeacherId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type StudentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetIndividualStudentsByTeacherId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -10622,50 +5397,6 @@ func (ec *executionContext) fieldContext_Query_SearchStudentsByEmail(ctx context
 	return fc, nil
 }
 
-func (ec *executionContext) _Query_GetAllTeachers(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllTeachers(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllTeachers(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllTeachers(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllTeachers_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Query_GetTeacherById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -10710,226 +5441,6 @@ func (ec *executionContext) fieldContext_Query_GetTeacherById(ctx context.Contex
 	return fc, nil
 }
 
-func (ec *executionContext) _Query_GetTeachersByStudentId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetTeachersByStudentId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetTeachersByStudentID(ctx, fc.Args["studentId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetTeachersByStudentId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetTeachersByStudentId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetTeachersByRobboGroupId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetTeachersByRobboGroupId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetTeachersByRobboGroupID(ctx, fc.Args["robboGroupId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetTeachersByRobboGroupId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetTeachersByRobboGroupId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_SearchTeachersByEmail(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_SearchTeachersByEmail(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().SearchTeachersByEmail(ctx, fc.Args["email"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-			return ec.marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_SearchTeachersByEmail(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type TeachersResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_SearchTeachersByEmail_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetAllUnitAdmins(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetAllUnitAdmins(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetAllUnitAdmins(ctx, fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.UnitAdminsResult) graphql.Marshaler {
-			return ec.marshalNUnitAdminsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetAllUnitAdmins(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type UnitAdminsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetAllUnitAdmins_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetUnitAdminsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetUnitAdminsByRobboUnitId(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetUnitAdminsByRobboUnitID(ctx, fc.Args["robboUnitId"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.UnitAdminsResult) graphql.Marshaler {
-			return ec.marshalNUnitAdminsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetUnitAdminsByRobboUnitId(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type UnitAdminsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetUnitAdminsByRobboUnitId_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _Query_GetUnitAdminById(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -10968,50 +5479,6 @@ func (ec *executionContext) fieldContext_Query_GetUnitAdminById(ctx context.Cont
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Query_GetUnitAdminById_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_SearchUnitAdminsByEmail(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_SearchUnitAdminsByEmail(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().SearchUnitAdminsByEmail(ctx, fc.Args["email"].(string), fc.Args["page"].(string), fc.Args["pageSize"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.UnitAdminsResult) graphql.Marshaler {
-			return ec.marshalNUnitAdminsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_SearchUnitAdminsByEmail(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type UnitAdminsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_SearchUnitAdminsByEmail_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -11218,61 +5685,6 @@ func (ec *executionContext) fieldContext_RobboGroupHttp_students(_ context.Conte
 	return fc, nil
 }
 
-func (ec *executionContext) _RobboGroupHttpList_robboGroups(ctx context.Context, field graphql.CollectedField, obj *models.RobboGroupHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_RobboGroupHttpList_robboGroups(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.RobboGroups, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.RobboGroupHTTP) graphql.Marshaler {
-			return ec.marshalNRobboGroupHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_RobboGroupHttpList_robboGroups(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "RobboGroupHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_RobboGroupHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _RobboGroupHttpList_countRows(ctx context.Context, field graphql.CollectedField, obj *models.RobboGroupHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_RobboGroupHttpList_countRows(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CountRows, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
-			return ec.marshalNInt2int(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_RobboGroupHttpList_countRows(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("RobboGroupHttpList", field, false, false, errors.New("field of type Int does not have child fields"))
-}
-
 func (ec *executionContext) _RobboUnitHttp_id(ctx context.Context, field graphql.CollectedField, obj *models.RobboUnitHTTP) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -11363,61 +5775,6 @@ func (ec *executionContext) _RobboUnitHttp_city(ctx context.Context, field graph
 }
 func (ec *executionContext) fieldContext_RobboUnitHttp_city(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("RobboUnitHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _RobboUnitHttpList_robboUnits(ctx context.Context, field graphql.CollectedField, obj *models.RobboUnitHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_RobboUnitHttpList_robboUnits(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.RobboUnits, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.RobboUnitHTTP) graphql.Marshaler {
-			return ec.marshalNRobboUnitHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_RobboUnitHttpList_robboUnits(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "RobboUnitHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_RobboUnitHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _RobboUnitHttpList_countRows(ctx context.Context, field graphql.CollectedField, obj *models.RobboUnitHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_RobboUnitHttpList_countRows(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CountRows, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
-			return ec.marshalNInt2int(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_RobboUnitHttpList_countRows(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("RobboUnitHttpList", field, false, false, errors.New("field of type Int does not have child fields"))
 }
 
 func (ec *executionContext) _SingInResponse_accessToken(ctx context.Context, field graphql.CollectedField, obj *models.SingInResponse) (ret graphql.Marshaler) {
@@ -11640,38 +5997,6 @@ func (ec *executionContext) fieldContext_StudentParentsHttp_parents(_ context.Co
 	return fc, nil
 }
 
-func (ec *executionContext) _StudentParentsHttpList_pairsStudentParents(ctx context.Context, field graphql.CollectedField, obj *models.StudentParentsHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_StudentParentsHttpList_pairsStudentParents(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.PairsStudentParents, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.StudentParentsHTTP) graphql.Marshaler {
-			return ec.marshalNStudentParentsHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentParentsHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_StudentParentsHttpList_pairsStudentParents(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "StudentParentsHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_StudentParentsHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
 func (ec *executionContext) _SuperAdminHttp_userHttp(ctx context.Context, field graphql.CollectedField, obj *models.SuperAdminHTTP) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -11736,61 +6061,6 @@ func (ec *executionContext) fieldContext_TeacherHttp_userHttp(_ context.Context,
 	return fc, nil
 }
 
-func (ec *executionContext) _TeacherHttpList_teachers(ctx context.Context, field graphql.CollectedField, obj *models.TeacherHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_TeacherHttpList_teachers(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Teachers, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.TeacherHTTP) graphql.Marshaler {
-			return ec.marshalNTeacherHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_TeacherHttpList_teachers(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "TeacherHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_TeacherHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _TeacherHttpList_countRows(ctx context.Context, field graphql.CollectedField, obj *models.TeacherHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_TeacherHttpList_countRows(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CountRows, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
-			return ec.marshalNInt2int(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_TeacherHttpList_countRows(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("TeacherHttpList", field, false, false, errors.New("field of type Int does not have child fields"))
-}
-
 func (ec *executionContext) _UnitAdminHttp_userHttp(ctx context.Context, field graphql.CollectedField, obj *models.UnitAdminHTTP) (ret graphql.Marshaler) {
 	return graphql.ResolveField(
 		ctx,
@@ -11821,61 +6091,6 @@ func (ec *executionContext) fieldContext_UnitAdminHttp_userHttp(_ context.Contex
 		},
 	}
 	return fc, nil
-}
-
-func (ec *executionContext) _UnitAdminHttpList_unitAdmins(ctx context.Context, field graphql.CollectedField, obj *models.UnitAdminHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_UnitAdminHttpList_unitAdmins(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.UnitAdmins, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.UnitAdminHTTP) graphql.Marshaler {
-			return ec.marshalNUnitAdminHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_UnitAdminHttpList_unitAdmins(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "UnitAdminHttpList",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_UnitAdminHttp(ctx, field)
-		},
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _UnitAdminHttpList_countRows(ctx context.Context, field graphql.CollectedField, obj *models.UnitAdminHTTPList) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_UnitAdminHttpList_countRows(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CountRows, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v int) graphql.Marshaler {
-			return ec.marshalNInt2int(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_UnitAdminHttpList_countRows(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("UnitAdminHttpList", field, false, false, errors.New("field of type Int does not have child fields"))
 }
 
 func (ec *executionContext) _UserHttp_id(ctx context.Context, field graphql.CollectedField, obj *models.UserHTTP) (ret graphql.Marshaler) {
@@ -13305,616 +7520,6 @@ func (ec *executionContext) fieldContext___Type_isOneOf(_ context.Context, field
 
 // region    **************************** input.gotpl *****************************
 
-func (ec *executionContext) unmarshalInputNewAccessCourseRelationRobboGroup(ctx context.Context, obj any) (models.NewAccessCourseRelationRobboGroup, error) {
-	var it models.NewAccessCourseRelationRobboGroup
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"courseId", "robboGroupId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "courseId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("courseId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.CourseID = data
-		case "robboGroupId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboGroupId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboGroupID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewAccessCourseRelationRobboUnit(ctx context.Context, obj any) (models.NewAccessCourseRelationRobboUnit, error) {
-	var it models.NewAccessCourseRelationRobboUnit
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"courseId", "robboUnitId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "courseId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("courseId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.CourseID = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewAccessCourseRelationStudent(ctx context.Context, obj any) (models.NewAccessCourseRelationStudent, error) {
-	var it models.NewAccessCourseRelationStudent
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"courseId", "studentId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "courseId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("courseId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.CourseID = data
-		case "studentId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("studentId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.StudentID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewAccessCourseRelationTeacher(ctx context.Context, obj any) (models.NewAccessCourseRelationTeacher, error) {
-	var it models.NewAccessCourseRelationTeacher
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"courseId", "teacherId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "courseId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("courseId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.CourseID = data
-		case "teacherId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("teacherId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.TeacherID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewAccessCourseRelationUnitAdmin(ctx context.Context, obj any) (models.NewAccessCourseRelationUnitAdmin, error) {
-	var it models.NewAccessCourseRelationUnitAdmin
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"courseId", "unitAdminId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "courseId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("courseId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.CourseID = data
-		case "unitAdminId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("unitAdminId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.UnitAdminID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewParent(ctx context.Context, obj any) (models.NewParent, error) {
-	var it models.NewParent
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"email", "password", "nickname", "firstname", "lastname", "middlename", "parentId", "robboUnitId", "robboGroupId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "email":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Email = data
-		case "password":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("password"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Password = data
-		case "nickname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("nickname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Nickname = data
-		case "firstname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("firstname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Firstname = data
-		case "lastname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("lastname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Lastname = data
-		case "middlename":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("middlename"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Middlename = data
-		case "parentId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("parentId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ParentID = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		case "robboGroupId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboGroupId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboGroupID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewRobboGroup(ctx context.Context, obj any) (models.NewRobboGroup, error) {
-	var it models.NewRobboGroup
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"name", "robboUnitId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "name":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Name = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewRobboUnit(ctx context.Context, obj any) (models.NewRobboUnit, error) {
-	var it models.NewRobboUnit
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"name", "city"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "name":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Name = data
-		case "city":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("city"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.City = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewStudent(ctx context.Context, obj any) (models.NewStudent, error) {
-	var it models.NewStudent
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"email", "password", "nickname", "fullName", "firstname", "lastname", "middlename", "parentId", "robboUnitId", "robboGroupId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "email":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Email = data
-		case "password":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("password"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Password = data
-		case "nickname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("nickname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Nickname = data
-		case "fullName":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("fullName"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.FullName = data
-		case "firstname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("firstname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Firstname = data
-		case "lastname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("lastname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Lastname = data
-		case "middlename":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("middlename"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Middlename = data
-		case "parentId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("parentId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ParentID = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		case "robboGroupId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboGroupId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboGroupID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewTeacher(ctx context.Context, obj any) (models.NewTeacher, error) {
-	var it models.NewTeacher
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"email", "password", "nickname", "firstname", "lastname", "middlename", "parentId", "robboUnitId", "robboGroupId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "email":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Email = data
-		case "password":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("password"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Password = data
-		case "nickname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("nickname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Nickname = data
-		case "firstname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("firstname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Firstname = data
-		case "lastname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("lastname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Lastname = data
-		case "middlename":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("middlename"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Middlename = data
-		case "parentId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("parentId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ParentID = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		case "robboGroupId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboGroupId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboGroupID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputNewUnitAdmin(ctx context.Context, obj any) (models.NewUnitAdmin, error) {
-	var it models.NewUnitAdmin
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"email", "password", "nickname", "firstname", "lastname", "middlename", "parentId", "robboUnitId", "robboGroupId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "email":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("email"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Email = data
-		case "password":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("password"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Password = data
-		case "nickname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("nickname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Nickname = data
-		case "firstname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("firstname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Firstname = data
-		case "lastname":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("lastname"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Lastname = data
-		case "middlename":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("middlename"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Middlename = data
-		case "parentId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("parentId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ParentID = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		case "robboGroupId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboGroupId"))
-			data, err := ec.unmarshalOString2ᚖstring(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboGroupID = data
-		}
-	}
-	return it, nil
-}
-
 func (ec *executionContext) unmarshalInputSignInInput(ctx context.Context, obj any) (models.SignInInput, error) {
 	var it models.SignInInput
 	if obj == nil {
@@ -14145,151 +7750,9 @@ func (ec *executionContext) unmarshalInputUpdateProjectPage(ctx context.Context,
 	return it, nil
 }
 
-func (ec *executionContext) unmarshalInputUpdateRobboGroup(ctx context.Context, obj any) (models.UpdateRobboGroup, error) {
-	var it models.UpdateRobboGroup
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"id", "name", "robboUnitId"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "id":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ID = data
-		case "name":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Name = data
-		case "robboUnitId":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("robboUnitId"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.RobboUnitID = data
-		}
-	}
-	return it, nil
-}
-
-func (ec *executionContext) unmarshalInputUpdateRobboUnit(ctx context.Context, obj any) (models.UpdateRobboUnit, error) {
-	var it models.UpdateRobboUnit
-	if obj == nil {
-		return it, nil
-	}
-
-	asMap := map[string]any{}
-	for k, v := range obj.(map[string]any) {
-		asMap[k] = v
-	}
-
-	fieldsInOrder := [...]string{"id", "name", "city"}
-	for _, k := range fieldsInOrder {
-		v, ok := asMap[k]
-		if !ok {
-			continue
-		}
-		switch k {
-		case "id":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("id"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.ID = data
-		case "name":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("name"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.Name = data
-		case "city":
-			ctx := graphql.WithPathContext(ctx, graphql.NewPathWithField("city"))
-			data, err := ec.unmarshalNString2string(ctx, v)
-			if err != nil {
-				return it, err
-			}
-			it.City = data
-		}
-	}
-	return it, nil
-}
-
 // endregion **************************** input.gotpl *****************************
 
 // region    ************************** interface.gotpl ***************************
-
-func (ec *executionContext) _CourseRelationResult(ctx context.Context, sel ast.SelectionSet, obj models.CourseRelationResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	case models.CourseRelationHTTP:
-		return ec._CourseRelationHttp(ctx, sel, &obj)
-	case *models.CourseRelationHTTP:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._CourseRelationHttp(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of CourseRelationResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _CourseRelationsResult(ctx context.Context, sel ast.SelectionSet, obj models.CourseRelationsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	case models.CourseRelationHTTPList:
-		return ec._CourseRelationHttpList(ctx, sel, &obj)
-	case *models.CourseRelationHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._CourseRelationHttpList(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of CourseRelationsResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
 
 func (ec *executionContext) _CourseResult(ctx context.Context, sel ast.SelectionSet, obj models.CourseResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
@@ -14454,33 +7917,6 @@ func (ec *executionContext) _GetUserResult(ctx context.Context, sel ast.Selectio
 	}
 }
 
-func (ec *executionContext) _PairsStudentParentsResult(ctx context.Context, sel ast.SelectionSet, obj models.PairsStudentParentsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.StudentParentsHTTPList:
-		return ec._StudentParentsHttpList(ctx, sel, &obj)
-	case *models.StudentParentsHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._StudentParentsHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of PairsStudentParentsResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
 func (ec *executionContext) _ParentResult(ctx context.Context, sel ast.SelectionSet, obj models.ParentResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -14504,33 +7940,6 @@ func (ec *executionContext) _ParentResult(ctx context.Context, sel ast.Selection
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of ParentResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _ParentsResult(ctx context.Context, sel ast.SelectionSet, obj models.ParentsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.ParentHTTPList:
-		return ec._ParentHttpList(ctx, sel, &obj)
-	case *models.ParentHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._ParentHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of ParentsResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -14585,114 +7994,6 @@ func (ec *executionContext) _ProjectPagesResult(ctx context.Context, sel ast.Sel
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of ProjectPagesResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _RobboGroupResult(ctx context.Context, sel ast.SelectionSet, obj models.RobboGroupResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.RobboGroupHTTP:
-		return ec._RobboGroupHttp(ctx, sel, &obj)
-	case *models.RobboGroupHTTP:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._RobboGroupHttp(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of RobboGroupResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _RobboGroupsResult(ctx context.Context, sel ast.SelectionSet, obj models.RobboGroupsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.RobboGroupHTTPList:
-		return ec._RobboGroupHttpList(ctx, sel, &obj)
-	case *models.RobboGroupHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._RobboGroupHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of RobboGroupsResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _RobboUnitResult(ctx context.Context, sel ast.SelectionSet, obj models.RobboUnitResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.RobboUnitHTTP:
-		return ec._RobboUnitHttp(ctx, sel, &obj)
-	case *models.RobboUnitHTTP:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._RobboUnitHttp(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of RobboUnitResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _RobboUnitsResult(ctx context.Context, sel ast.SelectionSet, obj models.RobboUnitsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.RobboUnitHTTPList:
-		return ec._RobboUnitHttpList(ctx, sel, &obj)
-	case *models.RobboUnitHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._RobboUnitHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of RobboUnitsResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -14832,33 +8133,6 @@ func (ec *executionContext) _TeacherResult(ctx context.Context, sel ast.Selectio
 	}
 }
 
-func (ec *executionContext) _TeachersResult(ctx context.Context, sel ast.SelectionSet, obj models.TeachersResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.TeacherHTTPList:
-		return ec._TeacherHttpList(ctx, sel, &obj)
-	case *models.TeacherHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._TeacherHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of TeachersResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
 func (ec *executionContext) _UnitAdminResult(ctx context.Context, sel ast.SelectionSet, obj models.UnitAdminResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -14882,33 +8156,6 @@ func (ec *executionContext) _UnitAdminResult(ctx context.Context, sel ast.Select
 			return typedObj
 		} else {
 			panic(fmt.Errorf("unexpected type %T; non-generated variants of UnitAdminResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
-func (ec *executionContext) _UnitAdminsResult(ctx context.Context, sel ast.SelectionSet, obj models.UnitAdminsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.UnitAdminHTTPList:
-		return ec._UnitAdminHttpList(ctx, sel, &obj)
-	case *models.UnitAdminHTTPList:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._UnitAdminHttpList(ctx, sel, obj)
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of UnitAdminsResult must implement graphql.Marshaler", obj))
 		}
 	}
 }
@@ -15156,7 +8403,7 @@ func (ec *executionContext) _CourseHttp(ctx context.Context, sel ast.SelectionSe
 	return out
 }
 
-var courseRelationHttpImplementors = []string{"CourseRelationHttp", "CourseRelationResult"}
+var courseRelationHttpImplementors = []string{"CourseRelationHttp"}
 
 func (ec *executionContext) _CourseRelationHttp(ctx context.Context, sel ast.SelectionSet, obj *models.CourseRelationHTTP) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, courseRelationHttpImplementors)
@@ -15190,44 +8437,6 @@ func (ec *executionContext) _CourseRelationHttp(ctx context.Context, sel ast.Sel
 			}
 		case "objectId":
 			out.Values[i] = ec._CourseRelationHttp_objectId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var courseRelationHttpListImplementors = []string{"CourseRelationHttpList", "CourseRelationsResult"}
-
-func (ec *executionContext) _CourseRelationHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.CourseRelationHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, courseRelationHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("CourseRelationHttpList")
-		case "courseRelations":
-			out.Values[i] = ec._CourseRelationHttpList_courseRelations(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -15300,82 +8509,6 @@ func (ec *executionContext) _CoursesListHttp(ctx context.Context, sel ast.Select
 	return out
 }
 
-var deletedCourseRelationImplementors = []string{"DeletedCourseRelation"}
-
-func (ec *executionContext) _DeletedCourseRelation(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedCourseRelation) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedCourseRelationImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedCourseRelation")
-		case "courseRelationId":
-			out.Values[i] = ec._DeletedCourseRelation_courseRelationId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedParentImplementors = []string{"DeletedParent"}
-
-func (ec *executionContext) _DeletedParent(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedParent) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedParentImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedParent")
-		case "parentId":
-			out.Values[i] = ec._DeletedParent_parentId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
 var deletedProjectPageImplementors = []string{"DeletedProjectPage"}
 
 func (ec *executionContext) _DeletedProjectPage(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedProjectPage) graphql.Marshaler {
@@ -15390,196 +8523,6 @@ func (ec *executionContext) _DeletedProjectPage(ctx context.Context, sel ast.Sel
 			out.Values[i] = graphql.MarshalString("DeletedProjectPage")
 		case "projectPageId":
 			out.Values[i] = ec._DeletedProjectPage_projectPageId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedRobboGroupImplementors = []string{"DeletedRobboGroup"}
-
-func (ec *executionContext) _DeletedRobboGroup(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedRobboGroup) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedRobboGroupImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedRobboGroup")
-		case "robboGroupId":
-			out.Values[i] = ec._DeletedRobboGroup_robboGroupId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedRobboUnitImplementors = []string{"DeletedRobboUnit"}
-
-func (ec *executionContext) _DeletedRobboUnit(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedRobboUnit) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedRobboUnitImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedRobboUnit")
-		case "robboUnitId":
-			out.Values[i] = ec._DeletedRobboUnit_robboUnitId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedStudentImplementors = []string{"DeletedStudent"}
-
-func (ec *executionContext) _DeletedStudent(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedStudent) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedStudentImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedStudent")
-		case "studentId":
-			out.Values[i] = ec._DeletedStudent_studentId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedTeacherImplementors = []string{"DeletedTeacher"}
-
-func (ec *executionContext) _DeletedTeacher(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedTeacher) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedTeacherImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedTeacher")
-		case "teacherId":
-			out.Values[i] = ec._DeletedTeacher_teacherId(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var deletedUnitAdminImplementors = []string{"DeletedUnitAdmin"}
-
-func (ec *executionContext) _DeletedUnitAdmin(ctx context.Context, sel ast.SelectionSet, obj *models.DeletedUnitAdmin) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, deletedUnitAdminImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("DeletedUnitAdmin")
-		case "unitAdminId":
-			out.Values[i] = ec._DeletedUnitAdmin_unitAdminId(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -15710,7 +8653,7 @@ func (ec *executionContext) _EnrollmentsListHttp(ctx context.Context, sel ast.Se
 	return out
 }
 
-var errorImplementors = []string{"Error", "SignInResult", "CourseRelationResult", "CourseRelationsResult", "CourseResult", "CoursesResult", "EnrollmentsResult", "ParentsResult", "ParentResult", "PairsStudentParentsResult", "ProjectPageResult", "ProjectPagesResult", "RobboGroupResult", "RobboGroupsResult", "RobboUnitResult", "RobboUnitsResult", "StudentResult", "StudentsResult", "TeacherResult", "TeachersResult", "UnitAdminResult", "UnitAdminsResult", "SuperAdminResult", "FreeListenerResult"}
+var errorImplementors = []string{"Error", "SignInResult", "CourseResult", "CoursesResult", "EnrollmentsResult", "ParentResult", "ProjectPageResult", "ProjectPagesResult", "StudentResult", "StudentsResult", "TeacherResult", "UnitAdminResult", "SuperAdminResult", "FreeListenerResult"}
 
 func (ec *executionContext) _Error(ctx context.Context, sel ast.SelectionSet, obj *models.Error) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, errorImplementors)
@@ -15949,72 +8892,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.RequiredNull {
 				out.Invalids++
 			}
-		case "CreateAccessCourseRelationRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateAccessCourseRelationRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateAccessCourseRelationRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateAccessCourseRelationRobboUnit(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateAccessCourseRelationStudent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateAccessCourseRelationStudent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateAccessCourseRelationTeacher":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateAccessCourseRelationTeacher(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateAccessCourseRelationUnitAdmin":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateAccessCourseRelationUnitAdmin(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteAccessCourseRelationById":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteAccessCourseRelationById(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateParent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateParent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
 		case "UpdateParent":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_UpdateParent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "AddChildToParent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_AddChildToParent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteParent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteParent(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -16040,93 +8920,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
-		case "CreateRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "UpdateRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_UpdateRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateRobboUnit(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "UpdateRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_UpdateRobboUnit(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteRobboUnit(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateStudent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateStudent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
 		case "UpdateStudent":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_UpdateStudent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteStudent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteStudent(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "SetRobboGroupIdForStudent":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_SetRobboGroupIdForStudent(ctx, field)
-			})
-			if out.Values[i] == graphql.RequiredNull {
-				out.Invalids++
-			}
-		case "CreateStudentTeacherRelation":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateStudentTeacherRelation(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteStudentTeacherRelation":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteStudentTeacherRelation(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateTeacher":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateTeacher(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -16138,58 +8934,9 @@ func (ec *executionContext) _Mutation(ctx context.Context, sel ast.SelectionSet)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
-		case "DeleteTeacher":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteTeacher(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "SetTeacherForRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_SetTeacherForRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteTeacherForRobboGroup":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteTeacherForRobboGroup(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "CreateUnitAdmin":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_CreateUnitAdmin(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
 		case "UpdateUnitAdmin":
 			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
 				return ec._Mutation_UpdateUnitAdmin(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteUnitAdmin":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteUnitAdmin(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "SetNewUnitAdminForRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_SetNewUnitAdminForRobboUnit(ctx, field)
-			})
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "DeleteUnitAdminForRobboUnit":
-			out.Values[i] = ec.OperationContext.RootResolverMiddleware(innerCtx, func(ctx context.Context) (res graphql.Marshaler) {
-				return ec._Mutation_DeleteUnitAdminForRobboUnit(ctx, field)
 			})
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
@@ -16287,49 +9034,6 @@ func (ec *executionContext) _ParentHttp(ctx context.Context, sel ast.SelectionSe
 			}
 		case "children":
 			out.Values[i] = ec._ParentHttp_children(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var parentHttpListImplementors = []string{"ParentHttpList", "ParentsResult"}
-
-func (ec *executionContext) _ParentHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.ParentHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, parentHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("ParentHttpList")
-		case "parents":
-			out.Values[i] = ec._ParentHttpList_parents(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "countRows":
-			out.Values[i] = ec._ParentHttpList_countRows(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -16559,116 +9263,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetStudentsAdmittedToTheCourse":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetStudentsAdmittedToTheCourse(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetUnitAdminsAdmittedToTheCourse":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetUnitAdminsAdmittedToTheCourse(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetTeachersAdmittedToTheCourse":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetTeachersAdmittedToTheCourse(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupsAdmittedToTheCourse":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupsAdmittedToTheCourse(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboUnitsAdmittedToTheCourse":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboUnitsAdmittedToTheCourse(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "GetCourseContent":
 			field := field
 
@@ -16701,50 +9295,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 					}
 				}()
 				res = ec._Query_GetCoursesByUser(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetCoursesByRobboUnitId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetCoursesByRobboUnitId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetCoursesByRobboGroupId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetCoursesByRobboGroupId(ctx, field)
 				if res == graphql.Null {
 					atomic.AddUint32(&fs.Invalids, 1)
 				}
@@ -16801,28 +9351,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllParents":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllParents(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "GetParentById":
 			field := field
 
@@ -16833,28 +9361,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 					}
 				}()
 				res = ec._Query_GetParentById(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetPairsStudentParentsByAccessToken":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetPairsStudentParentsByAccessToken(ctx, field)
 				if res == graphql.Null {
 					atomic.AddUint32(&fs.Invalids, 1)
 				}
@@ -16933,314 +9439,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupById":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupById(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupsByTeacherId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupsByTeacherId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupsByRobboUnitId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupsByRobboUnitId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupsByUnitAdminId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupsByUnitAdminId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllRobboGroupsForUnitAdmin":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllRobboGroupsForUnitAdmin(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllRobboGroups":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllRobboGroups(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboGroupsByAccessToken":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboGroupsByAccessToken(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "SearchGroupsByName":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_SearchGroupsByName(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboUnitById":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboUnitById(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllRobboUnits":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllRobboUnits(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboUnitsByUnitAdminId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboUnitsByUnitAdminId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetRobboUnitsByAccessToken":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetRobboUnitsByAccessToken(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "SearchRobboUnitsByName":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_SearchRobboUnitsByName(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetStudentsByParentId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetStudentsByParentId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "GetStudentById":
 			field := field
 
@@ -17251,94 +9449,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 					}
 				}()
 				res = ec._Query_GetStudentById(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetStudentsByRobboGroup":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetStudentsByRobboGroup(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetStudentsByRobboUnitId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetStudentsByRobboUnitId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetStudentsByTeacherId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetStudentsByTeacherId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetIndividualStudentsByTeacherId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetIndividualStudentsByTeacherId(ctx, field)
 				if res == graphql.Null {
 					atomic.AddUint32(&fs.Invalids, 1)
 				}
@@ -17373,28 +9483,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllTeachers":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllTeachers(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "GetTeacherById":
 			field := field
 
@@ -17417,116 +9505,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 			}
 
 			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetTeachersByStudentId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetTeachersByStudentId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetTeachersByRobboGroupId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetTeachersByRobboGroupId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "SearchTeachersByEmail":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_SearchTeachersByEmail(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetAllUnitAdmins":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetAllUnitAdmins(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetUnitAdminsByRobboUnitId":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetUnitAdminsByRobboUnitId(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
 		case "GetUnitAdminById":
 			field := field
 
@@ -17537,28 +9515,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 					}
 				}()
 				res = ec._Query_GetUnitAdminById(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "SearchUnitAdminsByEmail":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_SearchUnitAdminsByEmail(ctx, field)
 				if res == graphql.Null {
 					atomic.AddUint32(&fs.Invalids, 1)
 				}
@@ -17606,7 +9562,7 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 	return out
 }
 
-var robboGroupHttpImplementors = []string{"RobboGroupHttp", "RobboGroupResult"}
+var robboGroupHttpImplementors = []string{"RobboGroupHttp"}
 
 func (ec *executionContext) _RobboGroupHttp(ctx context.Context, sel ast.SelectionSet, obj *models.RobboGroupHTTP) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, robboGroupHttpImplementors)
@@ -17664,50 +9620,7 @@ func (ec *executionContext) _RobboGroupHttp(ctx context.Context, sel ast.Selecti
 	return out
 }
 
-var robboGroupHttpListImplementors = []string{"RobboGroupHttpList", "RobboGroupsResult"}
-
-func (ec *executionContext) _RobboGroupHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.RobboGroupHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, robboGroupHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("RobboGroupHttpList")
-		case "robboGroups":
-			out.Values[i] = ec._RobboGroupHttpList_robboGroups(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "countRows":
-			out.Values[i] = ec._RobboGroupHttpList_countRows(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var robboUnitHttpImplementors = []string{"RobboUnitHttp", "RobboUnitResult"}
+var robboUnitHttpImplementors = []string{"RobboUnitHttp"}
 
 func (ec *executionContext) _RobboUnitHttp(ctx context.Context, sel ast.SelectionSet, obj *models.RobboUnitHTTP) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, robboUnitHttpImplementors)
@@ -17736,49 +9649,6 @@ func (ec *executionContext) _RobboUnitHttp(ctx context.Context, sel ast.Selectio
 			}
 		case "city":
 			out.Values[i] = ec._RobboUnitHttp_city(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var robboUnitHttpListImplementors = []string{"RobboUnitHttpList", "RobboUnitsResult"}
-
-func (ec *executionContext) _RobboUnitHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.RobboUnitHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, robboUnitHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("RobboUnitHttpList")
-		case "robboUnits":
-			out.Values[i] = ec._RobboUnitHttpList_robboUnits(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "countRows":
-			out.Values[i] = ec._RobboUnitHttpList_countRows(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -17975,44 +9845,6 @@ func (ec *executionContext) _StudentParentsHttp(ctx context.Context, sel ast.Sel
 	return out
 }
 
-var studentParentsHttpListImplementors = []string{"StudentParentsHttpList", "PairsStudentParentsResult"}
-
-func (ec *executionContext) _StudentParentsHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.StudentParentsHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, studentParentsHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("StudentParentsHttpList")
-		case "pairsStudentParents":
-			out.Values[i] = ec._StudentParentsHttpList_pairsStudentParents(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
 var superAdminHttpImplementors = []string{"SuperAdminHttp", "SuperAdminResult", "GetUserResult"}
 
 func (ec *executionContext) _SuperAdminHttp(ctx context.Context, sel ast.SelectionSet, obj *models.SuperAdminHTTP) graphql.Marshaler {
@@ -18089,49 +9921,6 @@ func (ec *executionContext) _TeacherHttp(ctx context.Context, sel ast.SelectionS
 	return out
 }
 
-var teacherHttpListImplementors = []string{"TeacherHttpList", "TeachersResult"}
-
-func (ec *executionContext) _TeacherHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.TeacherHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, teacherHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("TeacherHttpList")
-		case "teachers":
-			out.Values[i] = ec._TeacherHttpList_teachers(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "countRows":
-			out.Values[i] = ec._TeacherHttpList_countRows(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
 var unitAdminHttpImplementors = []string{"UnitAdminHttp", "UnitAdminResult", "GetUserResult"}
 
 func (ec *executionContext) _UnitAdminHttp(ctx context.Context, sel ast.SelectionSet, obj *models.UnitAdminHTTP) graphql.Marshaler {
@@ -18146,49 +9935,6 @@ func (ec *executionContext) _UnitAdminHttp(ctx context.Context, sel ast.Selectio
 			out.Values[i] = graphql.MarshalString("UnitAdminHttp")
 		case "userHttp":
 			out.Values[i] = ec._UnitAdminHttp_userHttp(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var unitAdminHttpListImplementors = []string{"UnitAdminHttpList", "UnitAdminsResult"}
-
-func (ec *executionContext) _UnitAdminHttpList(ctx context.Context, sel ast.SelectionSet, obj *models.UnitAdminHTTPList) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, unitAdminHttpListImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("UnitAdminHttpList")
-		case "unitAdmins":
-			out.Values[i] = ec._UnitAdminHttpList_unitAdmins(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "countRows":
-			out.Values[i] = ec._UnitAdminHttpList_countRows(ctx, field, obj)
 			if out.Values[i] == graphql.Null {
 				out.Invalids++
 			}
@@ -18770,42 +10516,6 @@ func (ec *executionContext) marshalNCourseHttp2ᚖgithubᚗcomᚋskinnykaenᚋro
 	return ec._CourseHttp(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNCourseRelationHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.CourseRelationHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNCourseRelationHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNCourseRelationHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationHTTP(ctx context.Context, sel ast.SelectionSet, v *models.CourseRelationHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._CourseRelationHttp(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNCourseRelationResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseRelationResult(ctx context.Context, sel ast.SelectionSet, v models.CourseRelationResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._CourseRelationResult(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNCourseResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐCourseResult(ctx context.Context, sel ast.SelectionSet, v models.CourseResult) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -18826,26 +10536,6 @@ func (ec *executionContext) marshalNCoursesResult2githubᚗcomᚋskinnykaenᚋro
 	return ec._CoursesResult(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNDeletedCourseRelation2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedCourseRelation(ctx context.Context, sel ast.SelectionSet, v *models.DeletedCourseRelation) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedCourseRelation(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedParent2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedParent(ctx context.Context, sel ast.SelectionSet, v *models.DeletedParent) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedParent(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNDeletedProjectPage2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedProjectPage(ctx context.Context, sel ast.SelectionSet, v *models.DeletedProjectPage) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -18854,56 +10544,6 @@ func (ec *executionContext) marshalNDeletedProjectPage2ᚖgithubᚗcomᚋskinnyk
 		return graphql.Null
 	}
 	return ec._DeletedProjectPage(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedRobboGroup2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedRobboGroup(ctx context.Context, sel ast.SelectionSet, v *models.DeletedRobboGroup) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedRobboGroup(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedRobboUnit2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedRobboUnit(ctx context.Context, sel ast.SelectionSet, v *models.DeletedRobboUnit) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedRobboUnit(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedStudent2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedStudent(ctx context.Context, sel ast.SelectionSet, v *models.DeletedStudent) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedStudent(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedTeacher2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedTeacher(ctx context.Context, sel ast.SelectionSet, v *models.DeletedTeacher) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedTeacher(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNDeletedUnitAdmin2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐDeletedUnitAdmin(ctx context.Context, sel ast.SelectionSet, v *models.DeletedUnitAdmin) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._DeletedUnitAdmin(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNEnrollmentHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentHTTP(ctx context.Context, sel ast.SelectionSet, v *models.EnrollmentHTTP) graphql.Marshaler {
@@ -18924,16 +10564,6 @@ func (ec *executionContext) marshalNEnrollmentsResult2githubᚗcomᚋskinnykaen�
 		return graphql.Null
 	}
 	return ec._EnrollmentsResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNError2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐError(ctx context.Context, sel ast.SelectionSet, v *models.Error) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._Error(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNFreeListenerResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐFreeListenerResult(ctx context.Context, sel ast.SelectionSet, v models.FreeListenerResult) graphql.Marshaler {
@@ -18972,61 +10602,6 @@ func (ec *executionContext) marshalNInt2int(ctx context.Context, sel ast.Selecti
 	return res
 }
 
-func (ec *executionContext) unmarshalNNewAccessCourseRelationRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationRobboGroup(ctx context.Context, v any) (models.NewAccessCourseRelationRobboGroup, error) {
-	res, err := ec.unmarshalInputNewAccessCourseRelationRobboGroup(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewAccessCourseRelationRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationRobboUnit(ctx context.Context, v any) (models.NewAccessCourseRelationRobboUnit, error) {
-	res, err := ec.unmarshalInputNewAccessCourseRelationRobboUnit(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewAccessCourseRelationStudent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationStudent(ctx context.Context, v any) (models.NewAccessCourseRelationStudent, error) {
-	res, err := ec.unmarshalInputNewAccessCourseRelationStudent(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewAccessCourseRelationTeacher2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationTeacher(ctx context.Context, v any) (models.NewAccessCourseRelationTeacher, error) {
-	res, err := ec.unmarshalInputNewAccessCourseRelationTeacher(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewAccessCourseRelationUnitAdmin2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewAccessCourseRelationUnitAdmin(ctx context.Context, v any) (models.NewAccessCourseRelationUnitAdmin, error) {
-	res, err := ec.unmarshalInputNewAccessCourseRelationUnitAdmin(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewParent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewParent(ctx context.Context, v any) (models.NewParent, error) {
-	res, err := ec.unmarshalInputNewParent(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewRobboGroup(ctx context.Context, v any) (models.NewRobboGroup, error) {
-	res, err := ec.unmarshalInputNewRobboGroup(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewRobboUnit(ctx context.Context, v any) (models.NewRobboUnit, error) {
-	res, err := ec.unmarshalInputNewRobboUnit(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewStudent2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewStudent(ctx context.Context, v any) (models.NewStudent, error) {
-	res, err := ec.unmarshalInputNewStudent(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewTeacher2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewTeacher(ctx context.Context, v any) (models.NewTeacher, error) {
-	res, err := ec.unmarshalInputNewTeacher(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNNewUnitAdmin2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐNewUnitAdmin(ctx context.Context, v any) (models.NewUnitAdmin, error) {
-	res, err := ec.unmarshalInputNewUnitAdmin(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
 func (ec *executionContext) marshalNPagination2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐPagination(ctx context.Context, sel ast.SelectionSet, v *models.Pagination) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -19035,16 +10610,6 @@ func (ec *executionContext) marshalNPagination2ᚖgithubᚗcomᚋskinnykaenᚋro
 		return graphql.Null
 	}
 	return ec._Pagination(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNPairsStudentParentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐPairsStudentParentsResult(ctx context.Context, sel ast.SelectionSet, v models.PairsStudentParentsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._PairsStudentParentsResult(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNParentHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐParentHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.ParentHTTP) graphql.Marshaler {
@@ -19081,16 +10646,6 @@ func (ec *executionContext) marshalNParentResult2githubᚗcomᚋskinnykaenᚋrob
 		return graphql.Null
 	}
 	return ec._ParentResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNParentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐParentsResult(ctx context.Context, sel ast.SelectionSet, v models.ParentsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._ParentsResult(ctx, sel, v)
 }
 
 func (ec *executionContext) marshalNProjectPageHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐProjectPageHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.ProjectPageHTTP) graphql.Marshaler {
@@ -19137,98 +10692,6 @@ func (ec *executionContext) marshalNProjectPagesResult2githubᚗcomᚋskinnykaen
 		return graphql.Null
 	}
 	return ec._ProjectPagesResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboGroupHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.RobboGroupHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNRobboGroupHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNRobboGroupHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupHTTP(ctx context.Context, sel ast.SelectionSet, v *models.RobboGroupHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboGroupHttp(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboGroupResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupResult(ctx context.Context, sel ast.SelectionSet, v models.RobboGroupResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboGroupResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboGroupsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboGroupsResult(ctx context.Context, sel ast.SelectionSet, v models.RobboGroupsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboGroupsResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboUnitHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.RobboUnitHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNRobboUnitHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNRobboUnitHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitHTTP(ctx context.Context, sel ast.SelectionSet, v *models.RobboUnitHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboUnitHttp(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboUnitResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitResult(ctx context.Context, sel ast.SelectionSet, v models.RobboUnitResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboUnitResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNRobboUnitsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐRobboUnitsResult(ctx context.Context, sel ast.SelectionSet, v models.RobboUnitsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._RobboUnitsResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNSignInInput2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐSignInInput(ctx context.Context, v any) (models.SignInInput, error) {
@@ -19317,32 +10780,6 @@ func (ec *executionContext) marshalNStudentHttp2ᚖgithubᚗcomᚋskinnykaenᚋr
 	return ec._StudentHttp(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNStudentParentsHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentParentsHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.StudentParentsHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNStudentParentsHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentParentsHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNStudentParentsHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentParentsHTTP(ctx context.Context, sel ast.SelectionSet, v *models.StudentParentsHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._StudentParentsHttp(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNStudentResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐStudentResult(ctx context.Context, sel ast.SelectionSet, v models.StudentResult) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -19373,32 +10810,6 @@ func (ec *executionContext) marshalNSuperAdminResult2githubᚗcomᚋskinnykaen�
 	return ec._SuperAdminResult(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNTeacherHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.TeacherHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNTeacherHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNTeacherHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherHTTP(ctx context.Context, sel ast.SelectionSet, v *models.TeacherHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._TeacherHttp(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNTeacherResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeacherResult(ctx context.Context, sel ast.SelectionSet, v models.TeacherResult) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -19407,16 +10818,6 @@ func (ec *executionContext) marshalNTeacherResult2githubᚗcomᚋskinnykaenᚋro
 		return graphql.Null
 	}
 	return ec._TeacherResult(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNTeachersResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐTeachersResult(ctx context.Context, sel ast.SelectionSet, v models.TeachersResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._TeachersResult(ctx, sel, v)
 }
 
 func (ec *executionContext) unmarshalNTimestamp2string(ctx context.Context, v any) (string, error) {
@@ -19435,32 +10836,6 @@ func (ec *executionContext) marshalNTimestamp2string(ctx context.Context, sel as
 	return res
 }
 
-func (ec *executionContext) marshalNUnitAdminHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.UnitAdminHTTP) graphql.Marshaler {
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNUnitAdminHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
-}
-
-func (ec *executionContext) marshalNUnitAdminHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminHTTP(ctx context.Context, sel ast.SelectionSet, v *models.UnitAdminHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._UnitAdminHttp(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNUnitAdminResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminResult(ctx context.Context, sel ast.SelectionSet, v models.UnitAdminResult) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -19471,16 +10846,6 @@ func (ec *executionContext) marshalNUnitAdminResult2githubᚗcomᚋskinnykaenᚋ
 	return ec._UnitAdminResult(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNUnitAdminsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUnitAdminsResult(ctx context.Context, sel ast.SelectionSet, v models.UnitAdminsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._UnitAdminsResult(ctx, sel, v)
-}
-
 func (ec *executionContext) unmarshalNUpdateProfileInput2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateProfileInput(ctx context.Context, v any) (models.UpdateProfileInput, error) {
 	res, err := ec.unmarshalInputUpdateProfileInput(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
@@ -19488,16 +10853,6 @@ func (ec *executionContext) unmarshalNUpdateProfileInput2githubᚗcomᚋskinnyka
 
 func (ec *executionContext) unmarshalNUpdateProjectPage2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateProjectPage(ctx context.Context, v any) (models.UpdateProjectPage, error) {
 	res, err := ec.unmarshalInputUpdateProjectPage(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNUpdateRobboGroup2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateRobboGroup(ctx context.Context, v any) (models.UpdateRobboGroup, error) {
-	res, err := ec.unmarshalInputUpdateRobboGroup(ctx, v)
-	return res, graphql.ErrorOnPath(ctx, err)
-}
-
-func (ec *executionContext) unmarshalNUpdateRobboUnit2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐUpdateRobboUnit(ctx context.Context, v any) (models.UpdateRobboUnit, error) {
-	res, err := ec.unmarshalInputUpdateRobboUnit(ctx, v)
 	return res, graphql.ErrorOnPath(ctx, err)
 }
 

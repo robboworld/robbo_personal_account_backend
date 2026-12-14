@@ -495,8 +495,6 @@ func SetupGraphQLModule(delegate DelegateModule) GraphQLModule {
 		UsersResolver: resolvers.NewResolver(
 			delegate.AuthDelegate,
 			delegate.UsersDelegate,
-			delegate.RobboGroupDelegate,
-			delegate.RobboUnitsDelegate,
 			delegate.CoursesDelegate,
 			delegate.ProjectPageDelegate,
 		),
