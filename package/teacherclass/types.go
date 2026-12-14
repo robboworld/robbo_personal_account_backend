@@ -46,6 +46,8 @@ var (
 	ErrGalleryClosed = errors.New("gallery_closed")
 	// The student already shares classes.maxGalleryFilesPerUser files in this gallery.
 	ErrTooManyGalleryFiles = errors.New("too_many_gallery_files")
+	// ErrTooManyInvitations: the teacher reached the daily limit of member invitations.
+	ErrTooManyInvitations = errors.New("too_many_invitations")
 )
 
 type CreateClassInput struct {
@@ -70,6 +72,23 @@ type ClassDTO struct {
 	OwnerName      string    `json:"ownerName,omitempty"`
 	// CoTeacherUntil is set when the viewer runs the class as a co-teacher: the end of their term.
 	CoTeacherUntil *time.Time `json:"coTeacherUntil,omitempty"`
+}
+
+// MemberInvitationDTO is a pending invitation as its class's teachers see it: only the email
+// they typed, nothing about whether it belongs to anyone.
+type MemberInvitationDTO struct {
+	ID        string    `json:"id"`
+	Email     string    `json:"email"`
+	CreatedAt time.Time `json:"createdAt"`
+}
+
+// StudentInvitationDTO is an invitation as the invited student sees it.
+type StudentInvitationDTO struct {
+	ID        string    `json:"id"`
+	ClassID   string    `json:"classId"`
+	ClassName string    `json:"className"`
+	InvitedBy string    `json:"invitedByName,omitempty"`
+	CreatedAt time.Time `json:"createdAt"`
 }
 
 // CoTeacherDTO is a co-teacher with a running term. The email stays with the owner who typed it.
@@ -302,6 +321,14 @@ type Gateway interface {
 
 	// Roster of classes not linked to the LMS.
 	AddMember(classID, userID string) error
+	// Member invitations by email (class_member_invitations).
+	CreateMemberInvitation(row *models.ClassMemberInvitationDB, notBefore time.Time) (created bool, err error)
+	ListClassMemberInvitations(classID string, notBefore time.Time) ([]models.ClassMemberInvitationDB, error)
+	ListMemberInvitationsByEmail(email string, notBefore time.Time) ([]models.ClassMemberInvitationDB, error)
+	GetMemberInvitation(id string) (*models.ClassMemberInvitationDB, error)
+	CloseMemberInvitation(id, status, by string, at time.Time) (ok bool, err error)
+	DeclinedMemberInvitationSince(classID, email string, since time.Time) (bool, error)
+	CountMemberInvitationsSince(teacherID string, since time.Time) (int64, error)
 	RemoveMember(classID, userID string) error
 	ListMembers(classID string) ([]models.ClassMemberDB, error)
 	ListMemberClassIDs(userID string) ([]string, error)
@@ -427,7 +454,16 @@ type UseCase interface {
 	RecordTeacherEdit(teacherID string, p *models.ScratchProjectDB, restored bool)
 
 	ListMembers(teacherID string, role models.Role, classID string) ([]CohortUserDTO, error)
-	AddMembersByEmail(teacherID string, role models.Role, classID string, emails []string) (added []string, missing []string, err error)
+	// InviteMembersByEmail sends invitations, it adds nobody: the student accepts one in the ЛК.
+	// invited counts the well-formed emails whether or not they are in the LMS, so the answer says
+	// nothing about who has an account; invalid lists the ones that are not email addresses.
+	InviteMembersByEmail(teacherID string, role models.Role, classID string, emails []string) (invited int, invalid []string, err error)
+	ListMemberInvitations(teacherID string, role models.Role, classID string) ([]MemberInvitationDTO, error)
+	CancelMemberInvitation(teacherID string, role models.Role, classID, invitationID string) error
+	// The invited student's side: pending invitations for their LMS email, accept or decline one.
+	ListStudentInvitations(studentID string) ([]StudentInvitationDTO, error)
+	AcceptInvitation(studentID, invitationID string) (*ClassDTO, error)
+	DeclineInvitation(studentID, invitationID string) error
 	RemoveMember(teacherID string, role models.Role, classID, username string) error
 
 	CreateAssignment(teacherID string, role models.Role, classID string, in CreateAssignmentInput) (*AssignmentDTO, error)
