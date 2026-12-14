@@ -47,20 +47,6 @@ type MediaHttp {
     uri: String!
 }
 
-type EnrollmentHttp {
-    created: Timestamp!
-    mode: String!
-    isActive: Boolean!
-    user: String!
-    course_id: String!
-}
-
-type EnrollmentsListHttp {
-    next: String!
-    previous: String!
-    results:  [EnrollmentHttp!]
-}
-
 type Pagination {
     next: String!
     previous: String!
@@ -73,35 +59,6 @@ type CoursesListHttp {
     countRows: Int!
 }
 
-input NewAccessCourseRelationRobboGroup {
-    courseId: String!
-    robboGroupId: String!
-}
-
-input NewAccessCourseRelationRobboUnit {
-    courseId: String!
-    robboUnitId: String!
-}
-
-input NewAccessCourseRelationStudent {
-    courseId: String!
-    studentId: String!
-}
-
-input NewAccessCourseRelationTeacher {
-    courseId: String!
-    teacherId: String!
-}
-
-input NewAccessCourseRelationUnitAdmin {
-    courseId: String!
-    unitAdminId: String!
-}
-
-type DeletedCourseRelation {
-    courseRelationId: String!
-}
-
 type CourseRelationHttp {
     id: String!
     lastModified: String!
@@ -110,37 +67,13 @@ type CourseRelationHttp {
     objectId: String!
 }
 
-type CourseRelationHttpList {
-    courseRelations: [CourseRelationHttp!]!
-}
-
-union CourseRelationResult = CourseRelationHttp | Error
-union CourseRelationsResult = CourseRelationHttpList | Error
 union CourseResult = CourseHttp | Error
 union CoursesResult = CoursesListHttp | Error
-union EnrollmentsResult = EnrollmentsListHttp | Error
-
-extend type Mutation {
-    CreateAccessCourseRelationRobboGroup(input: NewAccessCourseRelationRobboGroup!): CourseRelationResult!
-    CreateAccessCourseRelationRobboUnit(input: NewAccessCourseRelationRobboUnit!): CourseRelationResult!
-    CreateAccessCourseRelationStudent(input: NewAccessCourseRelationStudent!): CourseRelationResult!
-    CreateAccessCourseRelationTeacher(input: NewAccessCourseRelationTeacher!): CourseRelationResult!
-    CreateAccessCourseRelationUnitAdmin(input: NewAccessCourseRelationUnitAdmin!): CourseRelationResult!
-    DeleteAccessCourseRelationById(courseRelationId: String!): DeletedCourseRelation!
-}
 
 extend type Query {
-    GetStudentsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): StudentsResult!
-    GetUnitAdminsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): UnitAdminsResult!
-    GetTeachersAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): TeachersResult!
-    GetRobboGroupsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): RobboGroupsResult!
-    GetRobboUnitsAdmittedToTheCourse(courseId: String!, page: String, pageSize: String): RobboUnitsResult!
 
     GetCourseContent(courseId: String!): CourseResult!
     GetCoursesByUser(page: String, pageSize: String): CoursesResult!
-    GetCoursesByRobboUnitId(robboUnitId: String!, page: String, pageSize: String): CoursesResult!
-    GetCoursesByRobboGroupId(robboGroupId: String!, page: String, pageSize: String): CoursesResult!
 
     GetAllPublicCourses(pageNumber: String!): CoursesResult!
-    GetEnrollments(username: String!): EnrollmentsResult!
 }
