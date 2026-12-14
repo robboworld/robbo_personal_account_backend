@@ -1,5 +1,6 @@
-# Build stage: pinned toolchain (was golang:latest, so each rebuild could change Go versions).
-FROM golang:1.26 AS build
+# Build stage: pinned toolchain down to the patch release: a cached golang:1.26 image would keep
+# an old patch with known net/http fixes missing (govulncheck, 1.26.12). Bump it with Go security releases.
+FROM golang:1.26.12 AS build
 
 WORKDIR /src
 

@@ -91,3 +91,29 @@ func TestCORSPreflightIsCacheable(t *testing.T) {
 		t.Fatalf("Access-Control-Max-Age=%q want 600", got)
 	}
 }
+
+// Production turns the built-in dev list off: only CORS_ALLOWED_ORIGINS is trusted.
+func TestCorsOriginAllowed_devOriginsOff(t *testing.T) {
+	t.Setenv("CORS_ALLOW_PRIVATE_NETWORK", "false")
+	t.Setenv("CORS_DEV_ORIGINS", "false")
+	t.Setenv("CORS_ALLOWED_ORIGINS", "https://lk.example.com")
+
+	for _, origin := range []string{"http://localhost:3030", "http://127.0.0.1:5001", "https://scratch-gui.robbo.world"} {
+		if corsOriginAllowed(origin) {
+			t.Errorf("%q allowed with CORS_DEV_ORIGINS=false", origin)
+		}
+	}
+	if !corsOriginAllowed("https://lk.example.com") {
+		t.Fatal("the configured origin must stay allowed")
+	}
+}
+
+// A plain-http host is open to anyone on the network path: never trusted with credentials.
+func TestCorsOriginAllowed_noPlainHTTPScratchGui(t *testing.T) {
+	t.Setenv("CORS_ALLOW_PRIVATE_NETWORK", "false")
+	t.Setenv("CORS_DEV_ORIGINS", "")
+	t.Setenv("CORS_ALLOWED_ORIGINS", "")
+	if corsOriginAllowed("http://scratch-gui.robbo.world") {
+		t.Fatal("http://scratch-gui.robbo.world is allowed")
+	}
+}

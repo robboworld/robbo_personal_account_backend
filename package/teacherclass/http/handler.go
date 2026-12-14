@@ -151,13 +151,41 @@ func writeErr(c *gin.Context, err error) {
 	c.AbortWithStatusJSON(status, gin.H{"error": err.Error()})
 }
 
+// joinMissLimiter counts wrong class codes per IP over the open preview and the join. A code is
+// 6 of 32 characters (about 10^9): unlimited, the preview would find live classes, with their
+// names and teachers, in hours. Only misses count, so a class joining from one school address
+// is not held up; 30 misses in 10 minutes make guessing take years from one address.
+var joinMissLimiter = newKeyedLimiter(30, 10*time.Minute)
+
+var errJoinRateLimit = gin.H{"error": "too_many_requests", "code": "RATE_LIMITED"}
+
+// joinBlocked answers 429 once the client IP has used up its misses.
+func joinBlocked(c *gin.Context) bool {
+	if joinMissLimiter.full(c.ClientIP()) {
+		c.AbortWithStatusJSON(http.StatusTooManyRequests, errJoinRateLimit)
+		return true
+	}
+	return false
+}
+
+// countJoinMiss spends one miss of the client IP on a code that matched no class.
+func countJoinMiss(c *gin.Context, err error) {
+	if errors.Is(err, teacherclass.ErrNotFound) || errors.Is(err, teacherclass.ErrBadRequest) {
+		joinMissLimiter.allow(c.ClientIP())
+	}
+}
+
 func (h *Handler) PreviewJoin(c *gin.Context) {
+	if joinBlocked(c) {
+		return
+	}
 	code := c.Query("code")
 	if code == "" {
 		code = c.Query("slug")
 	}
 	dto, err := h.uc.PreviewJoin(code)
 	if err != nil {
+		countJoinMiss(c, err)
 		writeErr(c, err)
 		return
 	}
@@ -165,8 +193,12 @@ func (h *Handler) PreviewJoin(c *gin.Context) {
 }
 
 func (h *Handler) PreviewJoinSlug(c *gin.Context) {
+	if joinBlocked(c) {
+		return
+	}
 	dto, err := h.uc.PreviewJoin(c.Param("slug"))
 	if err != nil {
+		countJoinMiss(c, err)
 		writeErr(c, err)
 		return
 	}
@@ -187,8 +219,12 @@ func (h *Handler) JoinClass(c *gin.Context) {
 	if key == "" {
 		key = body.Code
 	}
+	if joinBlocked(c) {
+		return
+	}
 	dto, err := h.uc.JoinClass(userID, key)
 	if err != nil {
+		countJoinMiss(c, err)
 		writeErr(c, err)
 		return
 	}

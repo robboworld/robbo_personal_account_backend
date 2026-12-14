@@ -52,6 +52,8 @@ services:
       - AUTH_REFRESH_COOKIE_SECURE=${AUTH_REFRESH_COOKIE_SECURE:-false}
       - AUTH_REFRESH_COOKIE_SAMESITE=${AUTH_REFRESH_COOKIE_SAMESITE:-lax}
       - CORS_ALLOW_PRIVATE_NETWORK=${CORS_ALLOW_PRIVATE_NETWORK:-true}
+      # Built-in localhost / Scratch dev origins (server/cors.go); backend.prod.yml sets false.
+      - CORS_DEV_ORIGINS=${CORS_DEV_ORIGINS:-true}
       - PORTAL_OUTBOX_ENABLED=false
       - API_TOKEN=${API_TOKEN:-}
       - API_CLIENT_ID=${API_CLIENT_ID:-}
