@@ -15,9 +15,6 @@ func csrfExemptPath(path string) bool {
 		"/auth/refresh":
 		return true
 	}
-	if strings.HasPrefix(path, "/internal/lms/") {
-		return true
-	}
 	if path == "/v1/activate" ||
 		path == "/v1/seats/deactivate" ||
 		path == "/v1/device/link/start" ||

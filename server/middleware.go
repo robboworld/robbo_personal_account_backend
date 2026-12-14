@@ -113,7 +113,8 @@ func proceedIfActive(c *gin.Context) {
 func TokenAuthMiddleware(sessions licensing.Gateway) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		path := c.Request.URL.Path
-		if strings.HasPrefix(path, "/internal/lms/") || strings.HasPrefix(path, "/auth/oidc/") {
+		// /internal/lms/ was the LMS notification ingest, removed 2026-10: no route skips auth by prefix now.
+		if strings.HasPrefix(path, "/auth/oidc/") {
 			c.Next()
 			return
 		}

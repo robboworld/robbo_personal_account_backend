@@ -64,6 +64,8 @@ func signInErrorCode(err error) string {
 		return "403"
 	case errors.Is(err, auth.ErrLegacyAuthDisabled):
 		return "410"
+	case errors.Is(err, auth.ErrTooManyLoginAttempts):
+		return "429"
 	default:
 		return "500"
 	}

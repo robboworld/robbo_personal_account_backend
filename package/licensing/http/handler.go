@@ -160,8 +160,15 @@ func (h *Handler) Activate(c *gin.Context) {
 		return
 	}
 	fp := extractFingerprint(c, body)
+	if activationMisses.full(c.ClientIP()) {
+		c.JSON(http.StatusTooManyRequests, gin.H{"error": "too_many_requests", "errorCode": "RATE_LIMITED"})
+		return
+	}
 	result, err := h.licensingDelegate.Activate(body.LicenseKey, fp, publicBaseFromRequest(c, body.PublicBase))
 	if err != nil {
+		if errors.Is(err, licensing.ErrLicenseNotFound) {
+			activationMisses.hit(c.ClientIP())
+		}
 		writeActivationError(c, err)
 		return
 	}

@@ -11,6 +11,9 @@ import (
 )
 
 func (a *AuthUseCaseImpl) signInLMS(email, password string, client auth.ClientInfo) (accessToken, refreshToken string, err error) {
+	if auth.LoginLocked(email) {
+		return "", "", auth.ErrTooManyLoginAttempts
+	}
 	reader, err := lmsdb.NewReaderFromConfig()
 	if err != nil {
 		return "", "", err
@@ -21,9 +24,19 @@ func (a *AuthUseCaseImpl) signInLMS(email, password string, client auth.ClientIn
 	if err != nil {
 		return "", "", err
 	}
+	// Unknown login, wrong password and (below) a disabled account all cost one password check,
+	// and the account state is told only to someone who knows the password: otherwise anyone
+	// could list which logins exist and read a ban reason (as verifyLMSCredentials in oidc does).
 	if u == nil {
-		return "", "", auth.ErrUserNotFound
+		lmsdb.VerifyDjangoPassword(password, dummyPasswordHash)
+		auth.LoginFailed(email)
+		return "", "", auth.ErrInvalidCredentials
 	}
+	if !lmsdb.VerifyDjangoPassword(password, u.Password) {
+		auth.LoginFailed(email)
+		return "", "", auth.ErrInvalidCredentials
+	}
+	auth.LoginSucceeded(email)
 	if !u.IsActive {
 		edxID := strconv.FormatInt(u.ID, 10)
 		if ban := moderation.LookupPublicBanInfo(edxID); ban != nil {
@@ -31,10 +44,6 @@ func (a *AuthUseCaseImpl) signInLMS(email, password string, client auth.ClientIn
 		}
 		return "", "", auth.NewAccountInactiveError("", nil, false)
 	}
-	if !lmsdb.VerifyDjangoPassword(password, u.Password) {
-		return "", "", auth.ErrInvalidCredentials
-	}
-
 	touchLastLogin(u.ID)
 	edxID := strconv.FormatInt(u.ID, 10)
 	if a.streak != nil {
@@ -63,3 +72,7 @@ func touchLastLogin(userID int64) {
 		log.Printf("lms auth: touch last_login for user %d: %v", userID, err)
 	}
 }
+
+// dummyPasswordHash keeps unknown-login answers as slow as wrong passwords (no timing oracle);
+// same value as in oidc/http.
+const dummyPasswordHash = "pbkdf2_sha256$870000$robbodummysalt$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="

@@ -167,8 +167,9 @@ func (u *PaymentsUseCaseImpl) GetOrder(lmsUserID, orderNumber string) (*models.O
 	if err != nil {
 		return nil, err
 	}
+	// Someone else's order answers like a missing one: a 403 would confirm that the number exists.
 	if order.LmsUserID != lmsUserID {
-		return nil, payments.ErrForbidden
+		return nil, payments.ErrOrderNotFound
 	}
 	return order, nil
 }
