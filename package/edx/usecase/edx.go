@@ -11,6 +11,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"time"
 )
@@ -313,15 +314,26 @@ func (p *EdxApiUseCaseImpl) GetCoursesByUser() (respBody []byte, err error) {
 }
 
 func (p *EdxApiUseCaseImpl) GetEnrollments(username string) (respBody []byte, err error) {
-	return p.GetWithAuth(viper.GetString("api_urls.getEnrollment") + username)
+	return p.GetWithAuth(viper.GetString("api_urls.getEnrollment") + url.QueryEscape(username))
 }
 
 func (p *EdxApiUseCaseImpl) GetUser() (respBody []byte, err error) {
 	return p.GetWithAuth(viper.GetString("api_urls.getUser"))
 }
 
+// courseKeyPattern: an Open edX course key, course-v1:Org+Course+Run. The LMS is called with the
+// service token, so anything else ("../user/v1/accounts/x") must never reach the URL.
+var courseKeyPattern = regexp.MustCompile(`^course-v1:[A-Za-z0-9._~-]+\+[A-Za-z0-9._~-]+\+[A-Za-z0-9._~-]+$`)
+
+func validCourseKey(courseId string) bool {
+	return courseKeyPattern.MatchString(courseId)
+}
+
 func (p *EdxApiUseCaseImpl) GetCourseContent(courseId string) (respBody []byte, err error) {
-	return p.GetWithAuth(viper.GetString("api_urls.getCourse") + courseId)
+	if !validCourseKey(courseId) {
+		return nil, edx.ErrIncorrectInputParam
+	}
+	return p.GetWithAuth(viper.GetString("api_urls.getCourse") + encodeCourseKey(courseId))
 }
 
 func (p *EdxApiUseCaseImpl) PostEnrollment(message map[string]interface{}) (respBody []byte, err error) {

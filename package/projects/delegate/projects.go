@@ -1,7 +1,6 @@
 package delegate
 
 import (
-	"fmt"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/models"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/projects"
 	"go.uber.org/fx"
@@ -24,7 +23,9 @@ func SetupProjectDelegate(usecase projects.UseCase) ProjectDelegateModule {
 
 func (p *ProjectDelegateImpl) GetProjectById(projectId, userId string) (project models.ProjectHTTP, err error) {
 	projectCore, err := p.UseCase.GetProjectById(projectId, userId)
-	fmt.Print(projectCore)
+	if err != nil {
+		return project, err
+	}
 	project.FromCore(projectCore)
 	return
 }
