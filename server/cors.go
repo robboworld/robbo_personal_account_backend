@@ -32,6 +32,10 @@ func newCORS() *cors.Cors {
 	})
 }
 
+// defaultCORSOrigins are the local dev frontends and Scratch hosts. They are allowed with
+// credentials, so in production (CORS_DEV_ORIGINS=false, deploy/backend.prod.yml) only
+// CORS_ALLOWED_ORIGINS counts: a page on localhost or on any of these hosts could otherwise read
+// API answers with the visitor's cookies.
 var defaultCORSOrigins = []string{
 	"http://0.0.0.0:3030",
 	"http://0.0.0.0:3000",
@@ -46,7 +50,6 @@ var defaultCORSOrigins = []string{
 	"https://scratch.example.com",
 	"http://scratch.example.com",
 	"https://scratch-gui.robbo.world",
-	"http://scratch-gui.robbo.world",
 	"http://127.0.0.1:5001",
 	"http://localhost:5001",
 	"http://0.0.0.0:5001",
@@ -67,8 +70,16 @@ func corsOriginAllowed(origin string) bool {
 	return false
 }
 
+// corsDevOrigins: the built-in dev list is on unless CORS_DEV_ORIGINS=false.
+func corsDevOrigins() bool {
+	return strings.TrimSpace(strings.ToLower(os.Getenv("CORS_DEV_ORIGINS"))) != "false"
+}
+
 func corsAllowedOriginsList() []string {
-	origins := append([]string(nil), defaultCORSOrigins...)
+	var origins []string
+	if corsDevOrigins() {
+		origins = append(origins, defaultCORSOrigins...)
+	}
 	extra := strings.TrimSpace(os.Getenv("CORS_ALLOWED_ORIGINS"))
 	if extra == "" {
 		return origins

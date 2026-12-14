@@ -353,6 +353,20 @@ func newKeyedLimiter(limit int, window time.Duration) *keyedLimiter {
 	return &keyedLimiter{hits: map[string][]time.Time{}, limit: limit, window: window}
 }
 
+// full reports whether key has used up its window, without counting this call.
+func (l *keyedLimiter) full(key string) bool {
+	cutoff := time.Now().Add(-l.window)
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	n := 0
+	for _, t := range l.hits[key] {
+		if t.After(cutoff) {
+			n++
+		}
+	}
+	return n >= l.limit
+}
+
 func (l *keyedLimiter) allow(key string) bool {
 	now := time.Now()
 	cutoff := now.Add(-l.window)
