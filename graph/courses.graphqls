@@ -47,20 +47,6 @@ type MediaHttp {
     uri: String!
 }
 
-type EnrollmentHttp {
-    created: Timestamp!
-    mode: String!
-    isActive: Boolean!
-    user: String!
-    course_id: String!
-}
-
-type EnrollmentsListHttp {
-    next: String!
-    previous: String!
-    results:  [EnrollmentHttp!]
-}
-
 type Pagination {
     next: String!
     previous: String!
@@ -83,8 +69,6 @@ type CourseRelationHttp {
 
 union CourseResult = CourseHttp | Error
 union CoursesResult = CoursesListHttp | Error
-union EnrollmentsResult = EnrollmentsListHttp | Error
-
 
 extend type Query {
 
@@ -92,5 +76,4 @@ extend type Query {
     GetCoursesByUser(page: String, pageSize: String): CoursesResult!
 
     GetAllPublicCourses(pageNumber: String!): CoursesResult!
-    GetEnrollments(username: String!): EnrollmentsResult!
 }

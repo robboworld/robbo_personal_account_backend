@@ -91,20 +91,6 @@ type ComplexityRoot struct {
 		ProjectPageID func(childComplexity int) int
 	}
 
-	EnrollmentHttp struct {
-		CourseID func(childComplexity int) int
-		Created  func(childComplexity int) int
-		IsActive func(childComplexity int) int
-		Mode     func(childComplexity int) int
-		User     func(childComplexity int) int
-	}
-
-	EnrollmentsListHttp struct {
-		Next     func(childComplexity int) int
-		Previous func(childComplexity int) int
-		Results  func(childComplexity int) int
-	}
-
 	Error struct {
 		Code    func(childComplexity int) int
 		Message func(childComplexity int) int
@@ -181,7 +167,6 @@ type ComplexityRoot struct {
 		GetAllPublicCourses             func(childComplexity int, pageNumber string) int
 		GetCourseContent                func(childComplexity int, courseID string) int
 		GetCoursesByUser                func(childComplexity int, page *string, pageSize *string) int
-		GetEnrollments                  func(childComplexity int, username string) int
 		GetParentByID                   func(childComplexity int, parentID string) int
 		GetProjectPageByID              func(childComplexity int, projectPageID string) int
 		GetStudentByID                  func(childComplexity int, studentID string) int
@@ -284,7 +269,6 @@ type QueryResolver interface {
 	GetCourseContent(ctx context.Context, courseID string) (models.CourseResult, error)
 	GetCoursesByUser(ctx context.Context, page *string, pageSize *string) (models.CoursesResult, error)
 	GetAllPublicCourses(ctx context.Context, pageNumber string) (models.CoursesResult, error)
-	GetEnrollments(ctx context.Context, username string) (models.EnrollmentsResult, error)
 	GetParentByID(ctx context.Context, parentID string) (models.ParentResult, error)
 	GetProjectPageByID(ctx context.Context, projectPageID string) (models.ProjectPageResult, error)
 	GetAllProjectPagesByUserID(ctx context.Context, userID string, page string, pageSize string) (models.ProjectPagesResult, error)
@@ -540,56 +524,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.DeletedProjectPage.ProjectPageID(childComplexity), true
-
-	case "EnrollmentHttp.course_id":
-		if e.ComplexityRoot.EnrollmentHttp.CourseID == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentHttp.CourseID(childComplexity), true
-	case "EnrollmentHttp.created":
-		if e.ComplexityRoot.EnrollmentHttp.Created == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentHttp.Created(childComplexity), true
-	case "EnrollmentHttp.isActive":
-		if e.ComplexityRoot.EnrollmentHttp.IsActive == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentHttp.IsActive(childComplexity), true
-	case "EnrollmentHttp.mode":
-		if e.ComplexityRoot.EnrollmentHttp.Mode == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentHttp.Mode(childComplexity), true
-	case "EnrollmentHttp.user":
-		if e.ComplexityRoot.EnrollmentHttp.User == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentHttp.User(childComplexity), true
-
-	case "EnrollmentsListHttp.next":
-		if e.ComplexityRoot.EnrollmentsListHttp.Next == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentsListHttp.Next(childComplexity), true
-	case "EnrollmentsListHttp.previous":
-		if e.ComplexityRoot.EnrollmentsListHttp.Previous == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentsListHttp.Previous(childComplexity), true
-	case "EnrollmentsListHttp.results":
-		if e.ComplexityRoot.EnrollmentsListHttp.Results == nil {
-			break
-		}
-
-		return e.ComplexityRoot.EnrollmentsListHttp.Results(childComplexity), true
 
 	case "Error.code":
 		if e.ComplexityRoot.Error.Code == nil {
@@ -963,17 +897,6 @@ func (e *executableSchema) Complexity(ctx context.Context, typeName, field strin
 		}
 
 		return e.ComplexityRoot.Query.GetCoursesByUser(childComplexity, args["page"].(*string), args["pageSize"].(*string)), true
-	case "Query.GetEnrollments":
-		if e.ComplexityRoot.Query.GetEnrollments == nil {
-			break
-		}
-
-		args, err := ec.field_Query_GetEnrollments_args(ctx, rawArgs)
-		if err != nil {
-			return 0, false
-		}
-
-		return e.ComplexityRoot.Query.GetEnrollments(childComplexity, args["username"].(string)), true
 	case "Query.GetParentById":
 		if e.ComplexityRoot.Query.GetParentByID == nil {
 			break
@@ -1442,20 +1365,6 @@ type MediaHttp {
     uri: String!
 }
 
-type EnrollmentHttp {
-    created: Timestamp!
-    mode: String!
-    isActive: Boolean!
-    user: String!
-    course_id: String!
-}
-
-type EnrollmentsListHttp {
-    next: String!
-    previous: String!
-    results:  [EnrollmentHttp!]
-}
-
 type Pagination {
     next: String!
     previous: String!
@@ -1478,8 +1387,6 @@ type CourseRelationHttp {
 
 union CourseResult = CourseHttp | Error
 union CoursesResult = CoursesListHttp | Error
-union EnrollmentsResult = EnrollmentsListHttp | Error
-
 
 extend type Query {
 
@@ -1487,7 +1394,6 @@ extend type Query {
     GetCoursesByUser(page: String, pageSize: String): CoursesResult!
 
     GetAllPublicCourses(pageNumber: String!): CoursesResult!
-    GetEnrollments(username: String!): EnrollmentsResult!
 }
 `, BuiltIn: false},
 	{Name: "../error.graphqls", Input: `type Error {
@@ -1778,22 +1684,6 @@ func (ec *executionContext) childFields_DeletedProjectPage(ctx context.Context, 
 		return ec.fieldContext_DeletedProjectPage_projectPageId(ctx, field)
 	}
 	return nil, fmt.Errorf("no field named %q was found under type DeletedProjectPage", field.Name)
-}
-
-func (ec *executionContext) childFields_EnrollmentHttp(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-	switch field.Name {
-	case "created":
-		return ec.fieldContext_EnrollmentHttp_created(ctx, field)
-	case "mode":
-		return ec.fieldContext_EnrollmentHttp_mode(ctx, field)
-	case "isActive":
-		return ec.fieldContext_EnrollmentHttp_isActive(ctx, field)
-	case "user":
-		return ec.fieldContext_EnrollmentHttp_user(ctx, field)
-	case "course_id":
-		return ec.fieldContext_EnrollmentHttp_course_id(ctx, field)
-	}
-	return nil, fmt.Errorf("no field named %q was found under type EnrollmentHttp", field.Name)
 }
 
 func (ec *executionContext) childFields_Error(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
@@ -2291,20 +2181,6 @@ func (ec *executionContext) field_Query_GetCoursesByUser_args(ctx context.Contex
 		return nil, err
 	}
 	args["pageSize"] = arg1
-	return args, nil
-}
-
-func (ec *executionContext) field_Query_GetEnrollments_args(ctx context.Context, rawArgs map[string]any) (map[string]any, error) {
-	var err error
-	args := map[string]any{}
-	arg0, err := graphql.ProcessArgField(ctx, rawArgs, "username",
-		func(ctx context.Context, v any) (string, error) {
-			return ec.unmarshalNString2string(ctx, v)
-		})
-	if err != nil {
-		return nil, err
-	}
-	args["username"] = arg0
 	return args, nil
 }
 
@@ -3430,199 +3306,6 @@ func (ec *executionContext) _DeletedProjectPage_projectPageId(ctx context.Contex
 }
 func (ec *executionContext) fieldContext_DeletedProjectPage_projectPageId(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
 	return graphql.NewScalarFieldContext("DeletedProjectPage", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentHttp_created(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentHttp_created(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Created, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNTimestamp2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentHttp_created(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentHttp", field, false, false, errors.New("field of type Timestamp does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentHttp_mode(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentHttp_mode(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Mode, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentHttp_mode(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentHttp_isActive(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentHttp_isActive(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.IsActive, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v bool) graphql.Marshaler {
-			return ec.marshalNBoolean2bool(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentHttp_isActive(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentHttp", field, false, false, errors.New("field of type Boolean does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentHttp_user(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentHttp_user(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.User, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentHttp_user(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentHttp_course_id(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentHttp_course_id(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.CourseID, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentHttp_course_id(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentsListHttp_next(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentsListHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentsListHttp_next(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Next, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentsListHttp_next(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentsListHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentsListHttp_previous(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentsListHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentsListHttp_previous(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Previous, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v string) graphql.Marshaler {
-			return ec.marshalNString2string(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentsListHttp_previous(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	return graphql.NewScalarFieldContext("EnrollmentsListHttp", field, false, false, errors.New("field of type String does not have child fields"))
-}
-
-func (ec *executionContext) _EnrollmentsListHttp_results(ctx context.Context, field graphql.CollectedField, obj *models.EnrollmentsListHTTP) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_EnrollmentsListHttp_results(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			return obj.Results, nil
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v []*models.EnrollmentHTTP) graphql.Marshaler {
-			return ec.marshalOEnrollmentHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentHTTPᚄ(ctx, selections, v)
-		},
-		true,
-		false,
-	)
-}
-func (ec *executionContext) fieldContext_EnrollmentsListHttp_results(_ context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "EnrollmentsListHttp",
-		Field:      field,
-		IsMethod:   false,
-		IsResolver: false,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.childFields_EnrollmentHttp(ctx, field)
-		},
-	}
-	return fc, nil
 }
 
 func (ec *executionContext) _Error_code(ctx context.Context, field graphql.CollectedField, obj *models.Error) (ret graphql.Marshaler) {
@@ -5083,50 +4766,6 @@ func (ec *executionContext) fieldContext_Query_GetAllPublicCourses(ctx context.C
 	}()
 	ctx = graphql.WithFieldContext(ctx, fc)
 	if fc.Args, err = ec.field_Query_GetAllPublicCourses_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
-		ec.Error(ctx, err)
-		return fc, err
-	}
-	return fc, nil
-}
-
-func (ec *executionContext) _Query_GetEnrollments(ctx context.Context, field graphql.CollectedField) (ret graphql.Marshaler) {
-	return graphql.ResolveField(
-		ctx,
-		ec.OperationContext,
-		field,
-		func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return ec.fieldContext_Query_GetEnrollments(ctx, field)
-		},
-		func(ctx context.Context) (any, error) {
-			fc := graphql.GetFieldContext(ctx)
-			return ec.Resolvers.Query().GetEnrollments(ctx, fc.Args["username"].(string))
-		},
-		nil,
-		func(ctx context.Context, selections ast.SelectionSet, v models.EnrollmentsResult) graphql.Marshaler {
-			return ec.marshalNEnrollmentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentsResult(ctx, selections, v)
-		},
-		true,
-		true,
-	)
-}
-func (ec *executionContext) fieldContext_Query_GetEnrollments(ctx context.Context, field graphql.CollectedField) (fc *graphql.FieldContext, err error) {
-	fc = &graphql.FieldContext{
-		Object:     "Query",
-		Field:      field,
-		IsMethod:   true,
-		IsResolver: true,
-		Child: func(ctx context.Context, field graphql.CollectedField) (*graphql.FieldContext, error) {
-			return nil, errors.New("field of type EnrollmentsResult does not have child fields")
-		},
-	}
-	defer func() {
-		if r := recover(); r != nil {
-			err = ec.Recover(ctx, r)
-			ec.Error(ctx, err)
-		}
-	}()
-	ctx = graphql.WithFieldContext(ctx, fc)
-	if fc.Args, err = ec.field_Query_GetEnrollments_args(ctx, field.ArgumentMap(ec.Variables)); err != nil {
 		ec.Error(ctx, err)
 		return fc, err
 	}
@@ -7808,33 +7447,6 @@ func (ec *executionContext) _CoursesResult(ctx context.Context, sel ast.Selectio
 	}
 }
 
-func (ec *executionContext) _EnrollmentsResult(ctx context.Context, sel ast.SelectionSet, obj models.EnrollmentsResult) graphql.Marshaler {
-	switch obj := (obj).(type) {
-	case nil:
-		return graphql.Null
-	case models.Error:
-		return ec._Error(ctx, sel, &obj)
-	case *models.Error:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._Error(ctx, sel, obj)
-	case models.EnrollmentsListHTTP:
-		return ec._EnrollmentsListHttp(ctx, sel, &obj)
-	case *models.EnrollmentsListHTTP:
-		if obj == nil {
-			return graphql.Null
-		}
-		return ec._EnrollmentsListHttp(ctx, sel, obj)
-	default:
-		if typedObj, ok := obj.(graphql.Marshaler); ok {
-			return typedObj
-		} else {
-			panic(fmt.Errorf("unexpected type %T; non-generated variants of EnrollmentsResult must implement graphql.Marshaler", obj))
-		}
-	}
-}
-
 func (ec *executionContext) _FreeListenerResult(ctx context.Context, sel ast.SelectionSet, obj models.FreeListenerResult) graphql.Marshaler {
 	switch obj := (obj).(type) {
 	case nil:
@@ -8547,113 +8159,7 @@ func (ec *executionContext) _DeletedProjectPage(ctx context.Context, sel ast.Sel
 	return out
 }
 
-var enrollmentHttpImplementors = []string{"EnrollmentHttp"}
-
-func (ec *executionContext) _EnrollmentHttp(ctx context.Context, sel ast.SelectionSet, obj *models.EnrollmentHTTP) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, enrollmentHttpImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("EnrollmentHttp")
-		case "created":
-			out.Values[i] = ec._EnrollmentHttp_created(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "mode":
-			out.Values[i] = ec._EnrollmentHttp_mode(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "isActive":
-			out.Values[i] = ec._EnrollmentHttp_isActive(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "user":
-			out.Values[i] = ec._EnrollmentHttp_user(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "course_id":
-			out.Values[i] = ec._EnrollmentHttp_course_id(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var enrollmentsListHttpImplementors = []string{"EnrollmentsListHttp", "EnrollmentsResult"}
-
-func (ec *executionContext) _EnrollmentsListHttp(ctx context.Context, sel ast.SelectionSet, obj *models.EnrollmentsListHTTP) graphql.Marshaler {
-	fields := graphql.CollectFields(ec.OperationContext, sel, enrollmentsListHttpImplementors)
-
-	out := graphql.NewFieldSet(fields)
-	deferredFieldSet := graphql.NewFieldSet(nil)
-	deferLabelToView := make(map[string]*graphql.FieldSetView)
-	for i, field := range fields {
-		switch field.Name {
-		case "__typename":
-			out.Values[i] = graphql.MarshalString("EnrollmentsListHttp")
-		case "next":
-			out.Values[i] = ec._EnrollmentsListHttp_next(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "previous":
-			out.Values[i] = ec._EnrollmentsListHttp_previous(ctx, field, obj)
-			if out.Values[i] == graphql.Null {
-				out.Invalids++
-			}
-		case "results":
-			out.Values[i] = ec._EnrollmentsListHttp_results(ctx, field, obj)
-			if out.Values[i] == graphql.RequiredNull {
-				out.Invalids++
-			}
-		default:
-			panic("unknown field " + strconv.Quote(field.Name))
-		}
-	}
-	out.Dispatch(ctx)
-	if out.Invalids > 0 {
-		return graphql.Null
-	}
-
-	atomic.AddInt32(&ec.Deferred, int32(min(len(deferLabelToView), math.MaxInt32)))
-
-	ec.ProcessDeferredGroup(graphql.DeferredGroup{
-		Defers:   deferLabelToView,
-		Path:     graphql.GetPath(ctx),
-		FieldSet: deferredFieldSet,
-		Context:  ctx,
-	})
-
-	return out
-}
-
-var errorImplementors = []string{"Error", "SignInResult", "CourseResult", "CoursesResult", "EnrollmentsResult", "ParentResult", "ProjectPageResult", "ProjectPagesResult", "StudentResult", "StudentsResult", "TeacherResult", "UnitAdminResult", "SuperAdminResult", "FreeListenerResult"}
+var errorImplementors = []string{"Error", "SignInResult", "CourseResult", "CoursesResult", "ParentResult", "ProjectPageResult", "ProjectPagesResult", "StudentResult", "StudentsResult", "TeacherResult", "UnitAdminResult", "SuperAdminResult", "FreeListenerResult"}
 
 func (ec *executionContext) _Error(ctx context.Context, sel ast.SelectionSet, obj *models.Error) graphql.Marshaler {
 	fields := graphql.CollectFields(ec.OperationContext, sel, errorImplementors)
@@ -9317,28 +8823,6 @@ func (ec *executionContext) _Query(ctx context.Context, sel ast.SelectionSet) gr
 					}
 				}()
 				res = ec._Query_GetAllPublicCourses(ctx, field)
-				if res == graphql.Null {
-					atomic.AddUint32(&fs.Invalids, 1)
-				}
-				return res
-			}
-
-			rrm := func(ctx context.Context) graphql.Marshaler {
-				return ec.OperationContext.RootResolverMiddleware(ctx,
-					func(ctx context.Context) graphql.Marshaler { return innerFunc(ctx, out) })
-			}
-
-			out.Concurrently(i, func(ctx context.Context) graphql.Marshaler { return rrm(innerCtx) })
-		case "GetEnrollments":
-			field := field
-
-			innerFunc := func(ctx context.Context, fs *graphql.FieldSet) (res graphql.Marshaler) {
-				defer func() {
-					if r := recover(); r != nil {
-						ec.Error(ctx, ec.Recover(ctx, r))
-					}
-				}()
-				res = ec._Query_GetEnrollments(ctx, field)
 				if res == graphql.Null {
 					atomic.AddUint32(&fs.Invalids, 1)
 				}
@@ -10546,26 +10030,6 @@ func (ec *executionContext) marshalNDeletedProjectPage2ᚖgithubᚗcomᚋskinnyk
 	return ec._DeletedProjectPage(ctx, sel, v)
 }
 
-func (ec *executionContext) marshalNEnrollmentHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentHTTP(ctx context.Context, sel ast.SelectionSet, v *models.EnrollmentHTTP) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._EnrollmentHttp(ctx, sel, v)
-}
-
-func (ec *executionContext) marshalNEnrollmentsResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentsResult(ctx context.Context, sel ast.SelectionSet, v models.EnrollmentsResult) graphql.Marshaler {
-	if v == nil {
-		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
-			graphql.AddErrorf(ctx, "the requested element is null which the schema does not allow")
-		}
-		return graphql.Null
-	}
-	return ec._EnrollmentsResult(ctx, sel, v)
-}
-
 func (ec *executionContext) marshalNFreeListenerResult2githubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐFreeListenerResult(ctx context.Context, sel ast.SelectionSet, v models.FreeListenerResult) graphql.Marshaler {
 	if v == nil {
 		if !graphql.HasFieldError(ctx, graphql.GetFieldContext(ctx)) {
@@ -11041,25 +10505,6 @@ func (ec *executionContext) marshalOBoolean2ᚖbool(ctx context.Context, sel ast
 	_ = ctx
 	res := graphql.MarshalBoolean(*v)
 	return res
-}
-
-func (ec *executionContext) marshalOEnrollmentHttp2ᚕᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentHTTPᚄ(ctx context.Context, sel ast.SelectionSet, v []*models.EnrollmentHTTP) graphql.Marshaler {
-	if v == nil {
-		return graphql.Null
-	}
-	ret := graphql.MarshalSliceConcurrently(ctx, len(v), 0, false, func(ctx context.Context, i int) graphql.Marshaler {
-		fc := graphql.GetFieldContext(ctx)
-		fc.Result = &v[i]
-		return ec.marshalNEnrollmentHttp2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐEnrollmentHTTP(ctx, sel, v[i])
-	})
-
-	for _, e := range ret {
-		if e == graphql.Null {
-			return graphql.Null
-		}
-	}
-
-	return ret
 }
 
 func (ec *executionContext) marshalOError2ᚖgithubᚗcomᚋskinnykaenᚋrobbo_student_personal_accountᚗgitᚋpackageᚋmodelsᚐError(ctx context.Context, sel ast.SelectionSet, v *models.Error) graphql.Marshaler {

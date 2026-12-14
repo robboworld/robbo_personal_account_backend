@@ -1,13 +1,11 @@
 package http
 
 import (
-	"encoding/json"
 	"errors"
 	"github.com/gin-gonic/gin"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/auth"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/courses"
 	"github.com/skinnykaen/robbo_student_personal_account.git/package/models"
-	"io/ioutil"
 	"log"
 	"net/http"
 )
@@ -27,92 +25,13 @@ func NewCoursesHandler(
 	}
 }
 
-type testCourseResponse struct {
-	CourseId string `json:"courseId"`
-}
-
 func (h *Handler) InitCourseRoutes(router *gin.Engine) {
 	course := router.Group("/course")
 	{
-		course.POST("/createCourse/:courseId", h.CreateCourse)
 		course.GET("/getCourseContent/:courseId", h.GetCourseContent)
 		course.GET("/getCoursesByUser", h.GetCoursesByUser)
 		course.GET("/getAllPublicCourses/:pageNumber", h.GetAllPublicCourses)
-		course.GET("/getEnrollments/:username", h.GetEnrollments)
-		course.PUT("/updateCourse", h.UpdateCourse)
-		course.DELETE("/deleteCourse/:courseId", h.DeleteCourse)
 	}
-}
-
-func (h *Handler) UpdateCourse(c *gin.Context) {
-	log.Println("Update Course")
-	_, role, userIdentityErr := h.authDelegate.UserIdentity(c)
-	if userIdentityErr != nil {
-		log.Println(userIdentityErr)
-		ErrorHandling(userIdentityErr, c)
-		return
-	}
-	allowedRoles := []models.Role{}
-	accessErr := h.authDelegate.UserAccess(role, allowedRoles, c)
-	if accessErr != nil {
-		log.Println(accessErr)
-		ErrorHandling(accessErr, c)
-		return
-	}
-	courseHTTP := models.CourseHTTP{}
-	body, err := ioutil.ReadAll(c.Request.Body)
-	if err != nil {
-		err = courses.ErrBadRequestBody
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
-
-	err = json.Unmarshal(body, &courseHTTP)
-	if err != nil {
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
-
-	err = h.coursesDelegate.UpdateCourse(&courseHTTP)
-	if err != nil {
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
-
-	c.Status(http.StatusOK)
-}
-
-func (h *Handler) CreateCourse(c *gin.Context) {
-	log.Println("Create Course")
-	_, role, userIdentityErr := h.authDelegate.UserIdentity(c)
-	if userIdentityErr != nil {
-		log.Println(userIdentityErr)
-		ErrorHandling(userIdentityErr, c)
-		return
-	}
-	allowedRoles := []models.Role{models.UnitAdmin, models.SuperAdmin}
-	accessErr := h.authDelegate.UserAccess(role, allowedRoles, c)
-	if accessErr != nil {
-		log.Println(accessErr)
-		ErrorHandling(accessErr, c)
-		return
-	}
-	courseId := c.Param("courseId")
-	courseHTTP := models.CourseHTTP{}
-	courseId, err := h.coursesDelegate.CreateCourse(&courseHTTP, courseId)
-
-	if err != nil {
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
-
-	c.JSON(http.StatusOK, testCourseResponse{
-		courseId,
-	})
 }
 
 func (h *Handler) GetCourseContent(c *gin.Context) {
@@ -193,59 +112,6 @@ func (h *Handler) GetAllPublicCourses(c *gin.Context) {
 		return
 	}
 	c.JSON(http.StatusOK, coursesListHTTP)
-}
-
-func (h *Handler) GetEnrollments(c *gin.Context) {
-	log.Println("Get Enrollments")
-	_, role, userIdentityErr := h.authDelegate.UserIdentity(c)
-	if userIdentityErr != nil {
-		log.Println(userIdentityErr)
-		ErrorHandling(userIdentityErr, c)
-		return
-	}
-	allowedRoles := []models.Role{models.UnitAdmin, models.SuperAdmin}
-	accessErr := h.authDelegate.UserAccess(role, allowedRoles, c)
-	if accessErr != nil {
-		log.Println(accessErr)
-		ErrorHandling(accessErr, c)
-		return
-	}
-
-	username := c.Param("username")
-
-	enrollmentsHTTP, err := h.coursesDelegate.GetEnrollments(username)
-	if err != nil {
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
-	c.JSON(http.StatusOK, enrollmentsHTTP)
-}
-
-func (h *Handler) DeleteCourse(c *gin.Context) {
-	log.Println("Delete Course")
-	_, role, userIdentityErr := h.authDelegate.UserIdentity(c)
-	if userIdentityErr != nil {
-		log.Println(userIdentityErr)
-		ErrorHandling(userIdentityErr, c)
-		return
-	}
-	allowedRoles := []models.Role{}
-	accessErr := h.authDelegate.UserAccess(role, allowedRoles, c)
-	if accessErr != nil {
-		log.Println(accessErr)
-		ErrorHandling(accessErr, c)
-		return
-	}
-
-	courseId := c.Param("courseId")
-	err := h.coursesDelegate.DeleteCourse(courseId)
-
-	if err != nil {
-		log.Println(err)
-		ErrorHandling(err, c)
-		return
-	}
 }
 
 func ErrorHandling(err error, c *gin.Context) {

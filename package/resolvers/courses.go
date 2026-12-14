@@ -110,29 +110,3 @@ func (r *queryResolver) GetAllPublicCourses(ctx context.Context, pageNumber stri
 	}
 	return courses, nil
 }
-
-// GetEnrollments is the resolver for the GetEnrollments field.
-func (r *queryResolver) GetEnrollments(ctx context.Context, username string) (models.EnrollmentsResult, error) {
-	ginContext, getGinContextErr := GinContextFromContext(ctx)
-	if getGinContextErr != nil {
-		return nil, getGinContextErr
-	}
-	userRole := roleFromGin(ginContext)
-	allowedRoles := []models.Role{models.UnitAdmin, models.SuperAdmin}
-	accessErr := r.authDelegate.UserAccess(userRole, allowedRoles, ctx)
-	if accessErr != nil {
-		return nil, accessErr
-	}
-
-	enrollments, getEnrollmentsErr := r.coursesDelegate.GetEnrollments(username)
-	if getEnrollmentsErr != nil {
-		return nil, &gqlerror.Error{
-			Path:    graphql.GetPath(ctx),
-			Message: getEnrollmentsErr.Error(),
-			Extensions: map[string]interface{}{
-				"code": "500",
-			},
-		}
-	}
-	return enrollments, nil
-}

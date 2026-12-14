@@ -10,10 +10,6 @@ type CoursesResult interface {
 	IsCoursesResult()
 }
 
-type EnrollmentsResult interface {
-	IsEnrollmentsResult()
-}
-
 type FreeListenerResult interface {
 	IsFreeListenerResult()
 }
@@ -117,22 +113,6 @@ type DeletedProjectPage struct {
 	ProjectPageID string `json:"projectPageId"`
 }
 
-type EnrollmentHTTP struct {
-	Created  string `json:"created"`
-	Mode     string `json:"mode"`
-	IsActive bool   `json:"isActive"`
-	User     string `json:"user"`
-	CourseID string `json:"course_id"`
-}
-
-type EnrollmentsListHTTP struct {
-	Next     string            `json:"next"`
-	Previous string            `json:"previous"`
-	Results  []*EnrollmentHTTP `json:"results"`
-}
-
-func (EnrollmentsListHTTP) IsEnrollmentsResult() {}
-
 type Error struct {
 	Code    int    `json:"code"`
 	Message string `json:"message"`
@@ -143,8 +123,6 @@ func (Error) IsSignInResult() {}
 func (Error) IsCourseResult() {}
 
 func (Error) IsCoursesResult() {}
-
-func (Error) IsEnrollmentsResult() {}
 
 func (Error) IsParentResult() {}
 
