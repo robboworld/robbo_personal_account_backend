@@ -151,3 +151,27 @@ func IsReviewLocked(status *string) bool {
 	}
 	return false
 }
+
+// Statuses of a ClassMemberInvitationDB.
+const (
+	InvitationPending   = "pending"
+	InvitationAccepted  = "accepted"
+	InvitationDeclined  = "declined"
+	InvitationCancelled = "cancelled"
+	InvitationExpired   = "expired"
+)
+
+// ClassMemberInvitationDB: a teacher asked the owner of Email to join the class. Only the student
+// puts themselves on the roster, by accepting it.
+type ClassMemberInvitationDB struct {
+	ID          string     `gorm:"type:uuid;default:gen_random_uuid();primaryKey;column:id"`
+	ClassID     string     `gorm:"type:uuid;column:class_id"`
+	Email       string     `gorm:"column:email"`
+	InvitedBy   string     `gorm:"column:invited_by"`
+	CreatedAt   time.Time  `gorm:"column:created_at"`
+	Status      string     `gorm:"column:status"`
+	RespondedAt *time.Time `gorm:"column:responded_at"`
+	RespondedBy *string    `gorm:"column:responded_by"`
+}
+
+func (ClassMemberInvitationDB) TableName() string { return "class_member_invitations" }

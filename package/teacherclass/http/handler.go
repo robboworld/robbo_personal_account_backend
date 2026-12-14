@@ -53,6 +53,8 @@ func (h *Handler) InitRoutes(router *gin.Engine) {
 		api.GET("/classes/:classId/members", h.ListMembers)
 		api.POST("/classes/:classId/members", h.AddMembers)
 		api.DELETE("/classes/:classId/members/:username", h.RemoveMember)
+		api.GET("/classes/:classId/invitations", h.ListMemberInvitations)
+		api.DELETE("/classes/:classId/invitations/:invitationId", h.CancelMemberInvitation)
 		api.GET("/classes/:classId/co-teachers", h.ListCoTeachers)
 		api.POST("/classes/:classId/co-teachers", h.AddCoTeacher)
 		api.PATCH("/classes/:classId/co-teachers/:teacherId", h.ExtendCoTeacher)
@@ -78,6 +80,9 @@ func (h *Handler) InitRoutes(router *gin.Engine) {
 	student := router.Group("/api/student")
 	{
 		student.GET("/classes", h.ListStudentClasses)
+		student.GET("/invitations", h.ListStudentInvitations)
+		student.POST("/invitations/:invitationId/accept", h.AcceptInvitation)
+		student.POST("/invitations/:invitationId/decline", h.DeclineInvitation)
 		student.POST("/classes/:classId/leave", h.LeaveClass)
 		student.GET("/classes/:classId/assignments", h.ListAssignmentsStudent)
 		student.POST("/projects/:projectId/submit", h.SubmitProject)
@@ -130,6 +135,8 @@ func writeErr(c *gin.Context, err error) {
 		errors.Is(err, teacherclass.ErrKidAccount):
 		status = http.StatusConflict
 	// From "Мои файлы": the ЛК shows the same messages as on upload.
+	case errors.Is(err, teacherclass.ErrTooManyInvitations):
+		status = http.StatusTooManyRequests
 	case errors.Is(err, userfiles.ErrFileInfected):
 		status = http.StatusUnsupportedMediaType
 	case errors.Is(err, userfiles.ErrScanUnavailable):
@@ -336,12 +343,75 @@ func (h *Handler) AddMembers(c *gin.Context) {
 			}
 		}
 	}
-	added, missing, err := h.uc.AddMembersByEmail(userID, role, c.Param("classId"), emails)
+	invited, invalid, err := h.uc.InviteMembersByEmail(userID, role, c.Param("classId"), emails)
 	if err != nil {
 		writeErr(c, err)
 		return
 	}
-	c.JSON(http.StatusOK, gin.H{"added": added, "missing": missing})
+	c.JSON(http.StatusOK, gin.H{"invited": invited, "invalid": invalid})
+}
+
+func (h *Handler) ListMemberInvitations(c *gin.Context) {
+	userID, role, ok := h.identity(c, teacherRoles())
+	if !ok {
+		return
+	}
+	list, err := h.uc.ListMemberInvitations(userID, role, c.Param("classId"))
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": list})
+}
+
+func (h *Handler) CancelMemberInvitation(c *gin.Context) {
+	userID, role, ok := h.identity(c, teacherRoles())
+	if !ok {
+		return
+	}
+	if err := h.uc.CancelMemberInvitation(userID, role, c.Param("classId"), c.Param("invitationId")); err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
+}
+
+func (h *Handler) ListStudentInvitations(c *gin.Context) {
+	userID, _, ok := h.identity(c, studentRoles())
+	if !ok {
+		return
+	}
+	list, err := h.uc.ListStudentInvitations(userID)
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"items": list})
+}
+
+func (h *Handler) AcceptInvitation(c *gin.Context) {
+	userID, _, ok := h.identity(c, studentRoles())
+	if !ok {
+		return
+	}
+	dto, err := h.uc.AcceptInvitation(userID, c.Param("invitationId"))
+	if err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.JSON(http.StatusOK, dto)
+}
+
+func (h *Handler) DeclineInvitation(c *gin.Context) {
+	userID, _, ok := h.identity(c, studentRoles())
+	if !ok {
+		return
+	}
+	if err := h.uc.DeclineInvitation(userID, c.Param("invitationId")); err != nil {
+		writeErr(c, err)
+		return
+	}
+	c.Status(http.StatusNoContent)
 }
 
 func (h *Handler) RemoveMember(c *gin.Context) {

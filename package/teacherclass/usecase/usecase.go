@@ -592,6 +592,12 @@ func (u *UseCaseImpl) JoinClass(studentID string, codeOrSlug string) (*teachercl
 	if !inv.IsActive {
 		return nil, teacherclass.ErrNotFound
 	}
+	return u.joinChecked(studentID, inv)
+}
+
+// joinChecked: the checks every way into a class shares (invite code, accepted invitation), then
+// one join per class and student at a time.
+func (u *UseCaseImpl) joinChecked(studentID string, inv *models.ClassInviteDB) (*teacherclass.ClassDTO, error) {
 	if was, err := u.gw.WasCoTeacher(inv.ID, studentID); err != nil {
 		return nil, err
 	} else if was {
@@ -928,55 +934,6 @@ func (u *UseCaseImpl) listLocalMembers(classID string) ([]teacherclass.CohortUse
 		out = append(out, dto)
 	}
 	return out, nil
-}
-
-func (u *UseCaseImpl) AddMembersByEmail(teacherID string, role models.Role, classID string, emails []string) (added []string, missing []string, err error) {
-	inv, err := u.requireTeaching(teacherID, role, classID)
-	if err != nil {
-		return nil, nil, err
-	}
-	reader, err := lmsdb.NewReaderFromConfig()
-	if err != nil {
-		return nil, nil, err
-	}
-	defer reader.Close()
-	for _, raw := range emails {
-		email := strings.TrimSpace(strings.ToLower(raw))
-		if email == "" {
-			continue
-		}
-		row, err := reader.LookupAuthUserByEmail(email)
-		if err != nil || row == nil {
-			missing = append(missing, email)
-			continue
-		}
-		userID := strconv.FormatInt(row.ID, 10)
-		// A kid account belongs to its own class (ADR_CLASS_KID_LOGIN.md).
-		if kid, kidErr := u.kidElsewhere(userID, inv.ID); kidErr != nil || kid {
-			missing = append(missing, email)
-			continue
-		}
-		// Adding someone already here changes nothing. When that cannot be told, an extra row
-		// in the history beats a lost one.
-		wasMember, memberErr := u.isClassMember(userID, inv)
-		if memberErr != nil {
-			log.Printf("teacherclass: class %s membership: %v", inv.ID, memberErr)
-		}
-		if inv.LmsLinked {
-			err = u.enrollAndAdd(row.Username, inv.EdxCourseID, inv.EdxCohortID)
-		} else {
-			err = u.gw.AddMember(inv.ID, userID)
-		}
-		if err != nil {
-			missing = append(missing, email)
-			continue
-		}
-		added = append(added, email)
-		if memberErr != nil || !wasMember {
-			u.recordTeacherAction(inv, teacherID, role, models.HistoryMemberAdded, models.ClassHistoryEventDB{TargetUserID: userID})
-		}
-	}
-	return added, missing, nil
 }
 
 // RemoveMember: member is the LMS username; a ЛК class also takes the user id, so a
