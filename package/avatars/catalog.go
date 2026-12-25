@@ -15,8 +15,11 @@ const (
 var ValidIDs = map[string]struct{}{
 	Ava1: {}, Ava2: {},
 	"ava3": {}, "ava4": {}, "ava5": {}, "ava6": {},
-	"ava7": {}, "ava8": {}, "ava9": {}, "ava10": {},
+	// IDs 7–10 were retired. Never reuse them for another profile image.
 	"ava11": {}, "ava12": {}, "ava13": {}, "ava14": {},
+	"ava15": {}, "ava16": {}, "ava17": {}, "ava18": {},
+	"ava19": {}, "ava20": {}, "ava21": {}, "ava22": {},
+	"ava23": {}, "ava24": {}, "ava25": {},
 }
 
 // ErrInvalidAvatarID is returned when avatarId is not empty and not in ValidIDs.
