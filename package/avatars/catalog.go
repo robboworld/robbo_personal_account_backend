@@ -16,6 +16,7 @@ var ValidIDs = map[string]struct{}{
 	Ava1: {}, Ava2: {},
 	"ava3": {}, "ava4": {}, "ava5": {}, "ava6": {},
 	"ava7": {}, "ava8": {}, "ava9": {}, "ava10": {},
+	"ava11": {}, "ava12": {}, "ava13": {}, "ava14": {},
 }
 
 // ErrInvalidAvatarID is returned when avatarId is not empty and not in ValidIDs.
